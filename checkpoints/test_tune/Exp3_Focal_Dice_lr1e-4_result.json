@@ -1,0 +1,45 @@
+{
+  "exp_name": "Exp3_Focal_Dice_lr1e-4",
+  "config": {
+    "name": "Exp3_Focal_Dice_lr1e-4",
+    "stage1_lr": 0.0001,
+    "stage2_lr": 2e-05,
+    "loss_type": "focal_dice",
+    "description": "Focal Loss + Dice to focus gradient on hard/occluded road segments",
+    "stage1_epochs": 1,
+    "stage2_epochs": 1,
+    "max_dg_samples": 8,
+    "accum_steps": 4,
+    "img_size": 1024,
+    "batch_size": 1
+  },
+  "stage1_deepglobe": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9555880948901176,
+      "val_loss": 0.9688798022270203,
+      "val_iou": 0.03982097625734254,
+      "val_dice": 0.07659198490236753,
+      "thresh": 0.3
+    }
+  ],
+  "stage2_spacenet": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9653417374938726,
+      "val_loss": 0.9651480838656425,
+      "val_iou": 0.08330166841782224,
+      "val_dice": 0.15379219075443037,
+      "thresh": 0.45
+    }
+  ],
+  "best_deepglobe_iou": 0.03982097625734254,
+  "best_spacenet_iou": 0.08330166841782224,
+  "best_spacenet_thresh": 0.45,
+  "best_spacenet_metrics": {
+    "iou": 0.08330166841782224,
+    "dice": 0.15379219075443037,
+    "precision": 0.1564481784969817,
+    "recall": 0.1512248778882463
+  }
+}

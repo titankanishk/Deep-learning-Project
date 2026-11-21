@@ -1,0 +1,46 @@
+{
+  "exp_name": "Exp5_Conservative_pos3.0",
+  "config": {
+    "name": "Exp5_Conservative_pos3.0",
+    "stage1_lr": 8e-05,
+    "stage2_lr": 1.5e-05,
+    "pos_weight": 3.0,
+    "loss_type": "bce_dice",
+    "description": "Conservative learning rate with balanced road weighting",
+    "stage1_epochs": 1,
+    "stage2_epochs": 1,
+    "max_dg_samples": 8,
+    "accum_steps": 4,
+    "img_size": 1024,
+    "batch_size": 1
+  },
+  "stage1_deepglobe": [
+    {
+      "epoch": 1,
+      "train_loss": 1.705770567059517,
+      "val_loss": 1.7190000820159912,
+      "val_iou": 0.03982097625734254,
+      "val_dice": 0.07659198490236753,
+      "thresh": 0.3
+    }
+  ],
+  "stage2_spacenet": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6849024817347527,
+      "val_loss": 1.6442441642284393,
+      "val_iou": 0.051877834562374714,
+      "val_dice": 0.09863851648471181,
+      "thresh": 0.5
+    }
+  ],
+  "best_deepglobe_iou": 0.03982097625734254,
+  "best_spacenet_iou": 0.051877834562374714,
+  "best_spacenet_thresh": 0.5,
+  "best_spacenet_metrics": {
+    "iou": 0.051877834562374714,
+    "dice": 0.09863851648471181,
+    "precision": 0.055009313550869625,
+    "recall": 0.47680002983154923
+  }
+}

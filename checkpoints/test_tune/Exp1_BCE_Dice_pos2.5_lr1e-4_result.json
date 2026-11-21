@@ -1,0 +1,46 @@
+{
+  "exp_name": "Exp1_BCE_Dice_pos2.5_lr1e-4",
+  "config": {
+    "name": "Exp1_BCE_Dice_pos2.5_lr1e-4",
+    "stage1_lr": 0.0001,
+    "stage2_lr": 2e-05,
+    "pos_weight": 2.5,
+    "loss_type": "bce_dice",
+    "description": "Baseline BCE+Dice with moderate road positive weight (2.5)",
+    "stage1_epochs": 1,
+    "stage2_epochs": 1,
+    "max_dg_samples": 8,
+    "accum_steps": 4,
+    "img_size": 1024,
+    "batch_size": 1
+  },
+  "stage1_deepglobe": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5705306828022003,
+      "val_loss": 1.6310765767097473,
+      "val_iou": 0.03982097625734254,
+      "val_dice": 0.07659198490236753,
+      "thresh": 0.3
+    }
+  ],
+  "stage2_spacenet": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5707727894186974,
+      "val_loss": 1.5440115332603455,
+      "val_iou": 0.033591413671112534,
+      "val_dice": 0.0649994054260456,
+      "thresh": 0.4
+    }
+  ],
+  "best_deepglobe_iou": 0.03982097625734254,
+  "best_spacenet_iou": 0.033591413671112534,
+  "best_spacenet_thresh": 0.4,
+  "best_spacenet_metrics": {
+    "iou": 0.033591413671112534,
+    "dice": 0.0649994054260456,
+    "precision": 0.03378229436613003,
+    "recall": 0.8560125284318729
+  }
+}
