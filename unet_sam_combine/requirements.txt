@@ -1,0 +1,17 @@
+# Core Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+scipy>=1.10.0
+Pillow>=9.0.0
+opencv-python>=4.7.0
+
+# Graph and Image Processing
+scikit-image>=0.21.0
+sknw>=0.14
+networkx>=3.0
+
+# Utilities and Visualization
+tqdm>=4.65.0
+yacs>=0.1.8
+matplotlib>=3.7.0
