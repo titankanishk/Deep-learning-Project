@@ -1,0 +1,47 @@
+# ============================================================
+# UNet3Plus – DeepGlobe Road Extraction
+# ============================================================
+model:
+  encoder: resnet34        # resnet18 | resnet34 | resnet50 | default
+  skip_ch: 64
+  aux_losses: 2
+  use_cgm: False
+  pretrained: True         # ImageNet pretrained backbone
+  dropout: 0.3
+
+data:
+  type: deepglobe
+  data_dir: ../deep_globe  # relative to UNet3Plus-pytorch/
+  num_classes: 2           # 0=background, 1=road
+  batch_size: 4            # reduce to 2 if OOM on <8 GB VRAM
+  num_workers: 4
+  crop_size: 512
+  max_training_samples: -1 # -1 = use all; set e.g. 500 for quick smoke-test
+
+train:
+  seed: 42
+  device: cuda             # 'cpu' if no GPU
+  epochs: 30
+  lr: 0.0002
+  lrf: 0.00005
+  weight_decay: 0.0005
+  optimizer: adamw
+  scheduler: cyclic
+  momentum: 0.9
+  nesterov: True
+  accum_steps: 4           # effective batch = batch_size * accum_steps
+  warmup_iters: 1000
+  val_interval: 1
+  resume: ''
+  loss_type: focal
+  aux_weight: 0.4
+  save_name: u3p_deepglobe_road
+
+  logger:
+    log_dir: ./runs
+    use_tensorboard: True
+    tensorboard: {}
+    use_wandb: False
+    wandb:
+      project: UNet3Plus
+      run_id: ''

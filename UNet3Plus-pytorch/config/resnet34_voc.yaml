@@ -1,0 +1,31 @@
+model:
+  encoder: resnet34
+  skip_ch: 64
+  aux_losses: 2
+  pretrained: True
+
+data:
+  type: voc2012_aug
+  num_classes: 21
+  num_workers: 0
+  batch_size: 16
+  max_training_samples: -1
+  
+train:
+  seed: 42
+  epochs: 52
+  lr: 0.0002
+  weight_decay: 0.0005
+  optimizer: adamw
+  accum_steps: 4
+  resume: ''
+  save_name: u3p_resnet34_voc_focal
+  loss_type: focal
+  warmup_iters: 3000
+
+  logger:
+    use_tensorboard: True
+    log_dir: ./runs
+
+
+  
