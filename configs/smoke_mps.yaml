@@ -1,0 +1,34 @@
+experiment_name: smoke_convnext_mps
+seed: 42
+device: auto
+checkpoint_dir: checkpoints_smriti
+results_csv: experiments/results.csv
+
+dataset:
+  type: synthetic
+  train_samples: 24
+  val_samples: 8
+  image_size: 128
+  max_pairs: 32
+
+model:
+  name: convnext_fpn_topo
+  pretrained_backbone: false
+  use_topo_head: true
+  num_curve_samples: 12
+
+loss:
+  w_road: 1.0
+  w_cldice: 0.5
+  w_kp: 0.5
+  w_orient: 0.5
+  w_edge: 0.5
+  cldice_iters: 5
+
+train:
+  epochs: 4
+  batch_size: 4
+  grad_accum: 1
+  lr: 0.0005
+  weight_decay: 0.0001
+  num_workers: 0

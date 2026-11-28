@@ -1,0 +1,21 @@
+# Python & pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+
+# Heavy datasets, checkpoints & run artifacts
+data/raw/
+data/SpaceNet3_Roads/
+data/deepglobe/
+checkpoints_smriti/
+outputs/
+*.tar.gz
+*.zip

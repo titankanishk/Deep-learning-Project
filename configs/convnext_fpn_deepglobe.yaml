@@ -1,0 +1,35 @@
+experiment_name: convnext_fpn_deepglobe
+seed: 42
+device: auto
+checkpoint_dir: checkpoints_smriti
+results_csv: experiments/results.csv
+
+dataset:
+  type: deepglobe
+  images_dir: data/deepglobe/train/images
+  masks_dir: data/deepglobe/train/masks
+  graphs_dir: data/deepglobe/samroad_processed/graphs
+  image_size: 256
+  max_pairs: 64
+
+model:
+  name: convnext_fpn_topo
+  pretrained_backbone: true
+  use_topo_head: true
+  num_curve_samples: 16
+
+loss:
+  w_road: 1.0
+  w_cldice: 0.5
+  w_kp: 0.5
+  w_orient: 0.5
+  w_edge: 0.5
+  cldice_iters: 5
+
+train:
+  epochs: 30
+  batch_size: 8
+  grad_accum: 4
+  lr: 0.0002
+  weight_decay: 0.0001
+  num_workers: 2

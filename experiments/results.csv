@@ -1,0 +1,5 @@
+run_id,experiment,model,dataset,device,epochs,best_val_iou,best_val_cldice,final_train_loss,wall_seconds,checkpoint
+c58c81db,smoke_convnext_mps,convnext_fpn_topo,synthetic,mps,4,0.6038,0.9775,0.9388,15.97,checkpoints_smriti/smoke_convnext_mps/best.pt
+0f38644d,ablation_1_dlinknet_bce_dice,dlinknet34_topo,synthetic,mps,4,0.834,0.9785,0.4861,11.85,checkpoints_smriti/ablation_1_dlinknet_bce_dice/best.pt
+eba86078,ablation_2_dlinknet_cldice_orient,dlinknet34_topo,synthetic,mps,4,0.8259,0.9777,0.9201,7.26,checkpoints_smriti/ablation_2_dlinknet_cldice_orient/best.pt
+068153bc,ablation_3_convnext_fpn_topo,convnext_fpn_topo,synthetic,mps,4,0.6032,0.9778,0.9366,7.85,checkpoints_smriti/ablation_3_convnext_fpn_topo/best.pt
