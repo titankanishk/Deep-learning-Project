@@ -61,6 +61,28 @@ parser.add_argument("--inject_fp_nodes", type=int, default=None)
 parser.add_argument("--curved_evidence", action="store_true", default=None)
 parser.add_argument("--nms_gt_training_nodes", action="store_true", default=None)
 parser.add_argument("--snap_tau", type=float, default=None)
+parser.add_argument("--multiscale_pair", action="store_true", default=None)
+parser.add_argument("--multiscale_fine_stride", default=None)
+parser.add_argument("--fine_spatial_mix", action="store_true", default=None)
+parser.add_argument("--multiscale_corridor", action="store_true", default=None)
+parser.add_argument("--endpoint_context", action="store_true", default=None)
+parser.add_argument("--vit_mid_block", type=int, default=None)
+parser.add_argument("--vit_mid_blocks", default=None)
+parser.add_argument("--vit_mid_to_decoder", action="store_true", default=None)
+parser.add_argument("--high_res_stem", action="store_true", default=None)
+parser.add_argument("--decoder_fine_mix", action="store_true", default=None)
+parser.add_argument("--road_cldice_weight", type=float, default=None)
+parser.add_argument("--road_dice_weight", type=float, default=None)
+parser.add_argument("--kp_dice_weight", type=float, default=None)
+parser.add_argument("--topo_loss_weight", type=float, default=None)
+parser.add_argument("--mask_gap_aug_prob", type=float, default=None)
+parser.add_argument("--mask_gap_road_focused", action="store_true", default=None)
+parser.add_argument("--rgb_shadow_aug_prob", type=float, default=None)
+parser.add_argument("--topo_focal_gamma", type=float, default=None)
+parser.add_argument("--topo_point_jitter", type=float, default=None)
+parser.add_argument("--data_worker_num", type=int, default=None)
+parser.add_argument("--save_top_k", type=int, default=None)
+parser.add_argument("--save_last_only", action="store_true", default=None)
 
 
 class EpochTimingCallback(Callback):
@@ -171,10 +193,46 @@ if __name__ == "__main__":
     config.CURVED_EVIDENCE = args.curved_evidence if args.curved_evidence is not None else config.get("CURVED_EVIDENCE", False)
     config.NMS_GT_TRAINING_NODES = args.nms_gt_training_nodes if args.nms_gt_training_nodes is not None else config.get("NMS_GT_TRAINING_NODES", False)
     config.SNAP_TAU = args.snap_tau if args.snap_tau is not None else config.get("SNAP_TAU", 8.0)
-    if (config.RESAMPLE_MODE != "none" or config.RESAMPLE_SOURCES or config.INJECT_FP_NODES or config.CURVED_EVIDENCE or config.NMS_GT_TRAINING_NODES) and not (
+    config.MULTISCALE_PAIR_EVIDENCE = args.multiscale_pair if args.multiscale_pair is not None else config.get("MULTISCALE_PAIR_EVIDENCE", False)
+    config.MULTISCALE_FINE_STRIDE = args.multiscale_fine_stride if args.multiscale_fine_stride is not None else config.get("MULTISCALE_FINE_STRIDE", 4)
+    config.FINE_SPATIAL_MIX = args.fine_spatial_mix if args.fine_spatial_mix is not None else config.get("FINE_SPATIAL_MIX", False)
+    config.MULTISCALE_CORRIDOR = args.multiscale_corridor if args.multiscale_corridor is not None else config.get("MULTISCALE_CORRIDOR", False)
+    config.ENDPOINT_CONTEXT = args.endpoint_context if args.endpoint_context is not None else config.get("ENDPOINT_CONTEXT", False)
+    config.VIT_MID_BLOCK_IDX = args.vit_mid_block if args.vit_mid_block is not None else config.get("VIT_MID_BLOCK_IDX", None)
+    if args.vit_mid_blocks is not None:
+        config.VIT_MID_BLOCKS = [int(x) for x in str(args.vit_mid_blocks).split(",") if x.strip()]
+    else:
+        config.VIT_MID_BLOCKS = config.get("VIT_MID_BLOCKS", None)
+    config.VIT_MID_TO_DECODER = args.vit_mid_to_decoder if args.vit_mid_to_decoder is not None else config.get("VIT_MID_TO_DECODER", False)
+    config.HIGH_RES_STEM = args.high_res_stem if args.high_res_stem is not None else config.get("HIGH_RES_STEM", False)
+    config.DECODER_FINE_MIX = args.decoder_fine_mix if args.decoder_fine_mix is not None else config.get("DECODER_FINE_MIX", False)
+    config.ROAD_CLDICE_WEIGHT = args.road_cldice_weight if args.road_cldice_weight is not None else config.get("ROAD_CLDICE_WEIGHT", 0.0)
+    config.ROAD_DICE_WEIGHT = args.road_dice_weight if args.road_dice_weight is not None else config.get("ROAD_DICE_WEIGHT", 0.0)
+    config.KP_DICE_WEIGHT = args.kp_dice_weight if args.kp_dice_weight is not None else config.get("KP_DICE_WEIGHT", 0.0)
+    config.TOPO_LOSS_WEIGHT = args.topo_loss_weight if args.topo_loss_weight is not None else config.get("TOPO_LOSS_WEIGHT", 1.0)
+    config.MASK_GAP_AUG_PROB = args.mask_gap_aug_prob if args.mask_gap_aug_prob is not None else config.get("MASK_GAP_AUG_PROB", 0.0)
+    config.MASK_GAP_ROAD_FOCUSED = args.mask_gap_road_focused if args.mask_gap_road_focused is not None else config.get("MASK_GAP_ROAD_FOCUSED", False)
+    config.RGB_SHADOW_AUG_PROB = args.rgb_shadow_aug_prob if args.rgb_shadow_aug_prob is not None else config.get("RGB_SHADOW_AUG_PROB", 0.0)
+    config.TOPO_FOCAL_GAMMA = args.topo_focal_gamma if args.topo_focal_gamma is not None else config.get("TOPO_FOCAL_GAMMA", 0.0)
+    config.TOPO_POINT_JITTER = args.topo_point_jitter if args.topo_point_jitter is not None else config.get("TOPO_POINT_JITTER", 0.0)
+    if args.data_worker_num is not None:
+        config.DATA_WORKER_NUM = int(args.data_worker_num)
+    if args.save_top_k is not None:
+        config.SAVE_TOP_K = int(args.save_top_k)
+    if args.save_last_only is not None:
+        config.SAVE_LAST_ONLY = bool(args.save_last_only)
+    if (
+        config.RESAMPLE_MODE != "none" or config.RESAMPLE_SOURCES or config.INJECT_FP_NODES
+        or config.CURVED_EVIDENCE or config.NMS_GT_TRAINING_NODES
+        or config.MULTISCALE_PAIR_EVIDENCE or config.MULTISCALE_CORRIDOR
+        or config.ENDPOINT_CONTEXT or config.VIT_MID_BLOCK_IDX is not None
+        or config.VIT_MID_BLOCKS or config.HIGH_RES_STEM or config.DECODER_FINE_MIX
+        or config.ROAD_CLDICE_WEIGHT or config.ROAD_DICE_WEIGHT or config.KP_DICE_WEIGHT
+        or config.MASK_GAP_ROAD_FOCUSED or config.TOPO_FOCAL_GAMMA
+    ) and not (
         config.get("ROAD_PLUS", False) or config.get("TOPONET_VERSION", "") == "road_plus"
     ):
-        raise ValueError("resampling, false-positive injection, and curved evidence require ROAD_PLUS config")
+        raise ValueError("RoadPlus/multi-scale extensions require ROAD_PLUS config")
 
     pl.seed_everything(args.seed, workers=True)
 
@@ -208,6 +266,45 @@ if __name__ == "__main__":
     if config.NMS_GT_TRAINING_NODES:
         flags.append("--nms_gt_training_nodes")
         flags.append(f"--snap_tau={config.SNAP_TAU}")
+    if config.MULTISCALE_PAIR_EVIDENCE:
+        flags.append("--multiscale_pair")
+        flags.append(f"--multiscale_fine_stride={config.MULTISCALE_FINE_STRIDE}")
+    if config.FINE_SPATIAL_MIX:
+        flags.append("--fine_spatial_mix")
+    if config.MULTISCALE_CORRIDOR:
+        flags.append("--multiscale_corridor")
+    if config.ENDPOINT_CONTEXT:
+        flags.append("--endpoint_context")
+    if config.VIT_MID_BLOCK_IDX is not None:
+        flags.append(f"--vit_mid_block={config.VIT_MID_BLOCK_IDX}")
+    if config.VIT_MID_BLOCKS:
+        flags.append(f"--vit_mid_blocks={','.join(str(x) for x in config.VIT_MID_BLOCKS)}")
+    if config.VIT_MID_TO_DECODER:
+        flags.append("--vit_mid_to_decoder")
+    if config.HIGH_RES_STEM:
+        flags.append("--high_res_stem")
+    if config.DECODER_FINE_MIX:
+        flags.append("--decoder_fine_mix")
+    if config.ROAD_CLDICE_WEIGHT:
+        flags.append(f"--road_cldice_weight={config.ROAD_CLDICE_WEIGHT}")
+    if config.ROAD_DICE_WEIGHT:
+        flags.append(f"--road_dice_weight={config.ROAD_DICE_WEIGHT}")
+    if config.KP_DICE_WEIGHT:
+        flags.append(f"--kp_dice_weight={config.KP_DICE_WEIGHT}")
+    if float(config.TOPO_LOSS_WEIGHT) != 1.0:
+        flags.append(f"--topo_loss_weight={config.TOPO_LOSS_WEIGHT}")
+    if config.MASK_GAP_AUG_PROB:
+        flags.append(f"--mask_gap_aug_prob={config.MASK_GAP_AUG_PROB}")
+    if config.MASK_GAP_ROAD_FOCUSED:
+        flags.append("--mask_gap_road_focused")
+    if config.RGB_SHADOW_AUG_PROB:
+        flags.append(f"--rgb_shadow_aug_prob={config.RGB_SHADOW_AUG_PROB}")
+    if config.TOPO_FOCAL_GAMMA:
+        flags.append(f"--topo_focal_gamma={config.TOPO_FOCAL_GAMMA}")
+    if config.TOPO_POINT_JITTER:
+        flags.append(f"--topo_point_jitter={config.TOPO_POINT_JITTER}")
+    if config.get("SAVE_LAST_ONLY", False):
+        flags.append("--save_last_only")
     if args.resume:
         flags.append(f"--resume={args.resume}")
     if args.precision:
@@ -252,12 +349,13 @@ if __name__ == "__main__":
 
     train_ds, val_ds = SatMapDataset(config, is_train=True, dev_run=dev_run), SatMapDataset(config, is_train=False, dev_run=dev_run)
 
+    use_pin_memory = bool(config.get("PIN_MEMORY", config.DATA_WORKER_NUM > 0))
     train_loader = DataLoader(
         train_ds,
         batch_size=config.BATCH_SIZE,
         shuffle=True,
         num_workers=config.DATA_WORKER_NUM,
-        pin_memory=True,
+        pin_memory=use_pin_memory,
         collate_fn=graph_collate_fn,
     )
 
@@ -266,12 +364,32 @@ if __name__ == "__main__":
         batch_size=config.BATCH_SIZE,
         shuffle=False,
         num_workers=config.DATA_WORKER_NUM,
-        pin_memory=True,
+        pin_memory=use_pin_memory,
         collate_fn=graph_collate_fn,
     )
 
     save_dir = config.get('SAVE_DIR', None)
-    checkpoint_callback = ModelCheckpoint(dirpath=save_dir, every_n_epochs=1, save_top_k=-1)
+    save_top_k = int(config.get("SAVE_TOP_K", -1))
+    if bool(config.get("SAVE_LAST_ONLY", False)):
+        checkpoint_callback = ModelCheckpoint(
+            dirpath=save_dir,
+            every_n_epochs=1,
+            monitor=None,
+            save_top_k=1,
+            filename="latest-epoch={epoch}-step={step}",
+            auto_insert_metric_name=False,
+        )
+    elif save_top_k > 0:
+        checkpoint_callback = ModelCheckpoint(
+            dirpath=save_dir,
+            every_n_epochs=1,
+            monitor="val_loss",
+            mode="min",
+            save_top_k=save_top_k,
+            save_last=True,
+        )
+    else:
+        checkpoint_callback = ModelCheckpoint(dirpath=save_dir, every_n_epochs=1, save_top_k=-1)
     lr_monitor = LearningRateMonitor(logging_interval='step')
 
     wandb_logger = WandbLogger()

@@ -1,3 +1,4 @@
+import gc
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -9,8 +10,30 @@ from torchmetrics.classification import BinaryJaccardIndex, F1Score, BinaryPreci
 
 from sam.segment_anything.modeling.image_encoder import ImageEncoderViT
 from sam.segment_anything.modeling.common import LayerNorm2d
+from pathlib import Path
+import sys
+
+EXTENSIONS_DIR = Path(__file__).resolve().parents[1] / "extensions"
+if str(EXTENSIONS_DIR) not in sys.path:
+    sys.path.insert(0, str(EXTENSIONS_DIR))
 from node_diagnostics import node_set_discrepancy
 from on_policy_nodes import build_on_policy_targets
+from multiscale_toponet import (
+    EndpointLocalContext,
+    FineFeatureSpatialAdapter,
+    HighResStemSkip,
+    MultiWidthBilinearCorridor,
+    PairScaleFusion,
+    ViTMidFeatureAdapter,
+    apply_mask_gap_occlusion,
+    bilinear_sample_nodes,
+    decode_map_multiscale,
+    decode_map_multiscale_residual,
+    resolve_fine_channels,
+    select_fine_feature_map,
+    soft_cldice_loss,
+    soft_dice_loss,
+)
 
 
 def vectorized_extendline(points1, points2, mask_road, extend_length=8):
@@ -231,6 +254,40 @@ class TopoNetPlus(nn.Module):
         # 2 * hidden_dim (src + tgt) + corridor_dim (150) + offset_dim (2) = 408
         self.pair_proj = nn.Linear(2 * self.hidden_dim + self.corridor_dim + self.offset_dim, self.hidden_dim)
 
+        zero_init = bool(config.get("RESIDUAL_ZERO_INIT", True))
+        self.pair_scale_fusion = None
+        if config.get("MULTISCALE_PAIR_EVIDENCE", False):
+            fine_dim = resolve_fine_channels(config.get("MULTISCALE_FINE_STRIDE", 4))
+            self.pair_scale_fusion = PairScaleFusion(
+                fine_dim=fine_dim,
+                hidden_dim=self.hidden_dim,
+                neighbor_radius=float(config.get("NEIGHBOR_RADIUS", 64)),
+                zero_init=zero_init,
+            )
+
+        self.ms_corridor = None
+        if config.get("MULTISCALE_CORRIDOR", False):
+            widths = tuple(config.get("CORRIDOR_WIDTHS", (0.0, 2.5, 5.5)))
+            self.ms_corridor = MultiWidthBilinearCorridor(
+                hidden_dim=self.hidden_dim,
+                extend_length=float(config.get("EXTEND_LENGTH", 8)),
+                num_steps=int(config.get("CORRIDOR_STEPS", 32)),
+                widths=widths,
+                include_keypoint=bool(config.get("CORRIDOR_INCLUDE_KEYPOINT", True)),
+                zero_init=zero_init,
+            )
+
+        self.endpoint_ctx = None
+        if config.get("ENDPOINT_CONTEXT", False):
+            radii = tuple(config.get("ENDPOINT_CTX_RADII", (4.0, 10.0)))
+            self.endpoint_ctx = EndpointLocalContext(
+                hidden_dim=self.hidden_dim,
+                radii=radii,
+                zero_init=zero_init,
+            )
+
+        self.last_scale_gate_mean = None
+
         encoder_layer = nn.TransformerEncoderLayer(
             d_model=self.hidden_dim,
             nhead=self.heads,
@@ -243,7 +300,7 @@ class TopoNetPlus(nn.Module):
         self.output_proj = nn.Linear(self.hidden_dim, 1)
 
     def forward(self, points, point_features, points_o, point_features_o, pairs, pairs_valid,
-                mask_scores, orientation_scores=None):
+                mask_scores, orientation_scores=None, fine_features=None, fine_features_o=None):
         """
         points: [B, N_points, 2] (resampled target points)
         point_features: [B, N_points, D]
@@ -288,6 +345,25 @@ class TopoNetPlus(nn.Module):
         # Pair features: [B, N_samples * N_pairs, 256 + 150 + 2 = 408]
         pair_features = torch.cat([src_features, tgt_features, line_features, offset_x], dim=-1)
         pair_features = F.relu(self.pair_proj(pair_features))
+
+        if self.pair_scale_fusion is not None:
+            if fine_features is None:
+                raise ValueError("MULTISCALE_PAIR_EVIDENCE requires fine_features")
+            fine_src_in = fine_features if fine_features_o is None else fine_features_o
+            proj_fine_o = self.pair_scale_fusion.project_nodes(fine_src_in)
+            proj_fine = proj_fine_o if fine_features_o is None else self.pair_scale_fusion.project_nodes(fine_features)
+            src_fine = proj_fine_o[batch_indices, pairs[:, :, 0]]
+            tgt_fine = proj_fine[batch_indices, pairs[:, :, 1]]
+            pair_features, scale_gate = self.pair_scale_fusion(pair_features, src_fine, tgt_fine, offset_x)
+            self.last_scale_gate_mean = float(scale_gate.detach().mean().cpu())
+        else:
+            self.last_scale_gate_mean = None
+
+        if self.ms_corridor is not None:
+            pair_features = pair_features + self.ms_corridor(src_points, tgt_points, mask_scores)
+
+        if self.endpoint_ctx is not None:
+            pair_features = pair_features + self.endpoint_ctx(src_points, tgt_points, mask_scores)
 
         pair_features = pair_features.view(batch_size * n_samples, n_pairs, -1)
         pairs_valid = pairs_valid.view(batch_size * n_samples, n_pairs)
@@ -359,6 +435,41 @@ class SAMRoadplus(pl.LightningModule):
         self.bilinear_sampler = BilinearSamplerPlus(config)
         self.topo_net = TopoNetPlus(config, 256)
 
+        self.fine_spatial_adapter = None
+        if (config.get("MULTISCALE_PAIR_EVIDENCE", False) or config.get("DECODER_FINE_MIX", False)) and config.get("FINE_SPATIAL_MIX", False):
+            fine_ch = resolve_fine_channels(config.get("MULTISCALE_FINE_STRIDE", 4))
+            self.fine_spatial_adapter = FineFeatureSpatialAdapter(fine_ch)
+
+        zero_init = bool(config.get("RESIDUAL_ZERO_INIT", True))
+        self.high_res_stem = None
+        if config.get("HIGH_RES_STEM", False):
+            self.high_res_stem = HighResStemSkip(in_chans=3, zero_init=zero_init)
+
+        raw_mid_blocks = config.get("VIT_MID_BLOCKS", None)
+        vit_mid_idx = config.get("VIT_MID_BLOCK_IDX", None)
+        if raw_mid_blocks:
+            self.vit_mid_block_indices = [int(i) for i in raw_mid_blocks]
+        elif vit_mid_idx is not None:
+            self.vit_mid_block_indices = [int(vit_mid_idx)]
+        else:
+            self.vit_mid_block_indices = []
+        self.vit_mid_block_idx = self.vit_mid_block_indices[0] if self.vit_mid_block_indices else None
+
+        self.vit_mid_adapter = None
+        self.vit_mid_extra_adapters = nn.ModuleDict()
+        for idx_pos, blk_idx in enumerate(self.vit_mid_block_indices):
+            if not (0 <= blk_idx < encoder_depth):
+                raise ValueError(f"VIT_MID_BLOCK_IDX must be in [0, {encoder_depth - 1}], got {blk_idx}")
+            adapter = ViTMidFeatureAdapter(
+                in_dim=encoder_embed_dim,
+                out_dim=prompt_embed_dim,
+                zero_init=zero_init,
+            )
+            if idx_pos == 0:
+                self.vit_mid_adapter = adapter
+            else:
+                self.vit_mid_extra_adapters[str(blk_idx)] = adapter
+
         # 4. Metrics & Loss
         self.mask_criterion = nn.BCEWithLogitsLoss()
         self.topo_criterion = nn.BCEWithLogitsLoss(reduction='none')
@@ -400,18 +511,84 @@ class SAMRoadplus(pl.LightningModule):
                         surged_weight[:, -2:] = old_w[:, -2:]   # offset
                     state_dict_to_load[k] = surged_weight
                     matched_names.append(k)
+                elif k in {"map_decoder.7.weight", "map_decoder.7.bias"}:
+                    # Preserve pretrained keypoint/road channels when adding extra output heads (e.g. orientation).
+                    with torch.no_grad():
+                        patched = torch.randn_like(v) * 0.01 if v.ndim > 1 else torch.zeros_like(v)
+                        old_w = state_dict[k]
+                        if v.ndim == 4 and v.shape[0] == old_w.shape[0] and old_w.shape[1] < v.shape[1]:
+                            patched[:, :old_w.shape[1], :, :] = old_w
+                        elif v.ndim == 1 and old_w.shape[0] < v.shape[0]:
+                            patched[:old_w.shape[0]] = old_w
+                        else:
+                            continue
+                    state_dict_to_load[k] = patched
+                    matched_names.append(k)
 
         self.load_state_dict(state_dict_to_load, strict=False)
         self.matched_param_names = set(matched_names)
         print(f"Successfully warm-started {len(matched_names)} parameter tensors from {ckpt_path}")
+        del ckpt, state_dict, state_dict_to_load
+        gc.collect()
+
+    def _encode_image(self, x):
+        if self.vit_mid_adapter is None:
+            image_embeddings = self.image_encoder(x)
+            return image_embeddings, image_embeddings
+
+        feats = self.image_encoder.patch_embed(x)
+        if self.image_encoder.pos_embed is not None:
+            feats = feats + self.image_encoder.pos_embed
+        target_blocks = set(self.vit_mid_block_indices)
+        captured = {}
+        for idx, blk in enumerate(self.image_encoder.blocks):
+            feats = blk(feats)
+            if idx in target_blocks:
+                captured[idx] = feats
+        image_embeddings = self.image_encoder.neck(feats.permute(0, 3, 1, 2))
+        mid_res = self.vit_mid_adapter(captured[self.vit_mid_block_indices[0]])
+        for blk_idx in self.vit_mid_block_indices[1:]:
+            mid_res = mid_res + self.vit_mid_extra_adapters[str(blk_idx)](captured[blk_idx])
+        if self.config.get("VIT_MID_TO_DECODER", False):
+            image_embeddings = image_embeddings + mid_res
+            topo_embeddings = image_embeddings
+        else:
+            topo_embeddings = image_embeddings + mid_res
+        return image_embeddings, topo_embeddings
+
+    def _decode_maps(self, image_embeddings, normalized_x=None):
+        stem_residuals = self.high_res_stem(normalized_x) if self.high_res_stem is not None else None
+        use_pair_ms = bool(self.config.get("MULTISCALE_PAIR_EVIDENCE", False))
+        decoder_fine_mix = bool(self.config.get("DECODER_FINE_MIX", False))
+        if not (use_pair_ms or stem_residuals is not None or decoder_fine_mix):
+            return self.map_decoder(image_embeddings), None
+
+        if stem_residuals is not None or decoder_fine_mix:
+            decoder_output, decoder_feats = decode_map_multiscale_residual(
+                self.map_decoder,
+                image_embeddings,
+                stem_residuals=stem_residuals,
+                fine_spatial_adapter=self.fine_spatial_adapter,
+                decoder_fine_mix=decoder_fine_mix,
+            )
+        else:
+            decoder_output, decoder_feats = decode_map_multiscale(self.map_decoder, image_embeddings)
+
+        if not use_pair_ms:
+            return decoder_output, None
+        fine_stride = self.config.get("MULTISCALE_FINE_STRIDE", 4)
+        fine_map = select_fine_feature_map(decoder_feats, fine_stride)
+        if self.fine_spatial_adapter is not None and not (decoder_fine_mix and str(fine_stride) == "4"):
+            fine_map = self.fine_spatial_adapter(fine_map)
+        return decoder_output, fine_map
 
     def forward(self, rgb, graph_points, pairs, valid, gt_graph_points=None, gt_graph_edges=None):
         # rgb: [B, H, W, C]
         x = rgb.permute(0, 3, 1, 2)
         x = (x - self.pixel_mean) / self.pixel_std
-        image_embeddings = self.image_encoder(x) # [B, 256, h, w]
+        image_embeddings, topo_embeddings = self._encode_image(x) # [B, 256, h, w]
 
-        decoder_output = self.map_decoder(image_embeddings)
+        decoder_output, fine_map = self._decode_maps(image_embeddings, normalized_x=x)
         mask_logits = decoder_output[:, :2]
         orientation_scores = (F.normalize(decoder_output[:, 2:4], dim=1, eps=1e-6)
                               if self.config.get("CURVED_EVIDENCE", False) else None)
@@ -439,11 +616,24 @@ class SAMRoadplus(pl.LightningModule):
             active_connected = torch.as_tensor(np.stack([item[2] for item in generated]), device=rgb.device, dtype=torch.bool)
             active_valid = torch.as_tensor(np.stack([item[3] for item in generated]), device=rgb.device, dtype=torch.bool)
 
+        point_jitter = float(self.config.get("TOPO_POINT_JITTER", 0.0))
+        if self.training and point_jitter > 0.0 and not self.config.get("NMS_GT_TRAINING_NODES", False):
+            non_zero = (active_points.abs().sum(dim=-1, keepdim=True) > 0)
+            noise = torch.randn_like(active_points.float()) * point_jitter
+            active_points = torch.where(
+                non_zero,
+                (active_points.float() + noise).clamp(0.0, float(self.image_size - 1)),
+                active_points.float(),
+            ).to(active_points.dtype)
+
         # Resample nodes and extract target/source features
+        do_resample = (
+            self.training and not self.config.get("NMS_GT_TRAINING_NODES", False)
+            and self.config.get("RESAMPLE_MODE", "none") != "none"
+        )
         sampled_tgt, new_points, sampled_src = self.bilinear_sampler(
-            image_embeddings, active_points, mask_scores=mask_scores,
-            resample=(self.training and not self.config.get("NMS_GT_TRAINING_NODES", False)
-                     and self.config.get("RESAMPLE_MODE", "none") != "none")
+            topo_embeddings, active_points, mask_scores=mask_scores,
+            resample=do_resample,
         )
 
         if self.config.get("RESAMPLE_SOURCES", False):
@@ -451,16 +641,93 @@ class SAMRoadplus(pl.LightningModule):
         else:
             pair_src_points, pair_src_features = active_points, sampled_src
 
+        fine_tgt = fine_src = None
+        if fine_map is not None:
+            fine_tgt = bilinear_sample_nodes(fine_map, new_points, self.image_size)
+            if self.config.get("RESAMPLE_SOURCES", False) or not do_resample:
+                fine_src = fine_tgt
+            else:
+                fine_src = bilinear_sample_nodes(fine_map, pair_src_points, self.image_size)
+
+        topo_mask_scores = mask_scores
+        gap_aug_prob = float(self.config.get("MASK_GAP_AUG_PROB", 0.0))
+        if self.training and gap_aug_prob > 0.0:
+            topo_mask_scores = apply_mask_gap_occlusion(
+                mask_scores,
+                prob=gap_aug_prob,
+                road_focused=bool(self.config.get("MASK_GAP_ROAD_FOCUSED", False)),
+            )
+
         topo_logits, topo_scores = self.topo_net(
             new_points, sampled_tgt, pair_src_points, pair_src_features,
             active_pairs, active_valid,
-            mask_scores, orientation_scores
+            topo_mask_scores, orientation_scores,
+            fine_features=fine_tgt, fine_features_o=fine_src,
         )
 
         mask_logits = mask_logits.permute(0, 2, 3, 1)
         mask_scores = mask_scores.permute(0, 2, 3, 1)
         return (mask_logits, mask_scores, topo_logits, topo_scores, orientation_scores,
                 active_points, active_pairs, active_connected, active_valid)
+
+    def _compute_losses(self, mask_logits, gt_masks, topo_logits, topo_gt, valid, orientation_scores, batch):
+        mask_bce = self.mask_criterion(mask_logits, gt_masks)
+        mask_loss = mask_bce
+        road_dice_w = float(self.config.get("ROAD_DICE_WEIGHT", 0.0))
+        road_cldice_w = float(self.config.get("ROAD_CLDICE_WEIGHT", 0.0))
+        kp_dice_w = float(self.config.get("KP_DICE_WEIGHT", 0.0))
+
+        road_cldice = mask_bce.new_zeros(())
+        if road_dice_w > 0.0 or road_cldice_w > 0.0 or kp_dice_w > 0.0:
+            logits_bchw = mask_logits.permute(0, 3, 1, 2)
+            targets_bchw = gt_masks.permute(0, 3, 1, 2)
+            if road_dice_w > 0.0:
+                mask_loss = mask_loss + road_dice_w * soft_dice_loss(logits_bchw[:, 1:2], targets_bchw[:, 1:2]).to(mask_loss.dtype)
+            if road_cldice_w > 0.0:
+                road_cldice = soft_cldice_loss(
+                    logits_bchw[:, 1:2], targets_bchw[:, 1:2],
+                    iter_=int(self.config.get("CLDICE_ITERS", 3)),
+                ).to(mask_loss.dtype)
+                mask_loss = mask_loss + road_cldice_w * road_cldice
+            if kp_dice_w > 0.0:
+                mask_loss = mask_loss + kp_dice_w * soft_dice_loss(logits_bchw[:, 0:1], targets_bchw[:, 0:1]).to(mask_loss.dtype)
+
+        orientation_loss = mask_bce.new_zeros(())
+        if orientation_scores is not None:
+            orientation_gt = batch["orientation"].permute(0, 3, 1, 2)
+            orientation_valid = batch["orientation_valid"]
+            alignment = (orientation_scores * orientation_gt).sum(dim=1).abs()
+            if orientation_valid.any():
+                orientation_loss = (1.0 - alignment)[orientation_valid].mean()
+
+        topo_loss_mask = valid.to(torch.float32)
+        topo_targets = topo_gt.unsqueeze(-1).to(torch.float32)
+        topo_raw = self.topo_criterion(topo_logits, topo_targets)
+        topo_focal_gamma = float(self.config.get("TOPO_FOCAL_GAMMA", 0.0))
+        if topo_focal_gamma > 0.0:
+            topo_probs = torch.sigmoid(topo_logits.float())
+            pt = torch.where(topo_targets > 0.5, topo_probs, 1.0 - topo_probs).clamp(1e-4, 1.0)
+            focal_weight = (1.0 - pt) ** topo_focal_gamma
+            valid_mask_f = topo_loss_mask.unsqueeze(-1)
+            valid_count = torch.clamp(valid_mask_f.sum(), min=1.0)
+            focal_mean = (focal_weight * valid_mask_f).sum() / valid_count
+            focal_weight = focal_weight / torch.clamp(focal_mean.detach(), min=0.1)
+            topo_raw = topo_raw * focal_weight.to(topo_raw.dtype)
+        topo_raw = topo_raw * topo_loss_mask.unsqueeze(-1)
+        topo_raw = torch.nansum(torch.nansum(topo_raw) / torch.clamp(topo_loss_mask.sum(), min=1.0))
+        topo_weight = float(self.config.get("TOPO_LOSS_WEIGHT", 1.0))
+        topo_loss = topo_weight * topo_raw
+
+        loss = mask_loss + topo_loss + float(self.config.get("ORIENTATION_LOSS_WEIGHT", 1.0)) * orientation_loss
+        return {
+            "loss": loss,
+            "mask_loss": mask_loss,
+            "mask_bce": mask_bce,
+            "road_cldice": road_cldice,
+            "topo_loss": topo_loss,
+            "topo_raw": topo_raw,
+            "orientation_loss": orientation_loss,
+        }
 
     def training_step(self, batch, batch_idx):
         rgb = batch['rgb']
@@ -475,32 +742,19 @@ class SAMRoadplus(pl.LightningModule):
         (mask_logits, mask_scores, topo_logits, topo_scores, orientation_scores,
          graph_points, pairs, connected_override, valid_override) = outputs
         gt_masks = torch.stack([keypoint_mask, road_mask], dim=3)
-        mask_loss = self.mask_criterion(mask_logits, gt_masks)
-
-        orientation_loss = mask_loss.new_zeros(())
-        if orientation_scores is not None:
-            orientation_gt = batch["orientation"].permute(0, 3, 1, 2)
-            orientation_valid = batch["orientation_valid"]
-            alignment = (orientation_scores * orientation_gt).sum(dim=1).abs()
-            if orientation_valid.any():
-                orientation_loss = (1.0 - alignment)[orientation_valid].mean()
-
         topo_gt = (connected_override if connected_override is not None else batch['connected']).to(torch.int32)
         valid = valid_override if valid_override is not None else valid
-        topo_loss_mask = valid.to(torch.float32)
-        topo_loss = self.topo_criterion(topo_logits, topo_gt.unsqueeze(-1).to(torch.float32))
-        topo_loss *= topo_loss_mask.unsqueeze(-1)
-        topo_loss = torch.nansum(torch.nansum(topo_loss) / torch.clamp(topo_loss_mask.sum(), min=1.0))
 
-        loss = mask_loss + topo_loss + float(self.config.get("ORIENTATION_LOSS_WEIGHT", 1.0)) * orientation_loss
+        losses = self._compute_losses(mask_logits, gt_masks, topo_logits, topo_gt, valid, orientation_scores, batch)
+        loss = losses["loss"]
         if torch.any(torch.isnan(loss)):
             print("NaN detected in loss. Clamping to 0.")
             loss = torch.tensor(0.0, device=loss.device, requires_grad=True)
 
-        self.log('train_mask_loss', mask_loss, on_step=True, on_epoch=False, prog_bar=True)
-        self.log('train_topo_loss', topo_loss, on_step=True, on_epoch=False, prog_bar=True)
+        self.log('train_mask_loss', losses["mask_loss"], on_step=True, on_epoch=False, prog_bar=True)
+        self.log('train_topo_loss', losses["topo_loss"], on_step=True, on_epoch=False, prog_bar=True)
         if orientation_scores is not None:
-            self.log('train_orientation_loss', orientation_loss, on_step=True, on_epoch=False, prog_bar=True)
+            self.log('train_orientation_loss', losses["orientation_loss"], on_step=True, on_epoch=False, prog_bar=True)
         self.log('train_loss', loss, on_step=True, on_epoch=False, prog_bar=True)
         return loss
 
@@ -516,27 +770,20 @@ class SAMRoadplus(pl.LightningModule):
         (mask_logits, mask_scores, topo_logits, topo_scores, orientation_scores,
          graph_points, pairs, _, _) = outputs
         gt_masks = torch.stack([keypoint_mask, road_mask], dim=3)
-        mask_loss = self.mask_criterion(mask_logits, gt_masks)
-
         topo_gt = batch['connected'].to(torch.int32)
-        topo_loss_mask = valid.to(torch.float32)
-        topo_loss = self.topo_criterion(topo_logits, topo_gt.unsqueeze(-1).to(torch.float32))
-        topo_loss *= topo_loss_mask.unsqueeze(-1)
-        topo_loss = topo_loss.sum() / torch.clamp(topo_loss_mask.sum(), min=1.0)
-        orientation_loss = mask_loss.new_zeros(())
-        if orientation_scores is not None:
-            orientation_gt = batch["orientation"].permute(0, 3, 1, 2)
-            orientation_valid = batch["orientation_valid"]
-            alignment = (orientation_scores * orientation_gt).sum(dim=1).abs()
-            if orientation_valid.any():
-                orientation_loss = (1.0 - alignment)[orientation_valid].mean()
-        loss = mask_loss + topo_loss + float(self.config.get("ORIENTATION_LOSS_WEIGHT", 1.0)) * orientation_loss
 
-        self.log('val_mask_loss', mask_loss, on_step=False, on_epoch=True, prog_bar=True)
-        self.log('val_topo_loss', topo_loss, on_step=False, on_epoch=True, prog_bar=True)
+        losses = self._compute_losses(mask_logits, gt_masks, topo_logits, topo_gt, valid, orientation_scores, batch)
+
+        self.log('val_mask_loss', losses["mask_loss"], on_step=False, on_epoch=True, prog_bar=True)
+        self.log('val_topo_loss', losses["topo_loss"], on_step=False, on_epoch=True, prog_bar=True)
+        if float(self.config.get("ROAD_CLDICE_WEIGHT", 0.0)) > 0.0:
+            self.log('val_road_cldice', losses["road_cldice"], on_step=False, on_epoch=True)
+            self.log('val_mask_bce', losses["mask_bce"], on_step=False, on_epoch=True)
         if orientation_scores is not None:
-            self.log('val_orientation_loss', orientation_loss, on_step=False, on_epoch=True, prog_bar=True)
-        self.log('val_loss', loss, on_step=False, on_epoch=True, prog_bar=True)
+            self.log('val_orientation_loss', losses["orientation_loss"], on_step=False, on_epoch=True, prog_bar=True)
+        if self.topo_net.last_scale_gate_mean is not None:
+            self.log('val_scale_gate_mean', self.topo_net.last_scale_gate_mean, on_step=False, on_epoch=True)
+        self.log('val_loss', losses["loss"], on_step=False, on_epoch=True, prog_bar=True)
 
         self.keypoint_iou.update(mask_scores[..., 0], keypoint_mask)
         self.road_iou.update(mask_scores[..., 1], road_mask)
@@ -572,29 +819,44 @@ class SAMRoadplus(pl.LightningModule):
         # rgb: [B, H, W, C]
         x = rgb.permute(0, 3, 1, 2)
         x = (x - self.pixel_mean) / self.pixel_std
-        image_embeddings = self.image_encoder(x)
-        decoder_output = self.map_decoder(image_embeddings)
+        image_embeddings, topo_embeddings = self._encode_image(x)
+        decoder_output, fine_map = self._decode_maps(image_embeddings, normalized_x=x)
         mask_scores = torch.sigmoid(decoder_output[:, :2])
         orientation_scores = (F.normalize(decoder_output[:, 2:4], dim=1, eps=1e-6)
                               if self.config.get("CURVED_EVIDENCE", False) else None)
         mask_scores = mask_scores.permute(0, 2, 3, 1) # [B, H, W, 2]
-        return mask_scores, image_embeddings, orientation_scores
+        if fine_map is None and topo_embeddings is image_embeddings:
+            return mask_scores, image_embeddings, orientation_scores
+        packed_features = {
+            "topo": topo_embeddings,
+            "fine": (fine_map.half() if fine_map.is_cuda else fine_map) if fine_map is not None else None,
+        }
+        return mask_scores, packed_features, orientation_scores
 
     def infer_toponet(self, image_embeddings, graph_points, pairs, valid, mask_scores,
                       orientation_scores=None):
         """
-        image_embeddings: [B, D, h, w]
+        image_embeddings: [B, D, h, w] or packed dict {"topo": ..., "fine": ...}
         graph_points: [B, N_points, 2]
         pairs: [B, N_samples, N_pairs, 2]
         valid: [B, N_samples, N_pairs]
         mask_scores: [B, 2, H, W]
         """
+        if isinstance(image_embeddings, dict):
+            topo_embeddings = image_embeddings["topo"]
+            fine_map = image_embeddings.get("fine")
+        else:
+            topo_embeddings = image_embeddings
+            fine_map = None
+
         sampled_tgt, new_points, sampled_src = self.bilinear_sampler(
-            image_embeddings, graph_points, mask_scores=mask_scores, resample=False
+            topo_embeddings, graph_points, mask_scores=mask_scores, resample=False
         )
+        fine_src = bilinear_sample_nodes(fine_map, graph_points, self.image_size) if fine_map is not None else None
         _, topo_scores = self.topo_net(
             graph_points, sampled_src, graph_points, sampled_src, pairs, valid,
-            mask_scores, orientation_scores
+            mask_scores, orientation_scores,
+            fine_features=fine_src, fine_features_o=fine_src,
         )
         return topo_scores
 
@@ -607,8 +869,18 @@ class SAMRoadplus(pl.LightningModule):
             }
             param_dicts.append(encoder_params)
 
+        decoder_list = list(self.map_decoder.parameters())
+        if self.fine_spatial_adapter is not None:
+            decoder_list.extend(self.fine_spatial_adapter.parameters())
+        if self.high_res_stem is not None:
+            decoder_list.extend(self.high_res_stem.parameters())
+        if self.vit_mid_adapter is not None:
+            decoder_list.extend(self.vit_mid_adapter.parameters())
+        if len(self.vit_mid_extra_adapters) > 0:
+            decoder_list.extend(self.vit_mid_extra_adapters.parameters())
+
         decoder_params = [{
-            'params': [p for p in self.map_decoder.parameters()],
+            'params': decoder_list,
             'lr': self.config.BASE_LR
         }]
         param_dicts += decoder_params

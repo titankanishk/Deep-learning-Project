@@ -10,16 +10,19 @@ import numpy as np
 import torch
 from addict import Dict
 
+EXTENSIONS_DIR = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = EXTENSIONS_DIR.parent
+ROOT = PROJECT_ROOT / "sam_road"
+for _p in (ROOT, EXTENSIONS_DIR, PROJECT_ROOT / "scripts"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
 import graph_utils
 from dataset import GraphLabelGenerator, inject_false_positive_nodes
 from model_roadplus import BilinearSamplerPlus, vectorized_curve_samples, vectorized_node_resampling
 from node_diagnostics import node_set_discrepancy
 from on_policy_nodes import build_on_policy_targets
 from error_stratification import curvature_error_counts, junction_error_counts
-
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent / "scripts"))
 from evaluate_deepglobe import _binary_metrics
 TILES = ["AOI_2_Vegas_1001", "AOI_2_Vegas_1002", "AOI_2_Vegas_1003"]
 CONFIG = Dict({

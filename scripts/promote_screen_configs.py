@@ -21,7 +21,7 @@ def main():
     grouped = {}
     for row in rows:
         source = row.get("config")
-        if row.get("status") != "completed" or not source:
+        if row.get("status") != "completed" or not source or "--fast_dev_run" in (row.get("flags") or ""):
             continue
         effective_path = SAM_ROAD / source
         if not effective_path.is_file():

@@ -32,6 +32,7 @@ parser.add_argument(
     "--output_dir", default=None, help="Name of the output dir, if not specified will use timestamp"
 )
 parser.add_argument("--device", default="cuda", help="device to use for training")
+parser.add_argument("--split", choices=["test", "validation"], default="test", help="dataset split to evaluate")
 args = parser.parse_args()
 
 
@@ -283,11 +284,13 @@ if __name__ == "__main__":
     net.to(device)
 
     if config.DATASET == 'cityscale':
-        _, _, test_img_indices = cityscale_data_partition()
+        _, val_img_indices, test_img_indices = cityscale_data_partition()
+        eval_img_indices = val_img_indices if args.split == "validation" else test_img_indices
         rgb_pattern = './cityscale/20cities/region_{}_sat.png'
         gt_graph_pattern = 'cityscale/20cities/region_{}_graph_gt.pickle'
     elif config.DATASET == 'spacenet':
-        _, _, test_img_indices = spacenet_data_partition()
+        _, val_img_indices, test_img_indices = spacenet_data_partition()
+        eval_img_indices = val_img_indices if args.split == "validation" else test_img_indices
         rgb_pattern = './spacenet/RGB_1.0_meter/{}__rgb.png'
         gt_graph_pattern = './spacenet/RGB_1.0_meter/{}__gt_graph.p'
     
@@ -299,7 +302,7 @@ if __name__ == "__main__":
     
     total_inference_seconds = 0.0
 
-    for img_id in test_img_indices:
+    for img_id in eval_img_indices:
         print(f'Processing {img_id}')
         # [H, W, C] RGB
         img = read_rgb_img(rgb_pattern.format(img_id))

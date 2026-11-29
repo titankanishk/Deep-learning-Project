@@ -104,6 +104,51 @@ def inject_false_positive_nodes(graph_points, pairs, connected, valid, road_mask
     return graph_points, pairs, connected, valid
 
 
+def apply_rgb_shadow_occlusion(rgb_patch, road_mask_patch, prob=0.5):
+    """Apply realistic building/canopy shadow darkening on RGB while keeping GT annotations untouched."""
+    if prob <= 0.0 or np.random.random() >= prob:
+        return rgb_patch
+
+    h, w = rgb_patch.shape[:2]
+    road_yx = np.argwhere(road_mask_patch > 127) if road_mask_patch is not None else np.empty((0, 2), dtype=np.int64)
+    has_road = len(road_yx) > 0
+
+    alpha_mask = np.ones((h, w), dtype=np.float32)
+    num_shadows = int(np.random.randint(2, 5))
+    for _ in range(num_shadows):
+        if has_road and np.random.random() < 0.75:
+            cy, cx = road_yx[np.random.randint(len(road_yx))]
+        else:
+            cy = int(np.random.randint(0, h))
+            cx = int(np.random.randint(0, w))
+
+        shape_mask = np.zeros((h, w), dtype=np.float32)
+        if np.random.random() < 0.5:
+            # Rotated rectangular building shadow across road corridors.
+            rect_w = float(np.random.randint(10, 26))
+            rect_h = float(np.random.randint(16, 48))
+            angle = float(np.random.uniform(0.0, 180.0))
+            box = cv2.boxPoints(((float(cx), float(cy)), (rect_w, rect_h), angle))
+            cv2.fillPoly(shape_mask, [np.round(box).astype(np.int32)], 1.0)
+            shape_mask = cv2.GaussianBlur(shape_mask, (5, 5), 1.2)
+        else:
+            # Irregular multi-lobe tree canopy shadow.
+            for _ in range(int(np.random.randint(2, 4))):
+                ox = int(cx + np.random.randint(-8, 9))
+                oy = int(cy + np.random.randint(-8, 9))
+                ax1 = int(np.random.randint(6, 15))
+                ax2 = int(np.random.randint(6, 15))
+                ang = float(np.random.uniform(0.0, 180.0))
+                cv2.ellipse(shape_mask, (ox, oy), (ax1, ax2), ang, 0.0, 360.0, 1.0, -1)
+            shape_mask = cv2.GaussianBlur(shape_mask, (7, 7), 2.0)
+
+        drop_strength = float(np.random.uniform(0.50, 0.80))
+        alpha_mask *= (1.0 - drop_strength * np.clip(shape_mask, 0.0, 1.0))
+
+    occluded = np.clip(rgb_patch.astype(np.float32) * alpha_mask[..., None], 0.0, 255.0)
+    return occluded.astype(rgb_patch.dtype)
+
+
 class GraphLabelGenerator():
     def __init__(self, config, full_graph, coord_transform):
         self.config = config
@@ -129,21 +174,14 @@ class GraphLabelGenerator():
         self.full_graph_subdivide = graph_utils.subdivide_graph(self.full_graph_origin, self.subdivide_resolution)
         # np array, maybe faster
         self.subdivide_points = np.array(self.full_graph_subdivide.vs['point'])
-        # pre-build spatial index
-        # rtree for box queries
-        self.graph_rtee = rtree.index.Index()
-        for i, v in enumerate(self.subdivide_points):
-            x, y = v
-            # hack to insert single points
-            self.graph_rtee.insert(i, (x, y, x, y))
-        # kdtree for spherical query
-        self.graph_kdtree = scipy.spatial.KDTree(self.subdivide_points)
+        # kdtree for spherical query (used only during initialization)
+        graph_kdtree = scipy.spatial.KDTree(self.subdivide_points)
 
         # pre-exclude points near crossover points
         crossover_exclude_radius = 4
         exclude_indices = set()
         for p in self.crossover_points:
-            nearby_indices = self.graph_kdtree.query_ball_point(p, crossover_exclude_radius)
+            nearby_indices = graph_kdtree.query_ball_point(p, crossover_exclude_radius)
             exclude_indices.update(nearby_indices)
         self.exclude_indices = exclude_indices
 
@@ -163,13 +201,15 @@ class GraphLabelGenerator():
         # near itsc
         for i in itsc_indices:
             p = self.subdivide_points[i]
-            nearby_indices = self.graph_kdtree.query_ball_point(p, interesting_radius)
+            nearby_indices = graph_kdtree.query_ball_point(p, interesting_radius)
             interesting_indices.update(nearby_indices)
         for p in self.crossover_points:
-            nearby_indices = self.graph_kdtree.query_ball_point(np.array(p), interesting_radius)
+            nearby_indices = graph_kdtree.query_ball_point(np.array(p), interesting_radius)
             interesting_indices.update(nearby_indices)
         self.sample_weights = np.full((point_num, ), 0.1, dtype=np.float32)
         self.sample_weights[list(interesting_indices)] = 0.9
+        # Release temporary init-only structures to save host RAM across 2k+ tiles.
+        del self.full_graph_origin, self.crossover_points, graph_kdtree
 
     def orientation_patch(self, patch, rot_index=0):
         """Rasterize undirected GT edge tangents, ignoring ambiguous junction pixels."""
@@ -228,11 +268,19 @@ class GraphLabelGenerator():
         valid = np.rot90(valid, rot_index).copy()
         return tangents, valid
 
+    def _query_box(self, box):
+        qx0, qy0, qx1, qy1 = box
+        if len(self.subdivide_points) == 0:
+            return []
+        pts = self.subdivide_points
+        mask = (pts[:, 0] >= qx0) & (pts[:, 0] <= qx1) & (pts[:, 1] >= qy0) & (pts[:, 1] <= qy1)
+        return np.nonzero(mask)[0].tolist()
+
     def patch_graph(self, patch, rot_index=0, context=128):
         """Return a local subdivided GT graph for on-policy node supervision."""
         (x0, y0), (x1, y1) = patch
         box = (x0 - context, y0 - context, x1 + context, y1 + context)
-        old_indices = sorted(set(self.graph_rtee.intersection(box)))
+        old_indices = sorted(set(self._query_box(box)))
         if not old_indices:
             return np.zeros((0, 2), np.float32), np.zeros((0, 2), np.int64)
         old_to_new = {old: new for new, old in enumerate(old_indices)}
@@ -253,7 +301,7 @@ class GraphLabelGenerator():
     def sample_patch(self, patch, rot_index = 0):
         (x0, y0), (x1, y1) = patch
         query_box = (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
-        patch_indices_all = set(self.graph_rtee.intersection(query_box))
+        patch_indices_all = set(self._query_box(query_box))
         patch_indices = patch_indices_all - self.exclude_indices
 
         # Use NMS to downsample, params shall resemble inference time
@@ -490,8 +538,13 @@ class SatMapDataset(Dataset):
         self.split = split
         self.tile_indices = tile_indices
         
-        # Stores all imgs in memory.
+        self.lazy_image_load = bool(config.get("LAZY_IMAGE_LOAD", True))
+        self._cached_tile_idx = -1
+        self._cached_tile_data = None
+
+        # Stores paths (when lazy) or images in memory.
         self.rgbs, self.keypoint_masks, self.road_masks = [], [], []
+        self.rgb_paths, self.keypoint_mask_paths, self.road_mask_paths = [], [], []
         # For graph label generation.
         self.graph_label_generators = []
 
@@ -514,9 +567,16 @@ class SatMapDataset(Dataset):
                 print(f'===== skipped empty tile {tile_idx} =====')
                 continue
 
-            self.rgbs.append(read_rgb_img(rgb_path))
-            self.road_masks.append(cv2.imread(road_mask_path, cv2.IMREAD_GRAYSCALE))
-            self.keypoint_masks.append(cv2.imread(keypoint_mask_path, cv2.IMREAD_GRAYSCALE))
+            if self.lazy_image_load:
+                if not (os.path.isfile(rgb_path) and os.path.isfile(road_mask_path) and os.path.isfile(keypoint_mask_path)):
+                    raise FileNotFoundError(f'Missing image/mask files for tile {tile_idx}')
+                self.rgb_paths.append(rgb_path)
+                self.road_mask_paths.append(road_mask_path)
+                self.keypoint_mask_paths.append(keypoint_mask_path)
+            else:
+                self.rgbs.append(read_rgb_img(rgb_path))
+                self.road_masks.append(cv2.imread(road_mask_path, cv2.IMREAD_GRAYSCALE))
+                self.keypoint_masks.append(cv2.imread(keypoint_mask_path, cv2.IMREAD_GRAYSCALE))
             graph_label_generator = GraphLabelGenerator(config, gt_graph_adj, coord_transform)
             self.graph_label_generators.append(graph_label_generator)
             
@@ -542,10 +602,21 @@ class SatMapDataset(Dataset):
         else:
             return len(self.eval_patches)
 
+    def _get_tile_arrays(self, img_idx):
+        if not self.lazy_image_load:
+            return self.rgbs[img_idx], self.keypoint_masks[img_idx], self.road_masks[img_idx]
+        if self._cached_tile_idx != img_idx or self._cached_tile_data is None:
+            rgb = read_rgb_img(self.rgb_paths[img_idx])
+            kp = cv2.imread(self.keypoint_mask_paths[img_idx], cv2.IMREAD_GRAYSCALE)
+            road = cv2.imread(self.road_mask_paths[img_idx], cv2.IMREAD_GRAYSCALE)
+            self._cached_tile_idx = img_idx
+            self._cached_tile_data = (rgb, kp, road)
+        return self._cached_tile_data
+
     def __getitem__(self, idx):
         # Sample a patch.
         if self.is_train:
-            img_idx = np.random.randint(low=0, high=len(self.rgbs))
+            img_idx = np.random.randint(low=0, high=len(self.graph_label_generators))
             begin_x = np.random.randint(low=self.sample_min, high=self.sample_max+1)
             begin_y = np.random.randint(low=self.sample_min, high=self.sample_max+1)
             end_x, end_y = begin_x + self.config.PATCH_SIZE, begin_y + self.config.PATCH_SIZE
@@ -554,9 +625,10 @@ class SatMapDataset(Dataset):
             img_idx, (begin_x, begin_y), (end_x, end_y) = self.eval_patches[idx]
         
         # Crop patch imgs and masks
-        rgb_patch = self.rgbs[img_idx][begin_y:end_y, begin_x:end_x, :]
-        keypoint_mask_patch = self.keypoint_masks[img_idx][begin_y:end_y, begin_x:end_x]
-        road_mask_patch = self.road_masks[img_idx][begin_y:end_y, begin_x:end_x]
+        rgb_full, kp_full, road_full = self._get_tile_arrays(img_idx)
+        rgb_patch = rgb_full[begin_y:end_y, begin_x:end_x, :]
+        keypoint_mask_patch = kp_full[begin_y:end_y, begin_x:end_x]
+        road_mask_patch = road_full[begin_y:end_y, begin_x:end_x]
 
         # Augmentation
         rot_index = 0
@@ -592,6 +664,9 @@ class SatMapDataset(Dataset):
             graph_points, pairs, connected, valid, road_mask_patch, inject_fp_nodes,
             float(self.config.get("ROAD_NMS_RADIUS", 16)),
         )
+
+        rgb_shadow_prob = float(self.config.get("RGB_SHADOW_AUG_PROB", 0.0)) if self.is_train else 0.0
+        rgb_patch = apply_rgb_shadow_occlusion(rgb_patch, road_mask_patch, prob=rgb_shadow_prob)
         
         # rgb: [H, W, 3] 0-255
         # masks: [H, W] 0-1

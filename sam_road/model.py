@@ -16,6 +16,12 @@ from sam.segment_anything.modeling.mask_decoder import MaskDecoder
 from sam.segment_anything.modeling.prompt_encoder import PromptEncoder
 from sam.segment_anything.modeling.transformer import TwoWayTransformer
 from sam.segment_anything.modeling.common import LayerNorm2d
+from pathlib import Path
+import sys
+
+EXTENSIONS_DIR = Path(__file__).resolve().parents[1] / "extensions"
+if str(EXTENSIONS_DIR) not in sys.path:
+    sys.path.insert(0, str(EXTENSIONS_DIR))
 from node_diagnostics import node_set_discrepancy
 
 import wandb

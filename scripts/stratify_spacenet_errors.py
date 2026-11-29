@@ -14,22 +14,26 @@ import yaml
 
 PROJECT = Path(__file__).resolve().parents[1]
 SAM_ROAD = PROJECT / "sam_road"
-sys.path.insert(0, str(SAM_ROAD))
+EXTENSIONS = PROJECT / "extensions"
+for _p in (SAM_ROAD, EXTENSIONS):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from dataset import spacenet_data_partition
 from error_stratification import curvature_error_counts, junction_error_counts, summarize_counts
 
 
-def _merge_metrics(run_id, result):
+def _merge_metrics(run_id, result, split="test"):
     path = SAM_ROAD / "results.csv"
     with path.open(newline="") as f:
         rows = list(csv.DictReader(f))
     found = False
+    metric_key = "spacenet_error_stratification" if split == "test" else "spacenet_val_error_stratification"
     for row in rows:
         if row.get("run_id") != run_id:
             continue
         found = True
         metrics = json.loads(row.get("metrics") or "{}")
-        metrics["spacenet_error_stratification"] = result
+        metrics[metric_key] = result
         row["metrics"] = json.dumps(metrics, sort_keys=True)
     if not found:
         raise KeyError(f"run_id {run_id} not found in {path}")
@@ -45,12 +49,14 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--run_id", required=True)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--split", choices=["test", "validation"], default="test")
     args = parser.parse_args()
     with Path(args.config).open() as f:
         config = yaml.safe_load(f)
 
     output_dir = Path(args.output_dir).resolve()
-    _, _, tile_ids = spacenet_data_partition()
+    _, val_ids, test_ids = spacenet_data_partition()
+    tile_ids = val_ids if args.split == "validation" else test_ids
     if args.limit:
         tile_ids = tile_ids[:args.limit]
     curvature_totals = {name: {"tp": 0, "fp": 0, "fn": 0, "sampled_centerline_pixels": 0}
@@ -97,7 +103,7 @@ def main():
         },
     }
     (output_dir / "error_stratification.json").write_text(json.dumps(result, indent=2))
-    _merge_metrics(args.run_id, result)
+    _merge_metrics(args.run_id, result, split=args.split)
     print(json.dumps(result, indent=2))
 
 

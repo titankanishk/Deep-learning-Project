@@ -18,13 +18,14 @@ PROJECT = Path(__file__).resolve().parents[1]
 SAM_ROAD = PROJECT / "sam_road"
 
 
-def _merge_results_csv(run_id, values):
+def _merge_results_csv(run_id, values, split="test"):
     path = SAM_ROAD / "results.csv"
     if not path.exists():
         raise FileNotFoundError(f"Training results log not found: {path}")
     with path.open(newline="") as f:
         rows = list(csv.DictReader(f))
     found = False
+    metric_key = "spacenet_test" if split == "test" else "spacenet_val"
     for row in rows:
         if row.get("run_id") == run_id:
             found = True
@@ -32,7 +33,7 @@ def _merge_results_csv(run_id, values):
                 metrics = json.loads(row.get("metrics") or "{}")
             except json.JSONDecodeError:
                 metrics = {"training_metrics_unparsed": row.get("metrics", "")}
-            metrics["spacenet_test"] = values
+            metrics[metric_key] = values
             row["metrics"] = json.dumps(metrics, sort_keys=True)
     if not found:
         raise KeyError(f"run_id {run_id} not found in {path}")
@@ -48,6 +49,7 @@ def main():
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--run_id")
     parser.add_argument("--output_name")
+    parser.add_argument("--split", choices=["test", "validation"], default="test")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("GPU is unavailable; SpaceNet evaluation was not started")
@@ -58,7 +60,8 @@ def main():
     run_id = args.run_id or config.get("RUN_ID")
     if not run_id:
         raise ValueError("run_id is required or must be present in the effective experiment config")
-    output_name = args.output_name or f"spacenet_test_{run_id}"
+    split_tag = "test" if args.split == "test" else "val"
+    output_name = args.output_name or f"spacenet_{split_tag}_{run_id}"
     output_dir = SAM_ROAD / "save" / output_name
     metrics_already_present = output_dir.exists() and (output_dir / "topo.json").exists() and (output_dir / "results" / "apls.json").exists()
     if output_dir.exists() and not metrics_already_present:
@@ -72,6 +75,7 @@ def main():
                 sys.executable, "inferencer.py", "--config", str(config_path),
                 "--checkpoint", str(Path(args.checkpoint).resolve()),
                 "--output_dir", output_name,
+                "--split", args.split,
             ]
             subprocess.run(infer_cmd, cwd=SAM_ROAD, stdout=log, stderr=subprocess.STDOUT, check=True)
 
@@ -80,7 +84,18 @@ def main():
             with tempfile.TemporaryDirectory(prefix="samroad_metrics_") as tmp:
                 tmp_root = Path(tmp)
                 shutil.copytree(SAM_ROAD / "spacenet_metrics", tmp_root / "spacenet_metrics")
-                (tmp_root / "spacenet").symlink_to(SAM_ROAD / "spacenet", target_is_directory=True)
+                if args.split == "validation":
+                    sn_tmp = tmp_root / "spacenet"
+                    sn_tmp.mkdir()
+                    (sn_tmp / "RGB_1.0_meter").symlink_to(SAM_ROAD / "spacenet" / "RGB_1.0_meter", target_is_directory=True)
+                    (sn_tmp / "processed").symlink_to(SAM_ROAD / "spacenet" / "processed", target_is_directory=True)
+                    split_data = json.loads((SAM_ROAD / "spacenet" / "data_split.json").read_text())
+                    (sn_tmp / "data_split.json").write_text(json.dumps({
+                        **split_data,
+                        "test": split_data["validation"],
+                    }))
+                else:
+                    (tmp_root / "spacenet").symlink_to(SAM_ROAD / "spacenet", target_is_directory=True)
                 (tmp_root / "save").symlink_to(SAM_ROAD / "save", target_is_directory=True)
                 metric_dir = tmp_root / "spacenet_metrics"
                 subprocess.run(["bash", "topo.bash", f"save/{output_name}"], cwd=metric_dir,
@@ -95,6 +110,7 @@ def main():
         subprocess.run([
             sys.executable, str(PROJECT / "scripts" / "stratify_spacenet_errors.py"),
             "--output_dir", str(output_dir), "--config", str(config_path), "--run_id", run_id,
+            "--split", args.split,
         ], cwd=PROJECT, stdout=log, stderr=subprocess.STDOUT, check=True)
     stratification = json.loads((output_dir / "error_stratification.json").read_text())
     values = {
@@ -104,8 +120,8 @@ def main():
         "apls": apls["final_APLS"],
         "error_stratification": stratification,
     }
-    _merge_results_csv(run_id, values)
-    print(json.dumps({"run_id": run_id, "output": str(output_dir), "metrics": values}, indent=2))
+    _merge_results_csv(run_id, values, split=args.split)
+    print(json.dumps({"run_id": run_id, "split": args.split, "output": str(output_dir), "metrics": values}, indent=2))
 
 
 if __name__ == "__main__":
