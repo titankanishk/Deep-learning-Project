@@ -2,7 +2,7 @@
 
 End-to-end topological road graph extraction ($I_{\text{RGB}} \in \mathbb{R}^{H \times W \times 3} \rightarrow G=(V,E)$) built on top of the embedded **SAM-Road / SAM-Road++** engine ([`sam_road/`](sam_road/)), with all custom multi-scale architectures, topology losses, diagnostics, and tests modularized in [`extensions/`](extensions/).
 
----
+
 
 ## Repository Structure
 
