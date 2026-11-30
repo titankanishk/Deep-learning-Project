@@ -44,6 +44,7 @@ Project/
 │   ├── EXPERIMENTS_SIMPLE_GUIDE.md
 │   ├── WEEKLY_EXPERIMENTS_PRESENTATION.pptx
 │   ├── figures/                      # Architecture diagrams, result plots & real SpaceNet overlays
+│   │   └── diagrams/                 # 8 transparent editable SVGs + editable PPTX vector pack
 │   └── archive/                      # Early baseline drafts & milestone reports
 │
 ├── checkpoints/                      # Pretrained anchors (gitignored) & tuning logs

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#C2410C"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-regions">
+    <rect x="280.0" y="102.0" width="330.0" height="360.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="280.0" y="102.0" width="330.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="645.0" y="102.0" width="575.0" height="292.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="645.0" y="102.0" width="575.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="280.0" y="446.0" width="1290.0" height="436.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="280.0" y="446.0" width="1290.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 787.0 238.0 L 798.0 238.0" fill="none" stroke="#1E3A8A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 927.0 238.0 L 938.0 238.0" fill="none" stroke="#1E3A8A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 1067.0 238.0 L 1078.0 238.0" fill="none" stroke="#1E3A8A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 240.0 282.0 L 296.0 282.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 594.0 392.0 L 626.0 392.0 L 626.0 238.0 L 658.0 238.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <rect x="599.0" y="214.0" width="54.0" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#1E3A8A" stroke-width="1.0"/>
+    <path d="M 1207.0 238.0 L 1252.0 238.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 445.0 448.0 L 445.0 495.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 240.0 558.0 L 300.0 558.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 240.0 610.0 L 270.0 610.0 L 270.0 712.0 L 300.0 712.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 1252.0 195.0 L 1232.0 195.0 L 1232.0 420.0 L 565.0 420.0 L 565.0 640.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arrow-navy)"/>
+    <rect x="1282.4" y="398.0" width="59.2" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#1E3A8A" stroke-width="1.0"/>
+    <path d="M 595.0 558.0 L 645.0 585.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 595.0 712.0 L 645.0 675.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 935.0 635.0 L 985.0 635.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1250.0 570.0 L 1295.0 570.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 1250.0 714.0 L 1295.0 714.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arrow-navy)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="30.0" y="195.0" width="210.0" height="175.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="38.0" y="203.0" width="194.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="40.0" y="338.0" width="190.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="296.0" y="148.0" width="298.0" height="72.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="296.0" y="232.0" width="298.0" height="92.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="296.0" y="336.0" width="298.0" height="112.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="306.0" y="416.0" width="278.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="658.0" y="150.0" width="129.0" height="175.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="666.0" y="158.0" width="113.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="668.0" y="293.0" width="109.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="798.0" y="150.0" width="129.0" height="175.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="806.0" y="158.0" width="113.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="808.0" y="293.0" width="109.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="938.0" y="150.0" width="129.0" height="175.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="946.0" y="158.0" width="113.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="948.0" y="293.0" width="109.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="1078.0" y="150.0" width="129.0" height="175.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="1086.0" y="158.0" width="113.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="1088.0" y="293.0" width="109.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="658.0" y="336.0" width="549.0" height="46.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="1252.0" y="102.0" width="318.0" height="182.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="1260.0" y="110.0" width="302.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1262.0" y="252.0" width="298.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1252.0" y="298.0" width="318.0" height="96.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="30.0" y="515.0" width="210.0" height="165.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="38.0" y="523.0" width="194.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="40.0" y="648.0" width="190.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="300.0" y="495.0" width="295.0" height="125.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="308.0" y="503.0" width="279.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="310.0" y="588.0" width="275.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="300.0" y="640.0" width="295.0" height="145.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="308.0" y="648.0" width="279.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="310.0" y="753.0" width="275.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="645.0" y="515.0" width="290.0" height="240.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="653.0" y="523.0" width="274.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="655.0" y="723.0" width="270.0" height="24.0" rx="6.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="985.0" y="515.0" width="265.0" height="240.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="993.0" y="523.0" width="249.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="995.0" y="723.0" width="245.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1295.0" y="495.0" width="255.0" height="145.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="1303.0" y="503.0" width="239.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1305.0" y="608.0" width="235.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1295.0" y="658.0" width="255.0" height="112.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="300.0" y="805.0" width="1250.0" height="58.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#475569" stroke-width="1.8"/>
+  </g>
+  <g id="layer-text">
+    <text x="135.0" y="218.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Satellite RGB Input</text>
+    <text x="42.0" y="250.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#0F172A" text-anchor="start">256 × 256 RGB patch</text>
+    <text x="42.0" y="268.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="normal" fill="#475569" text-anchor="start">Resolution: 1.0 m/px</text>
+    <text x="42.0" y="286.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">Normalize: (x − μ) / σ</text>
+    <text x="135.0" y="352.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">I ∈ [B, 3, 256, 256]</text>
+    <text x="308.0" y="178.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">PatchEmbed (Conv 16×16, stride 16)</text>
+    <text x="308.0" y="196.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">+ learned pos_embed → [B, 16, 16, 768]</text>
+    <text x="308.0" y="264.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">12× Transformer Blocks (d=768, 12h)</text>
+    <text x="308.0" y="281.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start">Window Attn w=14; Global: [2, 5, 8, 11]</text>
+    <text x="308.0" y="298.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Output: feats ∈ [B, 16, 16, 768]</text>
+    <text x="308.0" y="357.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">SAM Neck</text>
+    <text x="308.0" y="374.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Conv1×1(768→256) → LN2d →</text>
+    <text x="308.0" y="391.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Conv3×3(256→256, p=1) → LN2d</text>
+    <text x="445.0" y="430.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">F_enc ∈ [B, 256, 16, 16]</text>
+    <text x="722.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Dec [0..2]</text>
+    <text x="722.5" y="203.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="middle">ConvT(256→128, s=2)</text>
+    <text x="722.5" y="218.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="middle">LN2d + GELU</text>
+    <text x="722.5" y="307.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">[B,128,32,32]</text>
+    <text x="862.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Dec [3..4]</text>
+    <text x="862.5" y="203.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="middle">ConvT(128→64, s=2)</text>
+    <text x="862.5" y="218.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="middle">GELU (stride 4)</text>
+    <text x="862.5" y="307.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">[B,64,64,64]</text>
+    <text x="1002.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Dec [5..6]</text>
+    <text x="1002.5" y="203.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="middle">ConvT(64→32, s=2)</text>
+    <text x="1002.5" y="218.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="middle">GELU (stride 2)</text>
+    <text x="1002.5" y="306.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="bold" fill="#334155" text-anchor="middle">[B,32,128,128]</text>
+    <text x="1142.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Head [7]</text>
+    <text x="1142.5" y="203.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="middle">ConvT(32→2, s=2)</text>
+    <text x="1142.5" y="218.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="middle">Logits → σ(·)</text>
+    <text x="1142.5" y="307.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">[B,2,256,256]</text>
+    <text x="932.5" y="361.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Decoder Scales:  8 m/px (32²) → 4 m/px (64²) → 2 m/px (128²) → 1 m/px (256²)</text>
+    <text x="1411.0" y="125.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Dense Probability Masks</text>
+    <text x="1264.0" y="157.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">M_kp = σ(Ŷ[:, 0]): Keypoints</text>
+    <text x="1264.0" y="174.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">M_road = σ(Ŷ[:, 1]): Road Surface</text>
+    <text x="1264.0" y="191.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Thresholds: KP &gt; 0.195 | Road &gt; 0.341</text>
+    <text x="1411.0" y="266.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">M̂ ∈ [B, 2, 256, 256]</text>
+    <text x="1411.0" y="331.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Baseline Mask Loss</text>
+    <text x="1411.0" y="349.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="middle">L_mask = BCEWithLogits(Ŷ, Y_gt)</text>
+    <text x="1411.0" y="365.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">Binary {0, 1} pixel supervision</text>
+    <text x="135.0" y="538.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Candidate Nodes V</text>
+    <text x="42.0" y="570.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">Train: GT subgraph</text>
+    <text x="42.0" y="586.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">(TOPO_SAMPLE_NUM=128)</text>
+    <text x="42.0" y="603.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">Infer: Priority NMS</text>
+    <text x="42.0" y="620.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">R ≤ 64 px, k ≤ 16 nbrs</text>
+    <text x="135.0" y="662.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">P ∈ [B, N, 2]</text>
+    <text x="447.5" y="518.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">BilinearSamplerPlus</text>
+    <text x="312.0" y="549.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">F.grid_sample(F_enc, norm(P))</text>
+    <text x="312.0" y="565.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">feature_proj(256→128) + ReLU</text>
+    <text x="447.5" y="602.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">f_src, f_tgt ∈ [B, M, 128]</text>
+    <text x="447.5" y="663.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">vectorized_extendline</text>
+    <text x="312.0" y="694.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Sample M_road along extended chord:</text>
+    <text x="312.0" y="709.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#0F172A" text-anchor="start">Pre(45) + Chord(60) + Post(45) = 150</text>
+    <text x="312.0" y="724.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">Offset Δ_ij = tgt_xy − src_xy ∈ ℝ²</text>
+    <text x="447.5" y="767.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">c_ij ∈ ℝ¹⁵⁰, Δ_ij ∈ ℝ²</text>
+    <text x="790.0" y="538.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Pair Concat &amp; pair_proj</text>
+    <text x="657.0" y="570.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">Concatenate along channel:</text>
+    <text x="657.0" y="588.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.5" font-weight="bold" fill="#9A3412" text-anchor="start">[ f_src ‖ f_tgt ‖ c_ij ‖ Δ_ij ]</text>
+    <text x="657.0" y="605.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="normal" fill="#0F172A" text-anchor="start">128 + 128 + 150 + 2 = 408-d</text>
+    <text x="657.0" y="623.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">Linear(408 → 128) + ReLU</text>
+    <text x="657.0" y="640.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">(M = N_samples × 16 pairs)</text>
+    <text x="790.0" y="737.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">z_pair ∈ [B, M, 128]</text>
+    <text x="1117.5" y="538.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Star Subgraph Transformer</text>
+    <text x="997.0" y="569.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Reshape → [B·N_s, 16, 128]</text>
+    <text x="997.0" y="587.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">3× TransformerEncoderLayer</text>
+    <text x="997.0" y="604.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">d_model=128, nhead=4</text>
+    <text x="997.0" y="621.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">dim_feedforward=128, drop=0.1</text>
+    <text x="997.0" y="637.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Valid-pair mask prevents NaN</text>
+    <text x="1117.5" y="737.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">H ∈ [B, S, 16, 128]</text>
+    <text x="1422.5" y="518.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Edge Logits &amp; Graph Output</text>
+    <text x="1307.0" y="549.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">output_proj: Linear(128→1)</text>
+    <text x="1307.0" y="566.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">ê_ij = σ(z_ij) &gt; 0.705 → E</text>
+    <text x="1307.0" y="584.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">Output Graph G = (V, E)</text>
+    <text x="1422.5" y="622.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">ê_ij ∈ [B, S, 16, 1]</text>
+    <text x="1422.5" y="691.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Topology Loss &amp; Baseline Config</text>
+    <text x="1422.5" y="708.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">L_topo = Masked BCE(z_ij, e_gt)</text>
+    <text x="1422.5" y="725.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">L_total = L_mask + L_topo</text>
+    <text x="1422.5" y="741.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">RESAMPLE=none | 5 ep | lr=2e-4</text>
+    <text x="925.0" y="827.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="middle">Controlled Baseline (0f2622ec656b): warm-start from e10.ckpt (80.11 / 70.85) → Val 0.8803 / 0.8936 | Test 80.48 / 71.40</text>
+    <text x="925.0" y="845.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">Notice Phase 2 bottlenecks: (1) F_enc blurs 16×16 spatial cues; (2) train_topo_loss saturates ~0.00006 on clean GT corridors</text>
+    <text x="626.0" y="226.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">F_enc</text>
+    <text x="1312.0" y="410.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">M_road</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="14.0" width="1010.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <text x="48.0" y="38.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#0F172A" text-anchor="start">SAM-Road++ Complete Baseline Architecture (SAMRoadplus)</text>
+    <text x="48.0" y="58.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">ViT-B ImageEncoderViT (16 m/px) → 4-stage MapDecoder → BilinearSamplerPlus + TopoNetPlus → Vector Graph G=(V,E)</text>
+    <rect x="1058.0" y="14.0" width="512.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <rect x="1078.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <text x="1103.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Baseline (SAM-Road++)</text>
+    <rect x="1265.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <text x="1290.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Our Additions</text>
+    <rect x="1418.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <text x="1443.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Feature Fusion</text>
+    <text x="294.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">1. SAM ViT-B ImageEncoderViT</text>
+    <text x="659.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">2. MapDecoder (4× ConvTranspose2d, 16× Upsample)</text>
+    <text x="294.0" y="464.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">3. TopoNetPlus Edge Connectivity Head (Pairwise Transformer)</text>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#C2410C"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-regions">
+    <rect x="30.0" y="102.0" width="755.0" height="345.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="30.0" y="102.0" width="755.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="815.0" y="102.0" width="755.0" height="345.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="815.0" y="102.0" width="755.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="30.0" y="468.0" width="755.0" height="315.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="30.0" y="468.0" width="755.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="815.0" y="468.0" width="755.0" height="315.0" rx="14.0" fill="#FFF7ED" fill-opacity="0.88" stroke="#C2410C" stroke-width="2.0"/>
+    <rect x="815.0" y="468.0" width="755.0" height="34.0" rx="10.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 388.0 234.0 L 406.0 234.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1043.0 231.0 L 1078.0 231.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1348.0 231.0 L 1382.0 231.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 258.0 590.0 L 290.0 590.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 540.0 590.0 L 572.0 590.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="152.0" width="340.0" height="165.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="56.0" y="160.0" width="324.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="58.0" y="285.0" width="320.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="406.0" y="152.0" width="361.0" height="165.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="48.0" y="330.0" width="719.0" height="102.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#C2410C" stroke-width="1.8"/>
+    <rect x="833.0" y="152.0" width="210.0" height="158.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="841.0" y="160.0" width="194.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="843.0" y="278.0" width="190.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1078.0" y="152.0" width="270.0" height="158.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="1086.0" y="160.0" width="254.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1088.0" y="278.0" width="250.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1382.0" y="152.0" width="170.0" height="158.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="1390.0" y="160.0" width="154.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="833.0" y="330.0" width="719.0" height="102.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="48.0" y="518.0" width="210.0" height="145.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="56.0" y="526.0" width="194.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="290.0" y="518.0" width="250.0" height="145.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="298.0" y="526.0" width="234.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="300.0" y="631.0" width="230.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="572.0" y="518.0" width="195.0" height="145.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="580.0" y="526.0" width="179.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="48.0" y="678.0" width="719.0" height="88.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#C2410C" stroke-width="1.8"/>
+    <rect x="833.0" y="518.0" width="719.0" height="145.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="833.0" y="678.0" width="719.0" height="88.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="30.0" y="800.0" width="1540.0" height="74.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#C2410C" stroke-width="1.8"/>
+  </g>
+  <g id="layer-text">
+    <text x="218.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">soft_skeletonize(·, iter=3)</text>
+    <text x="60.0" y="206.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Input: P = σ(M̂_road), Y = M_gt_road</text>
+    <text x="60.0" y="222.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">erode(x) = min(−Pool₃ₓ₁(−x), −Pool₁ₓ₃(−x))</text>
+    <text x="60.0" y="237.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">open(x)  = MaxPool₃ₓ₃(erode(x))</text>
+    <text x="60.0" y="253.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">3 iters matched to 1.9–2.9 px half-width</text>
+    <text x="218.0" y="299.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">S(P), S(Y) ∈ [B, 1, 256, 256]</text>
+    <text x="586.5" y="206.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="middle">Topological Precision &amp; Sensitivity</text>
+    <text x="586.5" y="222.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle">T_prec = (∑(S(P)⊙Y) + 1) / (∑S(P) + 1)</text>
+    <text x="586.5" y="237.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle">T_sens = (∑(S(Y)⊙P) + 1) / (∑S(Y) + 1)</text>
+    <text x="586.5" y="252.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.6" font-weight="bold" fill="#9A3412" text-anchor="middle">L_clDice = 1 − 2·T_prec·T_sens / (T_prec+T_sens+ε)</text>
+    <text x="586.5" y="267.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">Float32 computation (FP16-overflow safe)</text>
+    <text x="407.5" y="367.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">L_mask = L_BCE(Ŷ, Y_gt) + 0.04 · L_Dice(Ŷ_road) + 0.06 · L_clDice(Ŷ_road) + w_kp · L_Dice(Ŷ_kp)</text>
+    <text x="407.5" y="383.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#C2410C" text-anchor="middle">NMS Trap Caught in Exp 5: w_kp=0.03 expanded sparse binary keypoints (KP Prec 0.455 → 0.408),</text>
+    <text x="407.5" y="399.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#0F766E" text-anchor="middle">suppressing road dots in r=16 NMS.  Exp 6 set w_kp = 0.0 (clean BCE only on keypoint branch).</text>
+    <text x="938.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Predicted Mask Probs</text>
+    <text x="845.0" y="206.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">M̂ = [M_kp, M_road]</text>
+    <text x="845.0" y="222.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">L_mask uses UNMASKED</text>
+    <text x="845.0" y="238.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">clean M̂ logits</text>
+    <text x="938.0" y="292.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">[B, 2, 256, 256]</text>
+    <text x="1213.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3 Attenuation Holes</text>
+    <text x="1090.0" y="206.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Trigger: p = 0.50 (train only)</text>
+    <text x="1090.0" y="222.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">3× box size [8..14]×[8..14] px</text>
+    <text x="1090.0" y="238.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="start">keep = α ~ U(0, 0.15) (drops &gt;85%)</text>
+    <text x="1090.0" y="255.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">M_topo = M̂ * keep</text>
+    <text x="1213.0" y="292.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">Applied ONLY before TopoNet</text>
+    <text x="1467.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">TopoNetPlus</text>
+    <text x="1394.0" y="206.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">Corridor broken!</text>
+    <text x="1394.0" y="223.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">Must use ViT &amp;</text>
+    <text x="1394.0" y="239.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">EndpointCtx to</text>
+    <text x="1394.0" y="255.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">bridge gaps</text>
+    <text x="1192.5" y="367.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F766E" text-anchor="middle">Exp 5 vs. Exp 6 Hole Placement Comparison</text>
+    <text x="1192.5" y="383.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="middle">• Exp 5 (Uniform): random (x₀, y₀) — many holes hit background, leaving GT corridors untouched.</text>
+    <text x="1192.5" y="400.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">• Exp 6 (MASK_GAP_ROAD_FOCUSED=true): centers holes on M_road &gt; 0.30, ending TopoNet loss collapse.</text>
+    <text x="153.0" y="541.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Clean Train RGB Patch</text>
+    <text x="60.0" y="572.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Probability: 0.50</text>
+    <text x="60.0" y="589.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">2–4 shadows per tile</text>
+    <text x="60.0" y="606.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#0F766E" text-anchor="start">75% anchored on</text>
+    <text x="60.0" y="622.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">road_mask &gt; 127</text>
+    <text x="415.0" y="541.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Building &amp; Canopy Masks</text>
+    <text x="302.0" y="571.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">• 50% Rect (10–25×16–47 px)</text>
+    <text x="302.0" y="587.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">  rotated, GaussianBlur(σ=1.2)</text>
+    <text x="302.0" y="602.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">• 50% Multi-lobe canopy</text>
+    <text x="302.0" y="618.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">  2–3 ellipses (r∈[6,14], σ=2.0)</text>
+    <text x="415.0" y="645.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">Darken d ~ U(0.50, 0.80)</text>
+    <text x="669.5" y="541.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Occluded Input I'</text>
+    <text x="584.0" y="572.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">I' = I · Π(1 − d·S)</text>
+    <text x="584.0" y="589.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">GT Road/KP/Graph</text>
+    <text x="584.0" y="606.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">100% UNCHANGED!</text>
+    <text x="407.5" y="716.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="middle">Observed Trade-off in Exp 6: 50–80% luminance drop on 50% of training tiles lowered</text>
+    <text x="407.5" y="732.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="middle">clean-tile sensitivity (Val Road IoU 0.670→0.658) &amp; bright DeepGlobe zero-shot IoU (0.1623 vs 0.1801).</text>
+    <text x="1192.5" y="567.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">p_t = clip( e_gt·σ(z_ij) + (1−e_gt)·(1−σ(z_ij)),  10⁻⁴,  1.0 )</text>
+    <text x="1192.5" y="584.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#9A3412" text-anchor="middle">w̃_ij = (1 − p_t)^γ  /  max( mean_valid( (1 − p_t)^γ ).detach(),  0.1 )</text>
+    <text x="1192.5" y="601.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">L_topo = 3.0 · mean_{valid (i,j)} ( w̃_ij · BCEWithLogits(z_ij, e_gt) )</text>
+    <text x="1192.5" y="618.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">Mean-normalization preserves effective gradient scale while upweighting ambiguous shadow edges</text>
+    <text x="1192.5" y="716.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Calibration Effect Discovered in Exp 6 (Run 3f4db2e4e5ce, full 5 ep):</text>
+    <text x="1192.5" y="732.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="middle">At default T=0.705: Precision peaked at 0.9644 (R=0.8008). Post-hoc T=0.55/0.28 → R=0.8213, P=0.9472 (&lt;0.9573 base).</text>
+    <text x="800.0" y="831.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Combined Exp 6 Training Objective:    L_total  =  [ L_BCE + 0.04 L_Dice(road) + 0.06 L_clDice(road) ]  +  3.0 · L_topo^Focal(γ = 1.5)</text>
+    <text x="800.0" y="849.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="middle">(Exp 5 additionally included + 0.03 L_Dice(kp) and TOPO_FOCAL_GAMMA = 0.0; both used TOPO_POINT_JITTER = 1.5 px)</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="14.0" width="1010.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <text x="48.0" y="38.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#0F172A" text-anchor="start">Topology-Aware Losses &amp; Occlusion Regularization (Exp 5 &amp; 6)</text>
+    <text x="48.0" y="58.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Soft-clDice (iter=3), Road-Focused Mask Gaps (α≤0.15), Train-Only RGB Shadows, and Mean-Normalized Focal Topo Loss (γ=1.5)</text>
+    <rect x="1058.0" y="14.0" width="512.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <rect x="1078.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <text x="1103.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Baseline (SAM-Road++)</text>
+    <rect x="1265.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <text x="1290.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Our Additions</text>
+    <rect x="1418.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <text x="1443.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Feature Fusion</text>
+    <text x="44.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">1. Differentiable Soft-clDice &amp; Soft-Dice (L_mask — Exp 5 &amp; 6)</text>
+    <text x="829.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">2. Mask-Gap Feature Occlusion (apply_mask_gap_occlusion)</text>
+    <text x="44.0" y="486.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">3. Train-Only RGB Shadow Occlusion (Exp 6 — dataset.py L107–149)</text>
+    <text x="829.0" y="486.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">4. Mean-Normalized Focal Topology Loss (L_topo — Exp 6, γ=1.5)</text>
+  </g>
+</svg>
