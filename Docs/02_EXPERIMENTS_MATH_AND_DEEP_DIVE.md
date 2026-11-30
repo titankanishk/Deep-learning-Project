@@ -26,7 +26,7 @@ Given input RGB patch $I \in \mathbb{R}^{B \times H \times W \times 3}$ ($H = W 
 
 **Controlled Baseline Anchor (`0f2622ec656b`, 5 epochs, `RESAMPLE_MODE=none`):**
 - **Validation (`127` tiles):** `TOPO F1 = 0.8803` (`P = 0.9573`, `R = 0.8148`), `APLS = 0.8936`, `Road IoU = 0.6699`, `KP IoU = 0.2781`.
-- **Held-Out Test (`382` tiles):** `TOPO F1 = 0.8048`, `APLS = 0.7140` (tracks published `SAM-Road` `80.52 / 71.64` rather than published `SAM-Road++` `81.57 / 73.44` / `82.07 / 74.35` because it is a 5-epoch warm-start fine-tune without inference node-guided resampling or Global-Scale pretraining); **DeepGlobe Zero-Shot (`1,226` img):** `IoU = 0.1630`, `clDice = 0.3181`. *(Val→Test drops `~7.5%` F1 because mask IoU falls across every city even on untouched `e10.ckpt`, `0.6705 → 0.5472`, and Test holds more dense Shanghai `40.3%` vs `33.9%` and fewer Vegas grids `37.2%` vs `42.5%`.)*
+- **Held-Out Test (`382` tiles):** `TOPO F1 = 0.8048`, `APLS = 0.7140` (tracks published `SAM-Road` `80.52 / 71.64` rather than published `SAM-Road++` `Ours: 81.57 / 73.44` or Global-Scale `Ours*: 82.07 / 74.35`—this repo has neither the Global-Scale dataset/checkpoint nor an official SAM-Road++ checkpoint, and runs 5-epoch SpaceNet-only fine-tuning from `e10.ckpt` with `RESAMPLE_MODE=none`); **DeepGlobe Zero-Shot (`1,226` img):** `IoU = 0.1630`, `clDice = 0.3181`. *(Val→Test drops `~7.5%` F1 because mask IoU falls across every city even on untouched `e10.ckpt`, `0.6705 → 0.5472`, and Test holds more dense Shanghai `40.3%` vs `33.9%` and fewer Vegas grids `37.2%` vs `42.5%`.)*
 
 ---
 
