@@ -104,7 +104,7 @@ def inject_false_positive_nodes(graph_points, pairs, connected, valid, road_mask
     return graph_points, pairs, connected, valid
 
 
-def apply_rgb_shadow_occlusion(rgb_patch, road_mask_patch, prob=0.5):
+def apply_rgb_shadow_occlusion(rgb_patch, road_mask_patch, prob=0.5, strength_min=0.50, strength_max=0.80):
     """Apply realistic building/canopy shadow darkening on RGB while keeping GT annotations untouched."""
     if prob <= 0.0 or np.random.random() >= prob:
         return rgb_patch
@@ -142,7 +142,9 @@ def apply_rgb_shadow_occlusion(rgb_patch, road_mask_patch, prob=0.5):
                 cv2.ellipse(shape_mask, (ox, oy), (ax1, ax2), ang, 0.0, 360.0, 1.0, -1)
             shape_mask = cv2.GaussianBlur(shape_mask, (7, 7), 2.0)
 
-        drop_strength = float(np.random.uniform(0.50, 0.80))
+        lo = float(min(strength_min, strength_max))
+        hi = float(max(strength_min, strength_max))
+        drop_strength = float(np.random.uniform(lo, hi))
         alpha_mask *= (1.0 - drop_strength * np.clip(shape_mask, 0.0, 1.0))
 
     occluded = np.clip(rgb_patch.astype(np.float32) * alpha_mask[..., None], 0.0, 255.0)
@@ -666,7 +668,12 @@ class SatMapDataset(Dataset):
         )
 
         rgb_shadow_prob = float(self.config.get("RGB_SHADOW_AUG_PROB", 0.0)) if self.is_train else 0.0
-        rgb_patch = apply_rgb_shadow_occlusion(rgb_patch, road_mask_patch, prob=rgb_shadow_prob)
+        rgb_shadow_min = float(self.config.get("RGB_SHADOW_STRENGTH_MIN", 0.50))
+        rgb_shadow_max = float(self.config.get("RGB_SHADOW_STRENGTH_MAX", 0.80))
+        rgb_patch = apply_rgb_shadow_occlusion(
+            rgb_patch, road_mask_patch, prob=rgb_shadow_prob,
+            strength_min=rgb_shadow_min, strength_max=rgb_shadow_max,
+        )
         
         # rgb: [H, W, 3] 0-255
         # masks: [H, W] 0-1

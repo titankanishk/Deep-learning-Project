@@ -402,6 +402,66 @@ def decode_map_multiscale_residual(
     return mask_logits, {"8": feat_s8, "4": feat_s4, "2": feat_s2}
 
 
+class AsymmetricRoadDecoderHead(nn.Module):
+    """Dedicated road-only high-res residual refinement head isolated from keypoint gradients.
+
+    Preserves clean keypoint detection on the shared `map_decoder` while allowing
+    `HighResStemSkip`, mid-ViT residuals, Dice, and Soft-clDice to refine ONLY the
+    road mask channel and stride-4 fine features without blurring sparse keypoints.
+    """
+
+    def __init__(self, mid_dim=256, detach_base=True, zero_init=True):
+        super().__init__()
+        self.detach_base = bool(detach_base)
+        self.mid_proj_s4 = nn.Conv2d(mid_dim, 64, kernel_size=1, bias=False)
+        self.s4_refine = nn.Sequential(
+            nn.Conv2d(64, 64, kernel_size=3, padding=1, bias=False),
+            LayerNorm2d(64),
+            nn.GELU(),
+        )
+        self.up_s4_to_s2 = nn.Sequential(
+            nn.ConvTranspose2d(64, 32, kernel_size=2, stride=2, bias=False),
+            LayerNorm2d(32),
+            nn.GELU(),
+        )
+        self.s2_refine = nn.Sequential(
+            nn.Conv2d(32, 32, kernel_size=3, padding=1, bias=False),
+            LayerNorm2d(32),
+            nn.GELU(),
+        )
+        self.up_s2_to_s1 = nn.Sequential(
+            nn.ConvTranspose2d(32, 16, kernel_size=2, stride=2, bias=False),
+            nn.GELU(),
+        )
+        self.res_head = nn.Conv2d(16, 1, kernel_size=3, padding=1, bias=True)
+        if zero_init:
+            nn.init.zeros_(self.mid_proj_s4.weight)
+            nn.init.zeros_(self.res_head.weight)
+            nn.init.zeros_(self.res_head.bias)
+
+    def forward(self, dec_s4, dec_s2, stem_residuals=None, mid_res=None):
+        base_s4 = dec_s4.detach() if self.detach_base else dec_s4
+        base_s2 = dec_s2.detach() if self.detach_base else dec_s2
+
+        f4 = base_s4
+        if stem_residuals is not None and "4" in stem_residuals:
+            f4 = f4 + stem_residuals["4"]
+        if mid_res is not None:
+            mid_up = F.interpolate(
+                mid_res.float(), size=f4.shape[-2:], mode="bilinear", align_corners=False
+            ).to(f4.dtype)
+            f4 = f4 + self.mid_proj_s4(mid_up)
+        f4 = f4 + self.s4_refine(f4)
+
+        f2 = base_s2 + self.up_s4_to_s2(f4)
+        if stem_residuals is not None and "2" in stem_residuals:
+            f2 = f2 + stem_residuals["2"]
+        f2 = f2 + self.s2_refine(f2)
+
+        road_residual = self.res_head(self.up_s2_to_s1(f2))
+        return road_residual, f4
+
+
 def _soft_erode(img):
     p1 = -F.max_pool2d(-img, (3, 1), (1, 1), (1, 0))
     p2 = -F.max_pool2d(-img, (1, 3), (1, 1), (0, 1))

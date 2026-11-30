@@ -19,6 +19,7 @@ if str(EXTENSIONS_DIR) not in sys.path:
 from node_diagnostics import node_set_discrepancy
 from on_policy_nodes import build_on_policy_targets
 from multiscale_toponet import (
+    AsymmetricRoadDecoderHead,
     EndpointLocalContext,
     FineFeatureSpatialAdapter,
     HighResStemSkip,
@@ -445,6 +446,14 @@ class SAMRoadplus(pl.LightningModule):
         if config.get("HIGH_RES_STEM", False):
             self.high_res_stem = HighResStemSkip(in_chans=3, zero_init=zero_init)
 
+        self.decoupled_road_head = None
+        if config.get("DECOUPLED_ROAD_HEAD", False):
+            self.decoupled_road_head = AsymmetricRoadDecoderHead(
+                mid_dim=prompt_embed_dim,
+                detach_base=bool(config.get("DETACH_ROAD_BASE", True)),
+                zero_init=zero_init,
+            )
+
         raw_mid_blocks = config.get("VIT_MID_BLOCKS", None)
         vit_mid_idx = config.get("VIT_MID_BLOCK_IDX", None)
         if raw_mid_blocks:
@@ -534,7 +543,7 @@ class SAMRoadplus(pl.LightningModule):
     def _encode_image(self, x):
         if self.vit_mid_adapter is None:
             image_embeddings = self.image_encoder(x)
-            return image_embeddings, image_embeddings
+            return image_embeddings, image_embeddings, None
 
         feats = self.image_encoder.patch_embed(x)
         if self.image_encoder.pos_embed is not None:
@@ -554,12 +563,31 @@ class SAMRoadplus(pl.LightningModule):
             topo_embeddings = image_embeddings
         else:
             topo_embeddings = image_embeddings + mid_res
-        return image_embeddings, topo_embeddings
+        return image_embeddings, topo_embeddings, mid_res
 
-    def _decode_maps(self, image_embeddings, normalized_x=None):
+    def _decode_maps(self, image_embeddings, normalized_x=None, mid_res=None):
         stem_residuals = self.high_res_stem(normalized_x) if self.high_res_stem is not None else None
         use_pair_ms = bool(self.config.get("MULTISCALE_PAIR_EVIDENCE", False))
         decoder_fine_mix = bool(self.config.get("DECODER_FINE_MIX", False))
+        if self.decoupled_road_head is not None:
+            base_output, decoder_feats = decode_map_multiscale(self.map_decoder, image_embeddings)
+            road_residual, fine_road_s4 = self.decoupled_road_head(
+                decoder_feats["4"], decoder_feats["2"],
+                stem_residuals=stem_residuals, mid_res=mid_res,
+            )
+            road_logits = base_output[:, 1:2] + road_residual
+            if base_output.shape[1] > 2:
+                decoder_output = torch.cat([base_output[:, 0:1], road_logits, base_output[:, 2:]], dim=1)
+            else:
+                decoder_output = torch.cat([base_output[:, 0:1], road_logits], dim=1)
+            if not use_pair_ms:
+                return decoder_output, None
+            fine_stride = self.config.get("MULTISCALE_FINE_STRIDE", 4)
+            fine_map = fine_road_s4 if str(fine_stride) == "4" else select_fine_feature_map(decoder_feats, fine_stride)
+            if self.fine_spatial_adapter is not None:
+                fine_map = self.fine_spatial_adapter(fine_map)
+            return decoder_output, fine_map
+
         if not (use_pair_ms or stem_residuals is not None or decoder_fine_mix):
             return self.map_decoder(image_embeddings), None
 
@@ -586,9 +614,9 @@ class SAMRoadplus(pl.LightningModule):
         # rgb: [B, H, W, C]
         x = rgb.permute(0, 3, 1, 2)
         x = (x - self.pixel_mean) / self.pixel_std
-        image_embeddings, topo_embeddings = self._encode_image(x) # [B, 256, h, w]
+        image_embeddings, topo_embeddings, mid_res = self._encode_image(x) # [B, 256, h, w]
 
-        decoder_output, fine_map = self._decode_maps(image_embeddings, normalized_x=x)
+        decoder_output, fine_map = self._decode_maps(image_embeddings, normalized_x=x, mid_res=mid_res)
         mask_logits = decoder_output[:, :2]
         orientation_scores = (F.normalize(decoder_output[:, 2:4], dim=1, eps=1e-6)
                               if self.config.get("CURVED_EVIDENCE", False) else None)
@@ -819,8 +847,8 @@ class SAMRoadplus(pl.LightningModule):
         # rgb: [B, H, W, C]
         x = rgb.permute(0, 3, 1, 2)
         x = (x - self.pixel_mean) / self.pixel_std
-        image_embeddings, topo_embeddings = self._encode_image(x)
-        decoder_output, fine_map = self._decode_maps(image_embeddings, normalized_x=x)
+        image_embeddings, topo_embeddings, mid_res = self._encode_image(x)
+        decoder_output, fine_map = self._decode_maps(image_embeddings, normalized_x=x, mid_res=mid_res)
         mask_scores = torch.sigmoid(decoder_output[:, :2])
         orientation_scores = (F.normalize(decoder_output[:, 2:4], dim=1, eps=1e-6)
                               if self.config.get("CURVED_EVIDENCE", False) else None)
@@ -874,6 +902,8 @@ class SAMRoadplus(pl.LightningModule):
             decoder_list.extend(self.fine_spatial_adapter.parameters())
         if self.high_res_stem is not None:
             decoder_list.extend(self.high_res_stem.parameters())
+        if self.decoupled_road_head is not None:
+            decoder_list.extend(self.decoupled_road_head.parameters())
         if self.vit_mid_adapter is not None:
             decoder_list.extend(self.vit_mid_adapter.parameters())
         if len(self.vit_mid_extra_adapters) > 0:

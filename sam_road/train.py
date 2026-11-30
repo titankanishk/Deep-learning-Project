@@ -70,6 +70,7 @@ parser.add_argument("--vit_mid_block", type=int, default=None)
 parser.add_argument("--vit_mid_blocks", default=None)
 parser.add_argument("--vit_mid_to_decoder", action="store_true", default=None)
 parser.add_argument("--high_res_stem", action="store_true", default=None)
+parser.add_argument("--decoupled_road_head", action="store_true", default=None)
 parser.add_argument("--decoder_fine_mix", action="store_true", default=None)
 parser.add_argument("--road_cldice_weight", type=float, default=None)
 parser.add_argument("--road_dice_weight", type=float, default=None)
@@ -78,6 +79,8 @@ parser.add_argument("--topo_loss_weight", type=float, default=None)
 parser.add_argument("--mask_gap_aug_prob", type=float, default=None)
 parser.add_argument("--mask_gap_road_focused", action="store_true", default=None)
 parser.add_argument("--rgb_shadow_aug_prob", type=float, default=None)
+parser.add_argument("--rgb_shadow_strength_min", type=float, default=None)
+parser.add_argument("--rgb_shadow_strength_max", type=float, default=None)
 parser.add_argument("--topo_focal_gamma", type=float, default=None)
 parser.add_argument("--topo_point_jitter", type=float, default=None)
 parser.add_argument("--data_worker_num", type=int, default=None)
@@ -205,6 +208,7 @@ if __name__ == "__main__":
         config.VIT_MID_BLOCKS = config.get("VIT_MID_BLOCKS", None)
     config.VIT_MID_TO_DECODER = args.vit_mid_to_decoder if args.vit_mid_to_decoder is not None else config.get("VIT_MID_TO_DECODER", False)
     config.HIGH_RES_STEM = args.high_res_stem if args.high_res_stem is not None else config.get("HIGH_RES_STEM", False)
+    config.DECOUPLED_ROAD_HEAD = args.decoupled_road_head if args.decoupled_road_head is not None else config.get("DECOUPLED_ROAD_HEAD", False)
     config.DECODER_FINE_MIX = args.decoder_fine_mix if args.decoder_fine_mix is not None else config.get("DECODER_FINE_MIX", False)
     config.ROAD_CLDICE_WEIGHT = args.road_cldice_weight if args.road_cldice_weight is not None else config.get("ROAD_CLDICE_WEIGHT", 0.0)
     config.ROAD_DICE_WEIGHT = args.road_dice_weight if args.road_dice_weight is not None else config.get("ROAD_DICE_WEIGHT", 0.0)
@@ -213,6 +217,8 @@ if __name__ == "__main__":
     config.MASK_GAP_AUG_PROB = args.mask_gap_aug_prob if args.mask_gap_aug_prob is not None else config.get("MASK_GAP_AUG_PROB", 0.0)
     config.MASK_GAP_ROAD_FOCUSED = args.mask_gap_road_focused if args.mask_gap_road_focused is not None else config.get("MASK_GAP_ROAD_FOCUSED", False)
     config.RGB_SHADOW_AUG_PROB = args.rgb_shadow_aug_prob if args.rgb_shadow_aug_prob is not None else config.get("RGB_SHADOW_AUG_PROB", 0.0)
+    config.RGB_SHADOW_STRENGTH_MIN = args.rgb_shadow_strength_min if args.rgb_shadow_strength_min is not None else config.get("RGB_SHADOW_STRENGTH_MIN", 0.50)
+    config.RGB_SHADOW_STRENGTH_MAX = args.rgb_shadow_strength_max if args.rgb_shadow_strength_max is not None else config.get("RGB_SHADOW_STRENGTH_MAX", 0.80)
     config.TOPO_FOCAL_GAMMA = args.topo_focal_gamma if args.topo_focal_gamma is not None else config.get("TOPO_FOCAL_GAMMA", 0.0)
     config.TOPO_POINT_JITTER = args.topo_point_jitter if args.topo_point_jitter is not None else config.get("TOPO_POINT_JITTER", 0.0)
     if args.data_worker_num is not None:
@@ -226,9 +232,9 @@ if __name__ == "__main__":
         or config.CURVED_EVIDENCE or config.NMS_GT_TRAINING_NODES
         or config.MULTISCALE_PAIR_EVIDENCE or config.MULTISCALE_CORRIDOR
         or config.ENDPOINT_CONTEXT or config.VIT_MID_BLOCK_IDX is not None
-        or config.VIT_MID_BLOCKS or config.HIGH_RES_STEM or config.DECODER_FINE_MIX
-        or config.ROAD_CLDICE_WEIGHT or config.ROAD_DICE_WEIGHT or config.KP_DICE_WEIGHT
-        or config.MASK_GAP_ROAD_FOCUSED or config.TOPO_FOCAL_GAMMA
+        or config.VIT_MID_BLOCKS or config.HIGH_RES_STEM or config.DECOUPLED_ROAD_HEAD
+        or config.DECODER_FINE_MIX or config.ROAD_CLDICE_WEIGHT or config.ROAD_DICE_WEIGHT
+        or config.KP_DICE_WEIGHT or config.MASK_GAP_ROAD_FOCUSED or config.TOPO_FOCAL_GAMMA
     ) and not (
         config.get("ROAD_PLUS", False) or config.get("TOPONET_VERSION", "") == "road_plus"
     ):
@@ -283,6 +289,8 @@ if __name__ == "__main__":
         flags.append("--vit_mid_to_decoder")
     if config.HIGH_RES_STEM:
         flags.append("--high_res_stem")
+    if config.DECOUPLED_ROAD_HEAD:
+        flags.append("--decoupled_road_head")
     if config.DECODER_FINE_MIX:
         flags.append("--decoder_fine_mix")
     if config.ROAD_CLDICE_WEIGHT:
