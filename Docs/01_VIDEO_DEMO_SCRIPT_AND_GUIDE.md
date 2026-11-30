@@ -14,7 +14,7 @@ If someone opens this repository with zero prior context, this guide gives both 
 
 ## Before You Hit Record: The Story Arc in One Breath
 
-> *"We tried to beat SAM-Road++ on SpaceNet 3 road graph extraction. First, small node-sampling heuristics and naive on-policy targets didn't work—and our audit revealed **why**: the training loss metric (`0.982`) hid graph failures, a decoder channel edit accidentally wiped keypoint weights, and `~12.6%` of true road edges lacked nearby candidate dots before graph prediction even began. So we systematically rebuilt the pipeline: upgrading local multi-scale features (Exp 1–3, jumping Paris `+4.8%`), tapping mid-layer ViT Block 5 (`Exp 4`, winning overall Val TOPO F1 `0.8848`, Test Paris `+3.75%`, and DeepGlobe Zero-Shot `+10.5%`), adding a High-Res RGB Stem + Soft-clDice (`Exp 5`, breaking the frozen segmentation & curvature wall), and fixing Keypoint Dice suppression + Focal calibration (`Exp 6`, cutting graph fragmentation to our lowest `440` components)."*
+> *"We tried to improve `SAMRoadplus` on SpaceNet 3 road graph extraction. First, small node-sampling heuristics and naive on-policy targets didn't work—and our audit revealed **why**: the training loss metric (`0.982`) hid graph failures, a decoder channel edit accidentally wiped keypoint weights, and `~12.6%` of true road edges lacked nearby candidate dots before graph prediction even began. Across Phase 2 (`Exp 1–6`), **aggregate SpaceNet Test stayed at baseline parity (`80.36 / 71.46` vs. `80.48 / 71.40`, below published SAM-Road++ `81.57 / 73.44`)**, while our controlled ablations uncovered city-regime conflicts (`Paris +4.8%` in Exp 3 vs. `-4.1%` in Exp 2), broke the frozen mask/curvature wall (`Exp 5`), and boosted DeepGlobe zero-shot transfer (`IoU +10.5%` rel.) & Test Paris (`+3.75%`)."*
 
 ---
 
@@ -57,14 +57,14 @@ If someone opens this repository with zero prior context, this guide gives both 
 - **2:40 – 3:00:** Show [`viz_shanghai485_bridge_cut.png`](figures/viz_shanghai485_bridge_cut.png) (left panel: connected vs split graph).
 
 ### Word-for-Word Script
-> "Our closest SOTA baseline is **SAM-Road++** (`0f2622ec656b`, 5 fine-tuning epochs from `spacenet_vitb_256_e10.ckpt`). It has three stages:
+> "Our closest literature SOTA is **SAM-Road** (`80.52 / 71.64`) and **SAM-Road++** (`81.57 / 73.44`, or `82.07 / 74.35` with Global-Scale pretraining). For a strict hardware-matched controlled baseline under our RTX 4050 / MIG-24GB setup, we warm-started our in-house **`SAMRoadplus`** (`vectorized_extendline`, `RESAMPLE_MODE=none`) for **5 epochs** (`lr=2e-4`, `batch=8×8`) from official `SAM-Road` `spacenet_vitb_256_e10.ckpt` (`80.11 / 70.85`). It has three stages:
 > 1. **SAM ViT-B Encoder:** Converts $256 \times 256$ RGB into a $16\times$ downsampled $16 \times 16 \times 256$ embedding grid.
 > 2. **4-Stage Transposed-Conv Mask Decoder + Priority NMS:** Upsamples back to $256 \times 256$ to predict binary Road and Keypoint masks under pixel **Binary Cross-Entropy (BCE)**. Non-Maximum Suppression picks intersection keypoints first (`threshold = 0.195`, radius `8 px`), then road points (`threshold = 0.341`, radius `16 px`), giving keypoints priority.
 > 3. **TopoNet++:** For candidate node pairs within `64 px`, it samples ViT endpoint features via `BilinearSampler`, extracts `150` bilinear road-mask values along the straight line + `8 px` extensions (`vectorized_extendline`), and predicts edge connectivity using a Transformer under **masked pair-BCE loss**.
 >
-> **Controlled Baseline Scores:**  
-> On **Validation (127 tiles)**: **TOPO F1 = `0.8803`** (`P 0.9573`, `R 0.8148`), **APLS = `0.8936`**, Road IoU `0.6699`.  
-> On **Held-Out Test (382 tiles)**: **TOPO F1 = `0.8048`**, **APLS = `0.7140`**; **DeepGlobe Zero-Shot IoU = `0.1630`**.
+> **Controlled Baseline Scores (`0f2622ec656b`, 5 ep):**  
+> On **Validation (`127` tiles)**: **TOPO F1 = `0.8803`** (`P 0.9573`, `R 0.8148`), **APLS = `0.8936`**, Road IoU `0.6705`.  
+> On **Held-Out Test (`382` tiles)**: **TOPO F1 = `0.8048`**, **APLS = `0.7140`** (below published SAM-Road++ `81.57 / 73.44` because it is a 5-epoch fine-tune without resampling or Global-Scale pretraining); **DeepGlobe Zero-Shot IoU = `0.1630`**. Note also why Test drops from Val (`0.8803 → 0.8048`): `test` has fewer Vegas grids (`37.2%` vs. `42.5%`), more dense Shanghai (`40.3%` vs. `33.9%`), and sharper mask difficulty under fixed val thresholds (`Road IoU: 0.6705 → 0.5472`).
 >
 > **Two key baseline observations pushed our work:** First, Lightning's built-in `val topo_f1 ~0.982` only checks clean ground-truth points—so we built a true full-graph **`--split validation`** gate. Second, ViT's $16\times 16$ patches blur narrow roads, while `TopoNet` saturates (`train_topo_loss ~0.00006`) on clean GT corridors."
 
@@ -89,20 +89,20 @@ Split your 4 minutes cleanly into **4 tight beats (`~1 min` each)**:
   > - **Exp 1 (`PairScaleFusion`):** Samples stride-4 decoder features at endpoints with a learned gate $\sigma(g)$. It boosted Vegas (`0.9075 → 0.9165`), yet `train_topo_loss ~0.0005` caused the gate to shrink (`0.50 → 0.17`).
   > - **Exp 2 (`MultiWidthCorridor`):** Sampled lateral strips at $\{0, \pm 2.5, \pm 5.5\}\text{ px}$. Shanghai hit **`0.8644`**, **but Paris dropped `-0.0413`** because an 11-px swath bleeds into parallel alleys (`AOI_3_Paris_24` APLS `0.798 → 0.496`).
   > - **Exp 3 (`EndpointLocalContext`):** Replaced wide strips with dual polar rings (`r=4, 10 px × 8 angles`) around endpoints—**surging Paris Validation TOPO F1 `+0.0479` (`0.7584 → 0.8063`)** and endpoint recall to **`0.5969`**.
-  > - **Exp 4 (`ViTMidAdapter`, Block 5):** Tapped ViT Block 5 (`768-d`) into `TopoNet`. Unlike gated decoders, its norm grew `2.5×` (`3.66`), reaching our **best Validation TOPO F1 (`0.8848`, `+0.0045`)** and **Recall (`0.8225`, `+0.0077`)**. On **382 held-out Test tiles**, Exp 4 matched/beat Baseline APLS (`0.7146` vs `0.7140`), lifted **Test Paris by `+0.0375` F1**, and raised **DeepGlobe Zero-Shot IoU `+10.5%` relative (`0.1630 → 0.1801`)**."
+  > - **Exp 4 (`Exp 1 + FineSpatialAdapter + ViTMidAdapter`, Block 5):** Combined `PairScaleFusion` with intermediate **ViT Block 5** (`768-d`) features (without isolating Block 5 alone) on `seed=42`. Adapter norm grew `2.5×` (`3.66`), nudging **Validation TOPO F1 by `+0.0009` over Exp 1 (`0.8839 → 0.8848`) and `+0.0045` over baseline**, while **APLS remained slightly below baseline (`0.8885` vs `0.8936`)**. On **382 Held-Out Test tiles**, Exp 4 remained at aggregate parity (`80.36 / 71.46` vs. `80.48 / 71.40`), while lifting **Test Paris by `+0.0375` F1** and **DeepGlobe Zero-Shot IoU `+10.5%` rel. (`0.1630 → 0.1801`)**."
 
 #### Beat 4C (4:50 – 5:50) — Breaking the Frozen Mask Wall (`Exp 5`)
 - **Visual:** [arch_exp4_5.png](figures/arch_exp4_5.png) + [chart_masks_curv.png](figures/chart_masks_curv.png).
 - **Say:**
   > "Why didn't Exp 4 lift masks? Because Block 5 bypassed `map_decoder`, leaving `~12.6%` of GT edges missing any candidate node (`<12 px`). In **Exp 5**, we added a lightweight **71K-param `HighResStemSkip`** (`2m` & `4m` RGB skips directly into the decoder), routed **ViT Blocks `[5, 8]`** to **both** Decoder and TopoNet, added differentiable **`Soft-clDice`** ($\text{iter}=3$) alongside Dice, plus **Mask-Gap holes** & **`3×` Topo loss**.
-  > Even evaluated on its saved **Epoch 1** checkpoint (`2,646` steps), Exp 5 **broke the frozen segmentation wall**: best **Road Recall (`0.8761`, `+0.93%`)**, best **Centerline F1 across Straight/Moderate/Sharp bends (`0.8915 / 0.8995 / 0.9022`)**, fewest splits (`456` vs `465`), and best **Paris APLS (`0.9196`)**."
+  > Even when evaluated only on its saved **Epoch 1** checkpoint (`2,646` steps vs. `6,615` for Baseline and Exps 1–4), Exp 5 **broke the frozen segmentation wall**: best **Road Recall (`0.8761`, `+0.93%`)**, best **Centerline F1 across Straight/Moderate/Sharp bends (`0.8915 / 0.8995 / 0.9022` vs. Baseline `0.8879 / 0.8948 / 0.8977`)**, and best **Paris APLS (`0.9196`)**."
 
 #### Beat 4D (5:50 – 7:00) — Diagnosis & Exp 6 Calibration Synthesis
 - **Visual:** [arch_exp6.png](figures/arch_exp6.png) + [chart_bottlenecks.png](figures/chart_bottlenecks.png) + [viz_vegas1308_exp6_calibration.png](figures/viz_vegas1308_exp6_calibration.png).
 - **Say:**
   > "Exp 5 also exposed a subtle NMS trap: **Keypoint Dice (`0.03`) widened sparse keypoint blobs** (`KP Precision: 0.455 → 0.408`), causing priority-1 keypoints to suppress neighboring road dots inside `ROAD_NMS_RADIUS=16`.  
   > So in **Exp 6 (`Epoch 4`, `6,615` steps)** we set **`KP_DICE_WEIGHT = 0.0`**, moved shadow occlusion directly onto training **RGB patches** (GT intact), focused mask gaps on road pixels, and added mean-normalized **Focal topology loss ($\gamma=1.5$)**.  
-  > At baseline cutoffs (`0.705`), Exp 6 hit our **highest precision (`0.9644`)** but conservative recall (`0.8008`). Simply calibrating inference thresholds with **zero retraining (`0.55 / 0.28`)** jumped **APLS `+0.0114` (`0.8853`)**, **Vegas APLS `0.9339`**, and cut **total graph splits to `440` (lowest overall)**—confirming that **mask continuity, probability calibration, and NMS spacing jointly govern vector graph APLS.**"
+  > At baseline cutoffs (`0.705`), Exp 6 hit our **highest precision (`0.9644`)** but conservative recall (`0.8008`). Lowering inference cutoffs post-hoc (`0.55 / 0.28`) recovered recall (`0.8213`) and APLS (`0.8739 → 0.8853`, `440` components), at the cost of lower Precision (`0.9472 < 0.9573` baseline) and still trailing Baseline F1/APLS (`0.8798 / 0.8853` vs. `0.8803 / 0.8936`, with no calibrated baseline run). Together, Exps 1–6 prove **why aggregate SpaceNet scores plateaued** and show **where multi-scale priors actually transfer**: dense unseen **Paris (`+3.75%` F1)** and **DeepGlobe zero-shot (`+10.5%` rel. IoU)**."
 
 ---
 

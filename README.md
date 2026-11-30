@@ -1,6 +1,8 @@
-# Road Network Graph Extraction Beyond SAM-Road++ (`SpaceNet 3` & `DeepGlobe`)
+# Multi-Scale & Topology-Aware Extensions of SAM-Road++ (`SpaceNet 3` & `DeepGlobe`)
 
-End-to-end topological road graph extraction ($I_{\text{RGB}} \in \mathbb{R}^{H \times W \times 3} \rightarrow G=(V,E)$) built on top of the embedded **SAM-Road / SAM-Road++** engine ([`sam_road/`](sam_road/)), with all custom multi-scale architectures, topology losses, diagnostics, and tests modularized in [`extensions/`](extensions/).
+Controlled diagnostic study and architectural extensions for topological road graph extraction ($I_{\text{RGB}} \in \mathbb{R}^{H \times W \times 3} \rightarrow G=(V,E)$) built on top of our embedded **SAM-Road / `SAMRoadplus`** codebase ([`sam_road/`](sam_road/)), with all custom multi-scale modules, losses, diagnostics, and tests isolated in [`extensions/`](extensions/).
+
+> **Key Finding (Honest Scope):** On aggregate **SpaceNet 3 Held-Out Test (`382` tiles)**, our best validation model (`Exp 4`) achieves statistical parity with our controlled 5-epoch `SAMRoadplus` baseline (**`80.36` TOPO F1 / `71.46` APLS** vs. **`80.48` / `71.40`**) and **does not match published SAM-Road++ SOTA (`81.57` / `73.44`)**. Measurable gains appear in targeted regimes—**DeepGlobe zero-shot transfer (`IoU: 0.1630 → 0.1801`, `+10.5%` rel.)**, **held-out Test Paris (`+0.0375` F1)**, and **Validation Paris (`Exp 3`: `+0.0479` F1)**—while our error audit explains the structural bottlenecks behind aggregate SpaceNet parity.
 
 
 
@@ -53,26 +55,39 @@ Project/
 
 ## Verified Benchmark Results Summary
 
-### 1. SpaceNet 3 Validation (`127` Tiles, Graph-Level Evaluation)
+### 1. SpaceNet 3 Validation (`127` Tiles, Graph-Level Evaluation, `seed=42`)
 
-| Model | Run ID | TOPO F1 | TOPO P | TOPO R | APLS | Key Discovery |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Baseline (SAM-Road++)** | `0f2622ec656b` | `0.8803` | `0.9573` | `0.8148` | **`0.8936`** | Strongest default-cutoff APLS (`465` comps) |
-| **Exp 1 (`PairScaleFusion`)** | `b5f7e7fc7acd` | `0.8839` | `0.9587` | `0.8200` | `0.8871` | Vegas F1 `0.9165`; `scale_gate` decayed `0.50→0.17` |
-| **Exp 2 (`+MultiWidthCorridor`)** | `05c11a79e59a` | `0.8825` | `0.9576` | `0.8184` | `0.8795` | Shanghai `0.8644`, but `±5.5px` hurt Paris (`-0.041`) |
-| **Exp 3 (`+EndpointLocalContext`)** | `0ddc3c144c86` | `0.8786` | `0.9594` | `0.8103` | `0.8843` | **Paris F1 surged `+0.0479` (`0.7584 → 0.8063`)** |
-| **Exp 4 (`PairScale` + `ViTMid blk 5`)** | `93aafa0ec98e` | **`0.8848`** | `0.9572` | **`0.8225`** | `0.8885` | **Best Val TOPO F1 (`+0.0045`) & Recall (`+0.0077`)** |
-| **Exp 5 (`HighResStem + clDice`, ep=1)** | `876a8a5e9f8d` | `0.8768` | `0.9579` | `0.8084` | `0.8814` | Best curvature F1 (`0.892/0.900/0.902`), Paris APLS `0.9196` |
-| **Exp 6 (`Shadow + RoadGap + Focal`)** | `3f4db2e4e5ce` | `0.8751` | **`0.9644`** | `0.8008` | `0.8739` | Highest precision (`96.44%`) under default threshold |
-| **Exp 6 Calibrated (`T=0.55, R=0.28`)** | `3f4db2e4e5ce_cal` | `0.8798` | `0.9472` | `0.8213` | `0.8853` | **`440` comps (fewest splits)**, **Vegas APLS `0.9339`** |
+All runs below warm-start from `spacenet_vitb_256_e10.ckpt` and evaluate with default thresholds (`TOPO=0.705`, `ROAD=0.341`, `ITSC=0.195`) unless marked post-hoc calibrated. Note: Phase 2 runs are **single-seed (`seed=42`)**; Exp 4 adds `ViTMidAdapter (blk 5)` on top of `Exp 1` (`PairScaleFusion`) rather than isolating `ViTMid` alone.
+
+| Model | Run ID | Epochs / Steps | TOPO F1 | TOPO P | TOPO R | APLS | Road R | Curvature Mask F1 (Str / Mod / Shp) | Key Observation |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Controlled Baseline (`SAMRoadplus`)** | `0f2622ec656b` | 5 ep / 6,615 | `0.8803` | `0.9573` | `0.8148` | **`0.8936`** | `0.8648` | `0.8879 / 0.8948 / 0.8977` | Strongest Validation APLS |
+| **Exp 1 (`PairScaleFusion`, `s=4`)** | `b5f7e7fc7acd` | 5 ep / 6,615 | `0.8839` | `0.9587` | `0.8200` | `0.8871` | `0.8666` | `0.8882 / 0.8943 / 0.8975` | Vegas F1 `0.9165`; `scale_gate` decayed `0.50→0.17` |
+| **Exp 2 (`+MultiWidthCorridor`)** | `05c11a79e59a` | 5 ep / 6,615 | `0.8825` | `0.9576` | `0.8184` | `0.8795` | `0.8670` | `0.8884 / 0.8943 / 0.8977` | Shanghai `0.8644`, but `±5.5px` hurt Paris (`-0.0413`) |
+| **Exp 3 (`+EndpointLocalContext`)** | `0ddc3c144c86` | 5 ep / 6,615 | `0.8786` | `0.9594` | `0.8103` | `0.8843` | `0.8675` | `0.8884 / 0.8949 / 0.8981` | **Paris Val F1 surged `+0.0479` (`0.7584 → 0.8063`)** |
+| **Exp 4 (`Exp 1 + FineSpatial + ViTMid blk 5`)** | `93aafa0ec98e` | 5 ep / 6,615 | **`0.8848`** | `0.9572` | **`0.8225`** | `0.8885` | `0.8645` | `0.8868 / 0.8928 / 0.8964` | `+0.0009` F1 / `+0.0014` APLS over `Exp 1` (single seed) |
+| **Exp 5 (`HighResStem + clDice + KP Dice`)** | `876a8a5e9f8d` | **1 ep / 2,646\*** | `0.8768` | `0.9579` | `0.8084` | `0.8814` | **`0.8761`** | **`0.8915 / 0.8995 / 0.9022`** | Evaluated at `epoch=1` (`val_loss` ckpt lock); KP Dice hurt Prec (`0.408`) |
+| **Exp 6 (`KP_DICE=0 + RGB Shadow + Focal`)** | `3f4db2e4e5ce` | 5 ep / 6,615 | `0.8751` | **`0.9644`** | `0.8008` | `0.8739` | `0.8657` | `0.8855 / 0.8928 / 0.8983` | Highest precision (`96.44%`), low recall under `0.705` |
+| **Exp 6 Calibrated** *(post-hoc, non-comparable)* | `3f4db2e4e5ce_cal` | Post-proc `0.55/0.28` | `0.8798` | `0.9472` | `0.8213` | `0.8853` | `0.8951` | — | Still below Baseline F1/APLS; Precision `-1.01%` (`94.72%`, `440` comps\*\*) |
+
+*\*Exp 5 ran all 5 epochs on HPC (`24 min/ep`), but `save_top_k=1` on `val_loss` kept `epoch=1-step=2646.ckpt` (`0.161`).*  
+*\*\*Lower connected components (`440` vs. `465` baseline) at lower Precision (`0.9472`) can reflect false-positive edge merges as well as recovered bridges, and no calibrated Baseline run at `0.55/0.28` was evaluated.*
 
 ### 2. Held-Out SpaceNet Test (`382` Tiles) & DeepGlobe Zero-Shot (`1,226` Images)
 
-| Model | Test TOPO F1 (P / R) | Test APLS | Test Paris F1 / APLS | DeepGlobe IoU | DeepGlobe clDice |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Controlled Baseline (`0f2622ec656b`)** | **`0.8048`** (`0.927 / 0.711`) | `0.7140` | `0.6905 / 0.6111` | `0.1630` | `0.3181` |
-| **Exp 4 Winner (`93aafa0ec98e`)** | `0.8036` (`0.927 / 0.710`) | **`0.7146`** | **`0.7280 / 0.6372`** | **`0.1801`** | **`0.3471`** |
-| **Exp 6 (`3f4db2e4e5ce`)** | — | — | — | `0.1623` | `0.3124` |
+| Model / Reference | TOPO F1 | Precision | Recall | APLS | DeepGlobe IoU | DeepGlobe clDice |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *SAM-Road (Published CVPRW 2024)* | *`80.52%`* | *`93.03%`* | *`70.97%`* | *`71.64%`* | — | — |
+| *SAM-Road++ (Published, Resampling + ExtLine)* | *`81.57%`* | *`93.68%`* | *`72.23%`* | *`73.44%`* | — | — |
+| *SAM-Road++ (Published, + Global-Scale Pretrain)* | *`82.07%`* | *`93.97%`* | *`72.84%`* | *`74.35%`* | — | — |
+| **Local Official `SAM-Road` (`spacenet_vitb_256_e10.ckpt`)** | `80.11%` | `92.88%` | `70.42%` | `70.85%` | — | — |
+| **Controlled Baseline (`0f2622ec656b`, 5 ep `SAMRoadplus`)** | **`80.48%`** | `92.67%` | **`71.12%`** | `71.40%` | `0.1630` | `0.3181` |
+| **Exp 4 Candidate (`93aafa0ec98e`, 5 ep)** | `80.36%` | `92.65%` | `70.96%` | **`71.46%`** | **`0.1801`** | **`0.3471`** |
+| **Exp 6 (`3f4db2e4e5ce`, 5 ep)** | — | — | — | — | `0.1623` | `0.3124` |
+
+- **Why Our Controlled Baseline (`80.48 / 71.40`) Tracks Published `SAM-Road` Rather Than `81.57 / 73.44`:** Our controlled `SAMRoadplus` baseline uses `vectorized_extendline` (`extend_length=8`) fine-tuned for only `5` epochs (`lr=2e-4`, `batch=8×8`, **`RESAMPLE_MODE=none`**) from `spacenet_vitb_256_e10.ckpt` (`80.11 / 70.85`), without full 30-epoch from-scratch training, inference node-guided resampling, or Global-Scale pretraining.
+- **Aggregate Parity vs. Regime Gains:** On SpaceNet Test (`382` tiles), Exp 4 changed overall TOPO F1 by `-0.0012` and APLS by `+0.0006` (statistical parity with our baseline). However, it lifted **Test Paris (`42` tiles: `69.05% → 72.80%` F1, `61.11% → 63.72%` APLS)** and **DeepGlobe Zero-Shot (`1,226` images: `+0.0171` IoU / `+10.5%` rel., `+0.0290` clDice / `+9.1%` rel.)**.
+- **Why Validation (`0.8803`) Exceeds Test (`0.8048`) by ~7.5%:** Two verified causes: (1) Even on the untouched `e10.ckpt` and controlled baseline, mask quality drops sharply from Val to Test across every city (`Road IoU: 0.6705 → 0.5472`, e.g., Shanghai `0.6687 → 0.5033`, Paris `0.5908 → 0.4744`), lowering extracted Recall (`0.8148 → 0.7112`) under fixed validation-tuned cutoffs (`0.195/0.341/0.705`); (2) Test holds a larger share of harder dense Shanghai (`40.3%` vs. `33.9%` Val) and Paris (`11.0%` vs. `9.4%` Val) tiles and fewer Vegas grids (`37.2%` vs. `42.5%`).
 
 ---
 

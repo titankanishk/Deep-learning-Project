@@ -24,9 +24,9 @@ Given input RGB patch $I \in \mathbb{R}^{B \times H \times W \times 3}$ ($H = W 
 4. **Baseline Loss Functions:**
    $$\mathcal{L}_{\text{base}} = \mathcal{L}_{\text{BCE}}(\hat{Y}, Y_{\text{gt}}) + \frac{1}{|V_{\text{valid}}|} \sum_{(i,j) \in V_{\text{valid}}} \mathcal{L}_{\text{BCE}}(z_{ij}, e_{ij}^{\text{gt}})$$
 
-**Controlled Baseline Anchor (`0f2622ec656b`, 5 epochs):**
+**Controlled Baseline Anchor (`0f2622ec656b`, 5 epochs, `RESAMPLE_MODE=none`):**
 - **Validation (`127` tiles):** `TOPO F1 = 0.8803` (`P = 0.9573`, `R = 0.8148`), `APLS = 0.8936`, `Road IoU = 0.6699`, `KP IoU = 0.2781`.
-- **Held-Out Test (`382` tiles):** `TOPO F1 = 0.8048`, `APLS = 0.7140`; **DeepGlobe Zero-Shot (`1,226` img):** `IoU = 0.1630`, `clDice = 0.3181`.
+- **Held-Out Test (`382` tiles):** `TOPO F1 = 0.8048`, `APLS = 0.7140` (tracks published `SAM-Road` `80.52 / 71.64` rather than published `SAM-Road++` `81.57 / 73.44` / `82.07 / 74.35` because it is a 5-epoch warm-start fine-tune without inference node-guided resampling or Global-Scale pretraining); **DeepGlobe Zero-Shot (`1,226` img):** `IoU = 0.1630`, `clDice = 0.3181`. *(Val→Test drops `~7.5%` F1 because mask IoU falls across every city even on untouched `e10.ckpt`, `0.6705 → 0.5472`, and Test holds more dense Shanghai `40.3%` vs `33.9%` and fewer Vegas grids `37.2%` vs `42.5%`.)*
 
 ---
 
@@ -79,15 +79,15 @@ Every module in `extensions/multiscale_toponet.py` uses **zero-initialized final
 - **Where it fits:** Adds rotation-invariant **polar stencil rings** at radii $r \in \{4.0, 10.0\}\text{ px}$ across $8$ azimuth angles $\theta_k = \frac{2\pi k}{8}$ rotated into edge direction $(\mathbf{t}_{ij}, \mathbf{n}_{ij})$ around both source and target endpoints ($2 \times 8 \times 2 \text{ channels} = 32$ features/node).
 - **Result & Diagnosis:** **Highest overall TOPO Precision (`0.9594`)** and **Paris TOPO F1 surged `0.7584 → 0.8063` (`+0.0479`!)**, with best **Endpoint node recall (`0.5969`)**—proving endpoint directional context disambiguates tight alleys (`AOI_3_Paris_24` recovered `0.496 → 0.814`). Overall Val F1 (`0.8786`) only lagged because Exp 3 still carried Exp 2's harmful wide corridor (`MULTISCALE_CORRIDOR: true`).
 
-### Exp 4 — `ViTMidFeatureAdapter` Block 5 (`93aafa0ec98e`, HPC, 6,615 steps — **Final Winner**)
+### Exp 4 — `PairScaleFusion + FineSpatial + ViTMidFeatureAdapter` Block 5 (`93aafa0ec98e`, HPC, 6,615 steps, `seed=42`)
 
 ![Exp 4 and Exp 5 Architecture](figures/arch_exp4_5.png)
 
-- **Intuition & Equation:** Bypass ViT Block 11's spatial blur by tapping intermediate **ViT Block 5** ($F_{\text{blk5}} \in \mathbb{R}^{B \times 16 \times 16 \times 768}$) cleanly into `TopoNet` (paired with Exp 1's `PairScaleFusion`, **dropping** Exp 2's wide corridor):
+- **Intuition & Equation:** Bypass ViT Block 11's spatial blur by tapping intermediate **ViT Block 5** ($F_{\text{blk5}} \in \mathbb{R}^{B \times 16 \times 16 \times 768}$) cleanly into `TopoNet`, combined **jointly** with Exp 1's `PairScaleFusion` + `FineFeatureSpatialAdapter` (and **dropping** Exp 2's wide corridor — note Exp 4 does not isolate Block 5 alone):
   $$F_{\text{topo}} = F_{\text{enc}} + \text{ZeroConv}_{3\times 3}\big(\text{GELU}(\text{LayerNorm}(\text{Conv}_{1\times 1}(F_{\text{blk5}})))\big)$$
 - **Results:**
-  - **Validation (`127` tiles):** **Best overall `TOPO F1 = 0.8848` (`+0.0045`)**, **Best `TOPO Recall = 0.8225` (`+0.0077`)**, `P = 0.9572`, `APLS = 0.8885` (**Vegas APLS `0.9294`**). Adapter weight norm grew cleanly (`3.66` — 2.5× stronger than `PairScaleFusion`).
-  - **Held-Out SpaceNet Test (`382` tiles):** Edged out Baseline APLS (`0.7146` vs. `0.7140`), `TOPO F1 = 0.8036`, and jumped **unseen Paris Test by `+0.0375` F1 (`0.6905 → 0.7280`) and `+0.0261` APLS (`0.6111 → 0.6372`)**!
+  - **Validation (`127` tiles, single `seed=42`):** `TOPO F1 = 0.8848` (`+0.0045` vs. baseline, only **`+0.0009`** over Exp 1 `0.8839`), `TOPO Recall = 0.8225` (`+0.0077`), `P = 0.9572`, `APLS = 0.8885` (`+0.0014` over Exp 1, still below Baseline `0.8936`; **Vegas APLS `0.9294`**). Adapter weight norm grew cleanly (`3.66` — 2.5× stronger than `PairScaleFusion`).
+  - **Held-Out SpaceNet Test (`382` tiles):** Achieved **aggregate statistical parity** with our controlled baseline (`TOPO F1 = 0.8036` vs. `0.8048`, `-0.0012`; `APLS = 0.7146` vs. `0.7140`, `+0.0006`; below published `SAM-Road++` `81.57 / 73.44`), while lifting **unseen Paris Test by `+0.0375` F1 (`0.6905 → 0.7280`) and `+0.0261` APLS (`0.6111 → 0.6372`)**.
   - **DeepGlobe Zero-Shot (`1,226` img):** **`IoU = 0.1801` (`+0.0171` / `+10.5%` rel.)**, **`clDice = 0.3471` (`+0.0290` / `+9.1%` rel.)** — jointly backpropagating sharper edge gradients regularizes Blocks `0–5` without overfitting `map_decoder`.
 
 ---
@@ -109,8 +109,8 @@ Every module in `extensions/multiscale_toponet.py` uses **zero-initialized final
   3. **Topology-Aware Segmentation Loss (`Soft-clDice`, `iter=3` matched to SpaceNet `1.9–2.9 px` half-width):** Differentiable morphological thinning computes topological precision ($T_{\text{prec}}$) and sensitivity ($T_{\text{sens}}$):
      $$\mathcal{L}_{\text{clDice}} = 1 - \frac{2 \, T_{\text{prec}}(\mathcal{S}(\hat{M}_r), M_r^{\text{gt}}) \, T_{\text{sens}}(\mathcal{S}(M_r^{\text{gt}}), \hat{M}_r)}{T_{\text{prec}} + T_{\text{sens}} + \epsilon}$$
      Combined loss: $\mathcal{L}_{\text{mask}} = \mathcal{L}_{\text{BCE}} + 0.04\,\mathcal{L}_{\text{Dice}}^{\text{road}} + 0.06\,\mathcal{L}_{\text{clDice}}^{\text{road}} + 0.03\,\mathcal{L}_{\text{Dice}}^{\text{kp}}$, plus Mask-Gap holes (`p=0.5`), node jitter (`1.5 px`), and `3.0×` Topo loss.
-- **Results (Evaluated at `epoch=1-step=2646.ckpt` due to `monitor=val_loss` locking `0.161`):**
-  - **Mask & Curvature Breakthrough:** **Best Road Recall (`0.8761`)**, **Best Straight/Moderate/Sharp Centerline F1 (`0.8915 / 0.8995 / 0.9022`)**, **Lowest uncalibrated Splits (`456` vs `465` base)**, and **Best Paris APLS (`0.9196`)**.
+- **Results (Evaluated at `epoch=1-step=2646.ckpt` — 40% of the `6,615`-step schedule of Baseline and Exps 1–4 — due to `monitor=val_loss` locking `0.161`):**
+  - **Mask & Curvature Breakthrough:** **Best Road Recall (`0.8761`)**, **Best Straight/Moderate/Sharp Centerline F1 (`0.8915 / 0.8995 / 0.9022` vs. Baseline `0.8879 / 0.8948 / 0.8977`)**, **`456` components (vs. `465` baseline among uncalibrated default runs)**, and **Best Paris APLS (`0.9196`)**.
   - **Bug Exposed (`KP_DICE_WEIGHT = 0.03`):** Volumetric Dice expanded sparse binary `{0, 255}` keypoints (`KP Recall +4.24%` to `0.4593`, **but `KP Precision -4.73%` to `0.4079`**). Inside priority NMS (`ROAD_NMS_RADIUS=16`), widened `score=1` keypoints suppressed neighboring road nodes (`13,347 → 13,303` nodes), lowering `TOPO F1` to `0.8768`.
 
 ---
@@ -128,7 +128,7 @@ Every module in `extensions/multiscale_toponet.py` uses **zero-initialized final
 
 - **Results (`127` Validation Tiles):**
   - **Default Cutoffs (`T=0.705, R=0.341`):** **Highest TOPO Precision overall (`0.9644`)**, `R = 0.8008`, `TOPO F1 = 0.8751`, `APLS = 0.8739`.
-  - **Zero-Training Calibrated Cutoffs (`T=0.55, R=0.28`):** **`TOPO F1 = 0.8798` (`+0.0047`)**, **`TOPO R = 0.8213` (`+2.05%`)**, **`APLS = 0.8853` (`+0.0114`)**, **Vegas APLS `0.9339` (Best across ALL runs!)**, **Total Connected Components `440` (Fewest splits across ALL runs!)**, and **Missing-Node Edges `12.5%` (`1,078` vs `1,185` uncalibrated)**.
+  - **Post-Hoc Calibrated Cutoffs (`T=0.55, R=0.28` — non-comparable):** Recovered **`TOPO F1 = 0.8798`** and **`APLS = 0.8853`** (`R = 0.8213`, Vegas APLS `0.9339`, `440` components), but **still trailed Baseline (`0.8803 / 0.8936`)** while lowering Precision (`0.9644 → 0.9472 < 0.9573` baseline). Because no calibrated Baseline run was evaluated at `0.55/0.28` and lower precision can merge false links, `440` components alone does not establish superior connectivity.
 
 ![Vegas 1308 Calibration Discovery](figures/viz_vegas1308_exp6_calibration.png)
 

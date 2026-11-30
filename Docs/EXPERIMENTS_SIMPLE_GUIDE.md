@@ -88,15 +88,15 @@ Every Phase 2 run was trained cleanly for 5 epochs (warm-started from `spacenet_
   - **By City:** **Paris TOPO F1 surged `0.7584 → 0.8063` (`+0.0479`!)**, and **endpoint node matching hit best recall (`0.5969` vs `0.5810`)**.
 - **What we learned:** Endpoint radar is a **huge win for tight urban intersections (Paris +4.8% F1)**—its overall score only dragged because it was stacked on top of Exp 2's wide corridor.
 
-### Exp 4 — Middle Vision Backbone Features (`screen_ms_vit_mid` / `93aafa0ec98e`, HPC)
-- **Simple idea:** SAM's final encoder layer blurs out fine edges. Tap an earlier middle layer (**ViT Block 5**) where sharp street boundaries still exist, fuse it via a zero-init adapter into `TopoNet`'s node features, and combine with Exp 1.
-- **Results (127 Val Tiles):**
-  - **TOPO F1:** **`0.8848`** (**highest of all models**, `+0.0045` vs baseline)
-  - **Precision / Recall:** `0.9572` / **`0.8225`** (**highest recall**, `+0.0077`)
-  - **APLS:** **`0.8885`** (**highest APLS among all new models**, `-0.0051` vs baseline)
+### Exp 4 — Middle Vision Backbone Features + Exp 1 (`screen_ms_vit_mid` / `93aafa0ec98e`, HPC, `seed=42`)
+- **Simple idea:** SAM's final encoder layer blurs out fine edges. Tap an earlier middle layer (**ViT Block 5**) where sharp street boundaries still exist, fuse it via a zero-init adapter into `TopoNet`'s node features, **jointly** on top of Exp 1 (`PairScaleFusion` + `FineSpatial`, not isolating Block 5 alone).
+- **Results (127 Val Tiles, single seed):**
+  - **TOPO F1:** `0.8848` (`+0.0045` vs. baseline, `+0.0009` vs. Exp 1)
+  - **Precision / Recall:** `0.9572` / `0.8225` (`+0.0077` vs. baseline)
+  - **APLS:** `0.8885` (`+0.0014` vs. Exp 1, still `-0.0051` below baseline `0.8936`)
   - **Masks:** Road IoU `0.6685`, KP IoU `0.2786`
   - **By City:** Vegas APLS **`0.9294`**, Paris APLS `0.9174`, Shanghai F1 `0.8623`.
-- **What we learned:** Tapping mid-layer ViT features gave the strongest overall graph improvement (`2.5×` larger learned adapter norm than `TopoNet`-only modules), **yet masks (`Road IoU = 0.6685`) stayed frozen** because Block 5 wasn't connected to the mask decoder.
+- **What we learned:** Adding mid-layer ViT features on top of Exp 1 pushed Val F1 up only modestly (`+0.0009`), **yet masks (`Road IoU = 0.6685`) stayed frozen** because Block 5 wasn't connected to the mask decoder—and on SpaceNet Test (`382` tiles), aggregate F1/APLS stayed at baseline parity (`80.36 / 71.46` vs. `80.48 / 71.40`), though unseen **Test Paris jumped `+3.75%` F1** and **DeepGlobe Zero-Shot jumped `+10.5%` rel. IoU**.
 
 ### Exp 5 — High-Res Stem + Multi-ViT Decoder + clDice Topology Loss (`screen_ms_hybrid_cldice` / `876a8a5e9f8d`, HPC)
 - **Simple idea:** Fix the frozen mask wall and `TopoNet` saturation together:
@@ -104,14 +104,14 @@ Every Phase 2 run was trained cleanly for 5 epochs (warm-started from `spacenet_
   2. Route ViT **Blocks 5 & 8** into **both** the mask decoder and `TopoNet`.
   3. Add **Soft-clDice + Dice loss** so the mask decoder is punished for leaving 5-pixel gaps under shadows.
   4. Keep Exp 3's **Endpoint Radar** (drop Exp 2's wide corridor), punch random shadow holes into training masks, jitter training dots (`±1.5 px`), and boost `TopoNet` loss weight `3×` so it keeps learning.
-- **Results (127 Val Tiles — *evaluated on saved `epoch=1` checkpoint, 2,646 steps vs 6,615*):**
+- **Results (127 Val Tiles — *evaluated on saved `epoch=1` checkpoint, `2,646` steps vs `6,615` for Baseline & Exps 1–4*):**
   - **TOPO F1:** `0.8768` (`-0.0035` vs baseline)
   - **Precision / Recall:** `0.9579` / `0.8084`
   - **APLS:** `0.8814` (`-0.0122` vs baseline)
   - **Masks:** Road Recall **`0.8761`** (**best**, `+0.93%` vs baseline `0.8668`), Road IoU `0.6685`, Keypoint Recall **`0.4593`** (**best**, `+4.24%` vs `0.4169`), KP Precision `0.4079` (`-4.73%`), KP IoU `0.2756`
-  - **Centerline Curvature Mask F1:** **Best across every geometry** — Straight **`0.8915`**, Moderate **`0.8995`**, Sharp **`0.9022`** (baseline: `0.8879 / 0.8948 / 0.8977`)
-  - **Graph Fragmentation / Paris:** **Lowest broken components (`456` vs `465`)** and **best Paris APLS (`0.9196`)**.
-- **What we learned:** The new decoder + `clDice` **actually broke the frozen segmentation wall** (highest road & keypoint recall and lowest map fragmentation, even at only Epoch 1). However, two issues dragged down graph TOPO/APLS:
+  - **Centerline Curvature Mask F1:** Straight **`0.8915`**, Moderate **`0.8995`**, Sharp **`0.9022`** (vs. Baseline `0.8879 / 0.8948 / 0.8977`)
+  - **Components / Paris:** `456` components (vs `465` baseline among uncalibrated runs) and **best Paris APLS (`0.9196`)**.
+- **What we learned:** The new decoder + `clDice` **actually broke the frozen segmentation wall** (highest road & keypoint recall and highest curvature F1 even at Epoch 1 / 40% training steps). However, two issues dragged down graph TOPO/APLS:
   1. Adding Dice loss on sparse keypoints made keypoint blobs wider (`KP Precision` fell `0.455 → 0.408`), which caused the fixed peak-picker (`ROAD_NMS_RADIUS = 16`) to suppress nearby road dots (`total nodes: 13,347 → 13,303`).
   2. Only the `epoch=1` checkpoint (`2,646` steps) was saved on disk instead of `epoch=4` (`6,615` steps).
 
@@ -119,7 +119,7 @@ Every Phase 2 run was trained cleanly for 5 epochs (warm-started from `spacenet_
 - **Simple idea:** Keep Exp 5's winning `HighResStem + ViT [5,8] + Road clDice`, **remove Keypoint Dice (`0.0`)** so keypoints stay sharp, add **fake shadows directly onto training photos** (so the mask decoder learns not to lose roads under real shadows), target mask gaps directly on roads, add **Focal topology loss (`gamma=1.5`)** to focus on hard bridges/alleys, and save the true final `Epoch 4` checkpoint (`6,615` steps).
 - **Results (127 Val Tiles):**
   - **Default thresholds (`TOPO=0.705, ROAD=0.341`):** TOPO F1 `0.8751` (`P = 0.9644` — **highest precision overall**, `R = 0.8008`), APLS `0.8739`.
-  - **Calibrated thresholds (`0` extra training, `TOPO=0.55, ROAD=0.28`):** **TOPO F1 `0.8798`**, Recall **`0.8213`**, APLS **`0.8853` (`+0.0114`)**, **best Vegas APLS (`0.9339`)**, and **lowest graph fragmentation overall (`440` components vs `465` baseline)**.
+  - **Post-hoc calibrated thresholds (`0` extra training, `TOPO=0.55, ROAD=0.28`, non-comparable):** Recovered **TOPO F1 `0.8798`**, Recall `0.8213`, APLS `0.8853` (`+0.0114`), Vegas APLS `0.9339`, and `440` components—still trailing Baseline F1/APLS (`0.8803 / 0.8936`) with lower Precision (`0.9472 < 0.9573` baseline) and no calibrated baseline run (lower component counts can also reflect false link merges).
   - **DeepGlobe Zero-Shot (`1,226` images):** IoU `0.1623`, clDice `0.3124`.
 - **What we learned:** Focal loss + road gaps made edge predictions super accurate (`96.4%` precision) yet shifted probability scores downward, so the default `0.705` cutoff hid true roads until calibrated (`+0.0114` APLS). However, strong `80%` RGB shadow darkening hurt clean-tile sensitivity (`Road IoU = 0.658`, DeepGlobe IoU `0.1623`).
 
@@ -127,32 +127,36 @@ Every Phase 2 run was trained cleanly for 5 epochs (warm-started from `spacenet_
 
 ## Phase 2 Master Scoreboard & Final Held-Out Test / Zero-Shot Results
 
-### SpaceNet Validation Leaderboard (`127` Tiles)
+### SpaceNet Validation Leaderboard (`127` Tiles, `seed=42`)
 
-| Model | Run ID | TOPO F1 | TOPO P | TOPO R | APLS | Road Recall | Centerline F1 (Str / Mod / Shp) | Best Takeaway |
+| Model | Run ID (Epochs / Steps) | TOPO F1 | TOPO P | TOPO R | APLS | Road Recall | Centerline F1 (Str / Mod / Shp) | Best Takeaway |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Baseline (SAM-Road++)** | `0f2622ec656b` | `0.8803` | `0.9573` | `0.8148` | **`0.8936`** | `0.8668` | `0.888 / 0.895 / 0.898` | Highest overall Validation APLS |
-| **Exp 1 (`PairScaleFusion`)** | `b5f7e7fc7acd` | `0.8839` | `0.9587` | `0.8200` | `0.8871` | `0.8666` | `0.888 / 0.894 / 0.898` | Best Vegas F1 (`0.9165`) |
-| **Exp 2 (+ `MultiWidthCorridor`)** | `05c11a79e59a` | `0.8825` | `0.9576` | `0.8184` | `0.8795` | `0.8670` | `0.888 / 0.894 / 0.898` | Best Shanghai F1 (`0.8644`), hurt Paris (`-0.041`) |
-| **Exp 3 (+ `EndpointCtx`)** | `0ddc3c144c86` | `0.8786` | `0.9594` | `0.8103` | `0.8843` | `0.8675` | `0.888 / 0.895 / 0.898` | **Paris F1 surged `+0.0479` (`0.8063`)** |
-| **Exp 4 (`PairScale` + `ViTMid`)** | `93aafa0ec98e` | **`0.8848`** | `0.9572` | **`0.8225`** | `0.8885` | `0.8645` | `0.887 / 0.893 / 0.896` | **Overall Validation Winner (`+0.0045` F1)** |
-| **Exp 5 (`Hybrid + clDice`, ep=1)** | `876a8a5e9f8d` | `0.8768` | `0.9579` | `0.8084` | `0.8814` | `0.8761` | **`0.892 / 0.900 / 0.902`** | **Best curvature F1, Paris APLS (`0.9196`)** |
-| **Exp 6 (`Shadow + RoadGap + Focal`)** | `3f4db2e4e5ce` | `0.8751` | **`0.9644`** | `0.8008` | `0.8739` | `0.8657` | `0.886 / 0.893 / 0.898` | **Highest Precision (`96.44%`)** |
-| **Exp 6 Calibrated (`T=0.55, R=0.28`)** | `3f4db2e4e5ce_cal` | `0.8798` | `0.9472` | `0.8213` | `0.8853` | **`0.8951`** | — | **Best Vegas APLS (`0.9339`), fewest splits (`440`)** |
+| **Controlled Baseline (`SAMRoadplus`)** | `0f2622ec656b` (5 ep / 6,615) | `0.8803` | `0.9573` | `0.8148` | **`0.8936`** | `0.8648` | `0.8879 / 0.8948 / 0.8977` | Highest overall Validation APLS |
+| **Exp 1 (`PairScaleFusion`)** | `b5f7e7fc7acd` (5 ep / 6,615) | `0.8839` | `0.9587` | `0.8200` | `0.8871` | `0.8666` | `0.8882 / 0.8943 / 0.8975` | Best Vegas F1 (`0.9165`) |
+| **Exp 2 (+ `MultiWidthCorridor`)** | `05c11a79e59a` (5 ep / 6,615) | `0.8825` | `0.9576` | `0.8184` | `0.8795` | `0.8670` | `0.8884 / 0.8943 / 0.8977` | Best Shanghai F1 (`0.8644`), hurt Paris (`-0.041`) |
+| **Exp 3 (+ `EndpointCtx`)** | `0ddc3c144c86` (5 ep / 6,615) | `0.8786` | `0.9594` | `0.8103` | `0.8843` | `0.8675` | `0.8884 / 0.8949 / 0.8981` | **Paris F1 surged `+0.0479` (`0.8063`)** |
+| **Exp 4 (`Exp 1 + ViTMid blk 5`)** | `93aafa0ec98e` (5 ep / 6,615) | **`0.8848`** | `0.9572` | **`0.8225`** | `0.8885` | `0.8645` | `0.8868 / 0.8928 / 0.8964` | **Highest single-seed Val F1 (`+0.0009` vs Exp 1)** |
+| **Exp 5 (`Hybrid + clDice`)** | `876a8a5e9f8d` (**1 ep / 2,646**) | `0.8768` | `0.9579` | `0.8084` | `0.8814` | `0.8761` | **`0.8915 / 0.8995 / 0.9022`** | **Best curvature F1, Paris APLS (`0.9196`)** |
+| **Exp 6 (`Shadow + RoadGap + Focal`)** | `3f4db2e4e5ce` (5 ep / 6,615) | `0.8751` | **`0.9644`** | `0.8008` | `0.8739` | `0.8657` | `0.8855 / 0.8928 / 0.8983` | **Highest Precision (`96.44%`)** |
+| **Exp 6 Calibrated (`T=0.55, R=0.28`)** *(non-comp.)* | `3f4db2e4e5ce_cal` (Post-proc) | `0.8798` | `0.9472` | `0.8213` | `0.8853` | **`0.8951`** | — | Still below base F1/APLS; Precision `0.9472`; `440` comps |
 
 ### Final Unseen Evaluation: Held-Out SpaceNet Test (`382` Tiles) & DeepGlobe Zero-Shot (`1,226` Images)
 
 | Model | Test TOPO F1 | Test APLS | Test Paris F1 / APLS | DeepGlobe IoU | DeepGlobe clDice |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (`0f2622ec656b`)** | **`0.8048`** | `0.7140` | `0.6905 / 0.6111` | `0.1630` | `0.3181` |
-| **Exp 4 Winner (`93aafa0ec98e`)** | `0.8036` | **`0.7146`** | **`0.7280 / 0.6372`** | **`0.1801`** | **`0.3471`** |
-| **Exp 6 (`3f4db2e4e5ce`)** | — | — | — | `0.1623` | `0.3124` |
+| *Published SAM-Road (CVPRW 2024)* | *`0.8052`* | *`0.7164`* | — | — | — |
+| *Published SAM-Road++ / + Global-Scale* | *`0.8157` / `0.8207`* | *`0.7344` / `0.7435`* | — | — | — |
+| **Controlled Baseline (`0f2622ec656b`, 5 ep)** | **`0.8048`** | `0.7140` | `0.6905 / 0.6111` | `0.1630` | `0.3181` |
+| **Exp 4 Candidate (`93aafa0ec98e`, 5 ep)** | `0.8036` *(parity)* | **`0.7146`** *(parity)* | **`0.7280 / 0.6372`** | **`0.1801`** | **`0.3471`** |
+| **Exp 6 (`3f4db2e4e5ce`, 5 ep)** | — | — | — | `0.1623` | `0.3124` |
+
+*(Note: Controlled Baseline `0f2622ec656b` uses `RESAMPLE_MODE=none` and 5-epoch fine-tuning from `e10.ckpt`, so it matches published SAM-Road `80.52 / 71.64` rather than published SAM-Road++ `81.57 / 73.44`. Val→Test falls ~7.5% F1 because Test holds more Shanghai `40.3%` and fewer Vegas `37.2%` tiles while mask IoU falls across every city `0.6705 → 0.5472` under fixed val cutoffs.)*
 
 ---
 
 ## The 4 Big Lessons From Everything We Ran
 
 1. **Why node tweaks & `TopoNet`-only changes plateaued:** ~`12.1%–13.8%` of true road edges don't even have predicted dots near them (`missing_node = 1,038–1,185`). Changing only the edge classifier cannot invent missing dots.
-2. **Every city behaves differently:** Wide corridors help wide grid roads (Shanghai/Vegas) but poison narrow streets (Paris). Mid-ViT Block 5 (`Exp 4`) lifted unseen **Paris Test TOPO F1 by `+0.0375`** (`0.6905 → 0.7280`) and **DeepGlobe Zero-Shot IoU by `+0.0171` (`+10.5%` relative)**, while Endpoint Radar (`Exp 3`) lifted Paris validation by `+0.0479`.
+2. **Every city behaves differently:** Wide corridors help wide grid roads (Shanghai/Vegas) but poison narrow streets (Paris). Mid-ViT Block 5 (`Exp 4`) lifted unseen **Paris Test TOPO F1 by `+0.0375`** (`0.6905 → 0.7280`) and **DeepGlobe Zero-Shot IoU by `+0.0171` (`+10.5%` relative)**, while leaving aggregate SpaceNet Test at baseline parity (`80.36 / 71.46` vs `80.48 / 71.40`). Endpoint Radar (`Exp 3`) lifted Paris validation by `+0.0479`.
 3. **APLS is fragile to 1 missing bridge:** Even when models extract more roads overall, dropping **one** bridge road under a tree shadow splits a connected neighborhood into two islands and cuts that tile's APLS by `0.25–0.33`.
-4. **High-res skips + `clDice` (`Exp 5`) moved the frozen mask wall, while calibrated Focal + Shadows (`Exp 6`) gave the fewest fragments (`440`):** Pairing Exp 5's `HighResStem + ViTMid + road clDice` cleanly *without* KP Dice and *without* overly heavy `80%` RGB darkening (keeping lighter `30%` shadows + calibrated cutoff) is the logical synthesis beyond Exp 4 & Exp 6.
+4. **High-res skips + `clDice` (`Exp 5`) moved the frozen mask wall while probability calibration matters (`Exp 6`):** Pairing Exp 5's `HighResStem + ViTMid + road clDice` cleanly *without* KP Dice and *without* overly heavy `80%` RGB darkening (keeping lighter `30%` shadows + calibrated cutoffs evaluated against a matching calibrated baseline) is the clearest path beyond aggregate parity.

@@ -38,14 +38,14 @@ This document serves as the **complete chronological memory** of our research, b
   - `Exp 1` (`b5f7e7fc`): `TOPO F1 0.8839`, Vegas `+0.0090`, but `scale_gate` collapsed `0.50 → 0.17` (`train_topo_loss ~0.0005`).
   - `Exp 2` (`05c11a79`): Shanghai `0.8644`, **Paris crashed `0.7584 → 0.7171`** (`±5.5px` bled across narrow alleys).
   - `Exp 3` (`0ddc3c14`): Endpoint polar radar jumped **Paris Val F1 `+0.0479` (`0.8063`)** and `Endpoint Recall 0.5969`.
-  - **`Exp 4` (`93aafa0ec98e`):** Mid-ViT Block 5 bypass lifted overall **Val TOPO F1 `0.8848` (`+0.0045`)**, **Recall `0.8225`**, Test Paris **`+0.0375` F1**, Test APLS **`0.7146`**, and DeepGlobe Zero-Shot **IoU `0.1801` (`+10.5%` rel.)**.
+  - **`Exp 4` (`93aafa0ec98e`):** Joint `PairScaleFusion (Exp 1) + FineSpatial + ViTMid Block 5` (`seed=42`) achieved Val TOPO F1 `0.8848` (`+0.0045` vs baseline, `+0.0009` vs Exp 1), Recall `0.8225`, APLS `0.8885` (`< 0.8936` base), aggregate Test parity (`80.36 / 71.46` vs `80.48 / 71.40`, below published `81.57 / 73.44`), Test Paris `+0.0375` F1, and DeepGlobe Zero-Shot **IoU `0.1801` (`+10.5%` rel.)**.
 
 ### Stage 3 — Structural Failure Audit & `Exp 5` Breakthrough/Trap (`Nov 26 – Nov 27`)
 - Quantified why Exp 1–4 APLS stayed below Baseline (`0.8936`):
   1. `1,038–1,109` (`~12.6%`) of GT edges lacked any predicted node within `12 px`.
   2. Single shadow bridge drops (`AOI_4_Shanghai_485`, `road_min = 0.094`) collapsed tile APLS by `-0.24` to `-0.33`.
 - Built **Exp 5** (`876a8a5e9f8d`): `HighResStemSkip (71K)` + `ViT [5,8]` into **both** Decoder & TopoNet + `Soft-clDice (0.06)` + `Road Dice (0.04)` + `KP Dice (0.03)` + random mask gaps + `3×` Topo loss.
-- **Checkpoint Discovery:** Training ran all 5 epochs on HPC (`val_loss`: `0.165, 0.161, 0.172, 0.164, 0.168`), yet `--save_top_k=1` monitoring noisy `val_loss` kept `epoch=1-step=2646.ckpt` (`val_loss=0.161`, `last.ckpt` un-updated). Even at 40% training, Exp 5 broke the mask & curvature ceiling (`Road R 0.8761`, `Straight/Mod/Sharp F1 0.8915/0.8995/0.9022`, `456` comps), while revealing **`KP_DICE_WEIGHT=0.03` dropped KP Prec `0.455 → 0.408`** and suppressed road continuation dots in NMS (`13,347 → 13,303`).
+- **Checkpoint Discovery:** Training ran all 5 epochs on HPC (`val_loss`: `0.165, 0.161, 0.172, 0.164, 0.168`), yet `--save_top_k=1` monitoring noisy `val_loss` kept `epoch=1-step=2646.ckpt` (`val_loss=0.161`, `last.ckpt` un-updated). Even at 40% training (`2,646` vs `6,615` steps), Exp 5 broke the mask & curvature ceiling (`Road R 0.8761`, `Straight/Mod/Sharp F1 0.8915/0.8995/0.9022` vs Baseline `0.8879/0.8948/0.8977`, `456` comps), while revealing **`KP_DICE_WEIGHT=0.03` dropped KP Prec `0.455 → 0.408`** and suppressed road continuation dots in NMS (`13,347 → 13,303`).
 
 ### Stage 4 — Critical Design Audit & `Exp 6` Synthesis (`Nov 28 – Nov 29`)
 - Audited external literature suggestions (separate KP loss, offset head, adaptive NMS, RGB shadow cutouts, hard pair mining, teacher distillation, multi-stage training) directly against our SpaceNet data:
@@ -55,8 +55,8 @@ This document serves as the **complete chronological memory** of our research, b
   - **Accepted & Built into `Exp 6` (`3f4db2e4e5ce`):** Dropped `KP_DICE_WEIGHT = 0.0`, added train-only **RGB Shadow Occlusion (`prob=0.5`, GT intact)**, **Road-Focused Mask Gaps**, **Mean-Normalized Focal Topo Loss ($\gamma=1.5$)**, and `--save_last_only` (saving `Epoch 4 = 6,615` steps cleanly in `1.0 GB`).
 - **Exp 6 Findings:**
   - At default cutoffs (`0.705 / 0.341`): highest precision overall (`0.9644`) with conservative recall (`0.8008`, `F1 = 0.8751`, `APLS = 0.8739`).
-  - Zero-training threshold calibration (`0.55 / 0.28`) recovered **`+2.05%` Recall (`0.8213`)**, **`+0.0114` APLS (`0.8853`)**, **best Vegas APLS (`0.9339`)**, and **lowest fragmentation (`440` comps)**.
-  - Meanwhile, heavy `50–80%` RGB darkening reduced clean-tile `Road IoU` (`0.6582`) and DeepGlobe zero-shot IoU (`0.1623`), leaving **Exp 4 (`93aafa0ec98e`)** as our promoted Held-Out Test winner.
+  - Post-hoc threshold calibration (`0.55 / 0.28`, non-comparable without a calibrated baseline) recovered Recall (`0.8213`) and APLS (`0.8853`, Vegas APLS `0.9339`, `440` comps), yet remained below Baseline F1/APLS (`0.8803 / 0.8936`) with lower Precision (`0.9472 < 0.9573` baseline; fewer components alone does not prove higher connectivity).
+  - Meanwhile, heavy `50–80%` RGB darkening reduced clean-tile `Road IoU` (`0.6582`) and DeepGlobe zero-shot IoU (`0.1623`), leaving **Exp 4 (`93aafa0ec98e`)** as our selected single-seed Validation TOPO F1 candidate (Test stayed at parity overall: `80.36 / 71.46` vs. `80.48 / 71.40`, with Paris Test `+0.0375` F1 & DeepGlobe IoU `+10.5%` rel.).
 
 ---
 
