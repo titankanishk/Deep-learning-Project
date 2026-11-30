@@ -3,15 +3,17 @@
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. Bulky Datasets & Imagery (149+ GB)
+# 1. Bulky Datasets & Imagery (149+ GB) — NEVER Commit Datasets to Git
 # ------------------------------------------------------------------------------
 data/*
 !data/README.md
 !data/spacenet_full_manifest.json
 
-# SpaceNet tiles & processed imagery
-sam_road/spacenet/RGB_1.0_meter/
-sam_road/spacenet/processed/
+# SpaceNet 3, CityScale & DeepGlobe benchmark datasets
+SpaceNet3_Roads/
+deepglobe*/
+sam_road/spacenet/
+sam_road/cityscale/
 spacenet
 
 # Large geospatial raster and vector formats

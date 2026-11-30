@@ -76,6 +76,42 @@ Project/
 
 ---
 
+## Dataset Download & Local Setup (Excluded from Git via `.gitignore`)
+
+No datasets or model weights are pushed to GitHub (`sam_road/spacenet/`, `sam_road/cityscale/`, `data/*`, `deepglobe*/`, `SpaceNet3_Roads/`, `checkpoints/*.ckpt`, and `checkpoints/*.pth` are ignored in [`.gitignore`](.gitignore)). Follow these steps after cloning:
+
+### 1. SpaceNet 3 Roads (`2,040` Train / `127` Val / `382` Test at `1.0 m/px`)
+```bash
+# Download all 12 official SpaceNet 3 archives from AWS S3 (~70 GB raw)
+bash scripts/download_spacenet3_roads.sh
+
+# Verify archive byte sizes & extract into data/datasets/SpaceNet3_Roads/
+bash scripts/extract_spacenet3_roads.sh
+
+# Build canonical manifest (data/spacenet_full_manifest.json)
+python3 scripts/create_manifest.py
+```
+Once `RGB_1.0_meter/` (`*__rgb.png`, `*__gt_graph.p`) and `data_split.json` are placed under `sam_road/spacenet/` (matching the official SAM-Road benchmark structure), rasterize the binary road & keypoint ground-truth masks (`sam_road/spacenet/processed/`):
+```bash
+cd sam_road/spacenet
+python3 generate_labels.py
+```
+*(Alternatively, if you already have the preprocessed `sam_road/spacenet/` benchmark bundle (`~557 MB`), place it directly at `sam_road/spacenet/` and link `ln -s sam_road/spacenet spacenet`.)*
+
+### 2. DeepGlobe Roads (Zero-Shot Cross-Domain Transfer, `1,226` Eval Images)
+```bash
+# Multi-threaded download & extraction into data/deepglobe_roads/
+python3 scripts/download_deepglobe.py --dest data --extract
+```
+
+### 3. Pretrained Weights (`checkpoints/` — Gitignored)
+Place the SAM ViT-B backbone (`sam_vit_b_01ec64.pth`) and official SAM-Road SpaceNet anchor (`spacenet_vitb_256_e10.ckpt`) inside `checkpoints/` (see [`checkpoints/README.md`](checkpoints/README.md)) and ensure the symlink exists:
+```bash
+ln -s ../checkpoints sam_road/sam_ckpts
+```
+
+---
+
 ## Quick Verification & Usage
 
 ```bash
