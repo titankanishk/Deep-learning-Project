@@ -12,13 +12,32 @@ set -euo pipefail
 echo "=== Model 2 (Asymmetric Head-Decoupled SAM-Road++) | Job $SLURM_JOB_ID | $(hostname) | $(date) ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
-PROJ_HOME="${PROJ_HOME:-$HOME/sam_road_project}"
+PROJ_HOME="${PROJ_HOME:-${SLURM_SUBMIT_DIR:-$PWD}}"
+DATA_HOME="${DATA_HOME:-$HOME/sam_road_project}"
+
+# Ensure large gitignored datasets/checkpoints in DATA_HOME are visible from PROJ_HOME if missing
+if [ ! -e "$PROJ_HOME/sam_road/spacenet" ] && [ -e "$DATA_HOME/sam_road/spacenet" ]; then
+    ln -sfn "$DATA_HOME/sam_road/spacenet" "$PROJ_HOME/sam_road/spacenet"
+fi
+if [ ! -e "$PROJ_HOME/sam_road/sam_ckpts" ] && [ -e "$DATA_HOME/sam_road/sam_ckpts" ]; then
+    ln -sfn "$DATA_HOME/sam_road/sam_ckpts" "$PROJ_HOME/sam_road/sam_ckpts"
+fi
+if [ ! -e "$PROJ_HOME/checkpoints" ] && [ -e "$DATA_HOME/checkpoints" ]; then
+    ln -sfn "$DATA_HOME/checkpoints" "$PROJ_HOME/checkpoints"
+fi
+
+echo "PROJ_HOME=$PROJ_HOME | DATA_HOME=$DATA_HOME"
+[ -f "$PROJ_HOME/sam_road/experiments/configs/model2_decoupled_head.yaml" ] || {
+    echo "ERROR: Missing $PROJ_HOME/sam_road/experiments/configs/model2_decoupled_head.yaml"
+    exit 1
+}
+
 SCRATCH="/scratch/$USER/$SLURM_JOB_ID"
 WORKDIR="$SCRATCH/sam_road"
-mkdir -p "$WORKDIR" "$PROJ_HOME/sam_road/save/experiment_logs" logs
+mkdir -p "$WORKDIR" "$PROJ_HOME/sam_road/save/experiment_logs" "$PROJ_HOME/logs"
 
 echo "[1/5] Staging SpaceNet to NVMe scratch ($WORKDIR/spacenet)..."
-cp -r "$PROJ_HOME/sam_road/spacenet" "$WORKDIR/spacenet"
+cp -rL "$PROJ_HOME/sam_road/spacenet" "$WORKDIR/spacenet"
 for item in "$PROJ_HOME/sam_road/"*; do
     base=$(basename "$item")
     [ "$base" = "spacenet" ] && continue
@@ -61,12 +80,24 @@ python3 "$PROJ_HOME/scripts/evaluate_spacenet.py" \
     --run_id "$RUN_ID" \
     --split test
 
-echo "[5/5] Evaluating Model 2 Zero-Shot on DeepGlobe (1,226 images)..."
-python3 "$PROJ_HOME/scripts/evaluate_deepglobe.py" \
-    --config "$CFG_PATH" \
-    --checkpoint "$LATEST_CKPT" \
-    --run_id "$RUN_ID" \
-    --output_dir "$PROJ_HOME/sam_road/save/deepglobe_${RUN_ID}"
+echo "[5/5] Evaluating Model 2 Zero-Shot on DeepGlobe..."
+DG_DATA=""
+for cand in "$PROJ_HOME/data/deepglobe_roads/datasetdg/ROAD/eval" "$DATA_HOME/data/deepglobe_roads/datasetdg/ROAD/eval"; do
+    if [ -d "$cand/images" ]; then
+        DG_DATA="$cand"
+        break
+    fi
+done
+if [ -n "$DG_DATA" ]; then
+    python3 "$PROJ_HOME/scripts/evaluate_deepglobe.py" \
+        --config "$CFG_PATH" \
+        --checkpoint "$LATEST_CKPT" \
+        --run_id "$RUN_ID" \
+        --data_dir "$DG_DATA" \
+        --output_dir "$PROJ_HOME/sam_road/save/deepglobe_${RUN_ID}"
+else
+    echo "DeepGlobe eval images not found under $PROJ_HOME or $DATA_HOME; skipping DeepGlobe step cleanly."
+fi
 
 cd ~
 rm -rf "$SCRATCH"

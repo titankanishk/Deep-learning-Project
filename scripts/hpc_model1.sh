@@ -12,23 +12,46 @@ set -euo pipefail
 echo "=== Model 1 (BridgeClosureNet Stage-4 Refiner) | Job $SLURM_JOB_ID | $(hostname) | $(date) ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
-PROJ_HOME="${PROJ_HOME:-$HOME/sam_road_project}"
+PROJ_HOME="${PROJ_HOME:-${SLURM_SUBMIT_DIR:-$PWD}}"
+DATA_HOME="${DATA_HOME:-$HOME/sam_road_project}"
+
+if [ ! -e "$PROJ_HOME/sam_road/spacenet" ] && [ -e "$DATA_HOME/sam_road/spacenet" ]; then
+    ln -sfn "$DATA_HOME/sam_road/spacenet" "$PROJ_HOME/sam_road/spacenet"
+fi
+if [ ! -e "$PROJ_HOME/sam_road/sam_ckpts" ] && [ -e "$DATA_HOME/sam_road/sam_ckpts" ]; then
+    ln -sfn "$DATA_HOME/sam_road/sam_ckpts" "$PROJ_HOME/sam_road/sam_ckpts"
+fi
+
 BASE_RUN_ID="${BASE_RUN_ID:-93aafa0ec98e}"
-BASE_CFG="${BASE_CFG:-$PROJ_HOME/sam_road/experiments/${BASE_RUN_ID}.yaml}"
-BASE_CKPT="${BASE_CKPT:-$(ls -t "$PROJ_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"last.ckpt "$PROJ_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"*.ckpt 2>/dev/null | head -1 || true)}"
+BASE_CFG="${BASE_CFG:-}"
+for c_cand in "$PROJ_HOME/sam_road/experiments/${BASE_RUN_ID}.yaml" "$DATA_HOME/sam_road/experiments/${BASE_RUN_ID}.yaml"; do
+    if [ -z "$BASE_CFG" ] && [ -f "$c_cand" ]; then
+        BASE_CFG="$c_cand"
+    fi
+done
+
+BASE_CKPT="${BASE_CKPT:-}"
+if [ -z "$BASE_CKPT" ]; then
+    BASE_CKPT=$(ls -t "$PROJ_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"last.ckpt \
+                     "$PROJ_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"*.ckpt \
+                     "$DATA_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"last.ckpt \
+                     "$DATA_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"*.ckpt 2>/dev/null | head -1 || true)
+fi
 TAG="${TAG:-model1_${BASE_RUN_ID}}"
 
-if [ -z "$BASE_CKPT" ] || [ ! -f "$BASE_CKPT" ]; then
-    echo "ERROR: Base checkpoint not found for BASE_RUN_ID=$BASE_RUN_ID. Pass BASE_CFG and BASE_CKPT explicitly."
+echo "PROJ_HOME=$PROJ_HOME | DATA_HOME=$DATA_HOME | BASE_RUN_ID=$BASE_RUN_ID"
+echo "BASE_CFG=$BASE_CFG | BASE_CKPT=$BASE_CKPT"
+if [ -z "$BASE_CFG" ] || [ ! -f "$BASE_CFG" ] || [ -z "$BASE_CKPT" ] || [ ! -f "$BASE_CKPT" ]; then
+    echo "ERROR: Base config/checkpoint not found for BASE_RUN_ID=$BASE_RUN_ID."
     exit 1
 fi
 
 SCRATCH="/scratch/$USER/$SLURM_JOB_ID"
 WORKDIR="$SCRATCH/sam_road"
-mkdir -p "$WORKDIR" "$PROJ_HOME/sam_road/save/experiment_logs" logs
+mkdir -p "$WORKDIR" "$PROJ_HOME/sam_road/save/experiment_logs" "$PROJ_HOME/logs"
 
 echo "[1/4] Staging SpaceNet to NVMe scratch ($WORKDIR/spacenet)..."
-cp -r "$PROJ_HOME/sam_road/spacenet" "$WORKDIR/spacenet"
+cp -rL "$PROJ_HOME/sam_road/spacenet" "$WORKDIR/spacenet"
 for item in "$PROJ_HOME/sam_road/"*; do
     base=$(basename "$item")
     [ "$base" = "spacenet" ] && continue
@@ -42,8 +65,16 @@ export PYTHONPATH="$PROJ_HOME/extensions:$WORKDIR:${PYTHONPATH:-}"
 cd "$WORKDIR"
 
 REUSE_ARGS=()
-[ -d "$PROJ_HOME/sam_road/save/spacenet_val_${BASE_RUN_ID}/graph" ] && REUSE_ARGS+=(--val_reuse_dir "$PROJ_HOME/sam_road/save/spacenet_val_${BASE_RUN_ID}")
-[ -d "$PROJ_HOME/sam_road/save/spacenet_test_${BASE_RUN_ID}/graph" ] && REUSE_ARGS+=(--test_reuse_dir "$PROJ_HOME/sam_road/save/spacenet_test_${BASE_RUN_ID}")
+for root in "$PROJ_HOME" "$DATA_HOME"; do
+    if [ -z "${VAL_REUSE_FOUND:-}" ] && [ -d "$root/sam_road/save/spacenet_val_${BASE_RUN_ID}/graph" ]; then
+        REUSE_ARGS+=(--val_reuse_dir "$root/sam_road/save/spacenet_val_${BASE_RUN_ID}")
+        VAL_REUSE_FOUND=1
+    fi
+    if [ -z "${TEST_REUSE_FOUND:-}" ] && [ -d "$root/sam_road/save/spacenet_test_${BASE_RUN_ID}/graph" ]; then
+        REUSE_ARGS+=(--test_reuse_dir "$root/sam_road/save/spacenet_test_${BASE_RUN_ID}")
+        TEST_REUSE_FOUND=1
+    fi
+done
 
 echo "[2/4] Training BridgeClosureNet on BASE_RUN_ID=$BASE_RUN_ID (TAG=$TAG)..."
 python3 "$PROJ_HOME/scripts/train_bridge_closure.py" \
@@ -55,16 +86,24 @@ python3 "$PROJ_HOME/scripts/train_bridge_closure.py" \
     "${REUSE_ARGS[@]}" \
     2>&1 | tee "$PROJ_HOME/sam_road/save/experiment_logs/hpc_${TAG}.log"
 
-echo "[3/4] Running DeepGlobe Zero-Shot Eval on base checkpoint ($BASE_RUN_ID) if missing..."
-DG_DIR="$PROJ_HOME/sam_road/save/deepglobe_${BASE_RUN_ID}"
-if [ ! -f "$DG_DIR/deepglobe_metrics.json" ]; then
+echo "[3/4] Running DeepGlobe Zero-Shot Eval on base checkpoint ($BASE_RUN_ID) if available..."
+DG_OUT="$PROJ_HOME/sam_road/save/deepglobe_${BASE_RUN_ID}"
+DG_DATA=""
+for cand in "$PROJ_HOME/data/deepglobe_roads/datasetdg/ROAD/eval" "$DATA_HOME/data/deepglobe_roads/datasetdg/ROAD/eval"; do
+    if [ -d "$cand/images" ]; then
+        DG_DATA="$cand"
+        break
+    fi
+done
+if [ -n "$DG_DATA" ] && [ ! -f "$DG_OUT/deepglobe_metrics.json" ]; then
     python3 "$PROJ_HOME/scripts/evaluate_deepglobe.py" \
         --config "$BASE_CFG" \
         --checkpoint "$BASE_CKPT" \
         --run_id "$BASE_RUN_ID" \
-        --output_dir "$DG_DIR"
+        --data_dir "$DG_DATA" \
+        --output_dir "$DG_OUT"
 else
-    echo "DeepGlobe metrics already present at $DG_DIR/deepglobe_metrics.json"
+    echo "Skipping DeepGlobe step (either metrics exist or eval images not found)."
 fi
 
 echo "[4/4] Cleaning scratch..."
