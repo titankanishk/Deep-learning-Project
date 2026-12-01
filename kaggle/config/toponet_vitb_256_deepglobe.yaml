@@ -15,8 +15,8 @@ TRAIN_EPOCHS: 20
 BASE_LR: 0.001
 ENCODER_LR_FACTOR: 0.1
 
-DEEPGlobe_IMAGE_DIR: 'C:/Plaksha Stuff/SEM - V/Deep Learning/Project/Dataset/DeepGlobe_Images'
-DEEPGlobe_OUTPUT_DIR: 'C:/Plaksha Stuff/SEM - V/Deep Learning/Project/Dataset/DeepGlobe_Output'
+DEEPGlobe_IMAGE_DIR: '/kaggle/input/datasets/jorawarsinghthatsme/deep-globe-dataset-and-code/DeepGlobe/DeepGlobe/DeepGlobe_Images'
+DEEPGlobe_OUTPUT_DIR: '/kaggle/input/datasets/jorawarsinghthatsme/deep-globe-dataset-and-code/DeepGlobe/DeepGlobe/DeepGlobe_Output'
 
 TOPO_SAMPLE_NUM: 128
 MAX_NEIGHBOR_QUERIES: 16
