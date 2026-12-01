@@ -11,7 +11,7 @@ model:
 
 data:
   type: deepglobe
-  data_dir: ../deep_globe  # relative to UNet3Plus-pytorch/
+  data_dir: ../deep_globe  # relative to UNet-3plus-pytorch/
   num_classes: 2           # 0=background, 1=road
   batch_size: 4            # reduce to 2 if OOM on <8 GB VRAM
   num_workers: 4

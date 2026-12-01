@@ -92,8 +92,6 @@ def ms_ssim(
     nonnegative: bool = True
 ) -> Tensor:
     r"""Returns the MS-SSIM between :math:`x` and :math:`y`.
-    
-    modified from https://github.com/francois-rozet/piqa/blob/master/piqa/ssim.py
     """
 
     css = []

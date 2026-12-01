@@ -47,7 +47,7 @@ IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD  = [0.229, 0.224, 0.225]
 
 
-def load_inference_model(checkpoint_path, device):
+def load_inference_model(checkpoint_path, device, model_cfg="tiny", top_k=512):
     if not osp.exists(checkpoint_path):
         raise FileNotFoundError(f"Checkpoint not found at: {checkpoint_path}")
 
@@ -55,7 +55,9 @@ def load_inference_model(checkpoint_path, device):
     ckpt = torch.load(checkpoint_path, map_location=device)
     state = ckpt.get("state_dict", ckpt)
 
-    model = build_sam2_unet3plus_model(freeze_backbone=False).to(device)
+    model = build_sam2_unet3plus_model(
+        freeze_backbone=False, model_cfg=model_cfg, topo_top_k=top_k
+    ).to(device)
     model.load_state_dict(state, strict=False)
     model.eval()
     return model
@@ -86,7 +88,7 @@ def process_single_image(model, image_path, device, kp_threshold=0.3, edge_thres
             kp_prob,
             threshold=kp_threshold,
             min_dist=8,
-            max_points=500,
+            max_points=model.topo_head.top_k,
         )
 
         cand_pts_np = cand_pts.cpu().numpy()
@@ -225,6 +227,10 @@ def main():
     parser.add_argument("--step_px", default=24.0, type=float)
     parser.add_argument("--max_images", default=10, type=int)
     parser.add_argument("--device", default="cuda", type=str)
+    parser.add_argument("--model_cfg", default="tiny", choices=["tiny", "small"],
+                        help="Must match the architecture used for training.")
+    parser.add_argument("--top_k", default=512, type=int,
+                        help="Maximum NMS control points before radius-pair construction.")
     args = parser.parse_args()
 
     # Auto-resolve paths if running from within 'unet_sam_combine'
@@ -236,7 +242,7 @@ def main():
     device = torch.device(args.device if torch.cuda.is_available() and args.device == "cuda" else "cpu")
     print(f"[infer_splines] Using device: {device}")
 
-    model = load_inference_model(args.checkpoint, device)
+    model = load_inference_model(args.checkpoint, device, args.model_cfg, args.top_k)
     os.makedirs(args.out_dir, exist_ok=True)
 
     if args.image:

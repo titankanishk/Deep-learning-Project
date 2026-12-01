@@ -1,5 +1,3 @@
-# from https://github.com/VainF/DeepLabV3Plus-Pytorch/blob/master/metrics/stream_metrics.py
-
 import numpy as np
 import torch
 import tqdm

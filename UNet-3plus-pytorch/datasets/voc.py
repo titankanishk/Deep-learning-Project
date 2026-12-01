@@ -1,5 +1,3 @@
-# from https://github.com/VainF/DeepLabV3Plus-Pytorch/blob/master/datasets/voc.py
-
 import os
 import sys
 import tarfile

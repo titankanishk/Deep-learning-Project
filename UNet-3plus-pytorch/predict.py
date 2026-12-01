@@ -36,7 +36,7 @@ from PIL import Image, ImageDraw
 import torchvision.transforms.functional as TF
 
 # ------------------------------------------------------------------
-# Make sure repo root is on path when running from UNet3Plus-pytorch/
+# Make sure repo root is on path when running from UNet-3plus-pytorch/
 # ------------------------------------------------------------------
 sys.path.insert(0, osp.dirname(osp.abspath(__file__)))
 from model import build_unet3plus

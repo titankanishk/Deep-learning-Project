@@ -53,13 +53,17 @@ class DeepGlobeRoadGraphDataset(Dataset):
         max_radius=80.0,
         heatmap_sigma=3.0,
         max_samples=-1,
+        is_train=None,
+        crop_size=512,
     ):
         super().__init__()
         data_root = resolve_path(data_root)
         cache_dir = resolve_path(cache_dir)
         self.data_root = data_root
         self.split = split
-        self.augment = augment and (split == "train")
+        self.is_train = (split == "train") if is_train is None else is_train
+        self.augment = augment and self.is_train
+        self.crop_size = crop_size if self.is_train else None
         self.cache_dir = cache_dir
         self.step_px = step_px
         self.max_radius = max_radius
@@ -97,7 +101,10 @@ class DeepGlobeRoadGraphDataset(Dataset):
             self.sat_files = self.sat_files[:max_samples]
 
         self.has_masks = (split != "test")
-        print(f"[DeepGlobeRoadGraphDataset] Split '{split}': {len(self.sat_files)} tiles (augment={self.augment})")
+        print(
+            f"[DeepGlobeRoadGraphDataset] Split '{split}': {len(self.sat_files)} tiles "
+            f"(augment={self.augment}, crop_size={self.crop_size})"
+        )
 
     def __len__(self):
         return len(self.sat_files)
@@ -139,6 +146,72 @@ class DeepGlobeRoadGraphDataset(Dataset):
                     vertices[:, 1] = (width - 1.0) - old_x
 
         return image_np, mask_np, vertices
+
+    @staticmethod
+    def _filter_and_remap_pairs(pairs, labels, old_to_new):
+        """Keep only pairs whose endpoints survived a crop and remap their indices."""
+        if len(pairs) == 0:
+            return np.empty((0, 2), dtype=np.int64), np.empty((0,), dtype=np.float32)
+
+        valid = (
+            (pairs[:, 0] >= 0) & (pairs[:, 0] < len(old_to_new)) &
+            (pairs[:, 1] >= 0) & (pairs[:, 1] < len(old_to_new))
+        )
+        pairs = pairs[valid]
+        labels = labels[valid]
+        if len(pairs) == 0:
+            return np.empty((0, 2), dtype=np.int64), np.empty((0,), dtype=np.float32)
+
+        remapped = old_to_new[pairs]
+        keep = (remapped[:, 0] >= 0) & (remapped[:, 1] >= 0)
+        return remapped[keep].astype(np.int64, copy=False), labels[keep]
+
+    @staticmethod
+    def _filter_and_remap_edges(edges, old_to_new):
+        """Keep crop-local edges and remap their endpoint indices."""
+        if len(edges) == 0:
+            return np.empty((0, 2), dtype=np.int64)
+        valid = (
+            (edges[:, 0] >= 0) & (edges[:, 0] < len(old_to_new)) &
+            (edges[:, 1] >= 0) & (edges[:, 1] < len(old_to_new))
+        )
+        remapped = old_to_new[edges[valid]]
+        return remapped[(remapped[:, 0] >= 0) & (remapped[:, 1] >= 0)].astype(np.int64, copy=False)
+
+    def _random_crop(self, image_np, mask_np, heatmap_np, vertices, edges, candidate_pairs, pair_labels):
+        """Crop dense targets and make all graph indices local to the crop."""
+        h, w = image_np.shape[:2]
+        crop = self.crop_size
+        if crop is None or crop <= 0 or crop > h or crop > w:
+            return image_np, mask_np, heatmap_np, vertices, edges, candidate_pairs, pair_labels
+
+        x0 = random.randint(0, w - crop)
+        y0 = random.randint(0, h - crop)
+        x1, y1 = x0 + crop, y0 + crop
+
+        image_np = image_np[y0:y1, x0:x1].copy()
+        mask_np = mask_np[y0:y1, x0:x1].copy()
+        heatmap_np = heatmap_np[y0:y1, x0:x1].copy()
+
+        shifted = vertices.copy()
+        if len(shifted):
+            shifted[:, 0] -= x0
+            shifted[:, 1] -= y0
+            inside = (
+                (shifted[:, 0] >= 0) & (shifted[:, 0] < crop) &
+                (shifted[:, 1] >= 0) & (shifted[:, 1] < crop)
+            )
+        else:
+            inside = np.zeros((0,), dtype=bool)
+
+        old_to_new = np.full(len(vertices), -1, dtype=np.int64)
+        old_to_new[inside] = np.arange(int(inside.sum()), dtype=np.int64)
+        vertices = shifted[inside]
+        edges = self._filter_and_remap_edges(edges, old_to_new)
+        candidate_pairs, pair_labels = self._filter_and_remap_pairs(
+            candidate_pairs, pair_labels, old_to_new
+        )
+        return image_np, mask_np, heatmap_np, vertices, edges, candidate_pairs, pair_labels
 
     def __getitem__(self, idx):
         sat_path = self.sat_files[idx]
@@ -190,13 +263,20 @@ class DeepGlobeRoadGraphDataset(Dataset):
                 image_np, bin_mask, vertices, width=w, height=h
             )
 
-        # 4. Generate Gaussian keypoint heatmap from augmented vertices
+        # 4. Generate dense heatmap before cropping so all dense targets share
+        # exactly the same image-space crop.
         keypoint_heatmap = render_gaussian_heatmap(
             vertices=vertices,
             height=h,
             width=w,
             sigma=self.heatmap_sigma,
         )
+
+        if self.crop_size:
+            image_np, bin_mask, keypoint_heatmap, vertices, edges, candidate_pairs, pair_labels = self._random_crop(
+                image_np, bin_mask, keypoint_heatmap, vertices, edges, candidate_pairs, pair_labels
+            )
+            h, w = image_np.shape[:2]
 
         # 5. Convert Image to Normalized FloatTensor
         img_tensor = torch.from_numpy(image_np.transpose(2, 0, 1)).float() / 255.0
@@ -271,6 +351,7 @@ def build_road_dataloaders(
     step_px=24.0,
     max_radius=80.0,
     max_samples=-1,
+    crop_size=512,
 ):
     """
     Builds (train_loader, val_loader) for DeepGlobe Road Graph Extraction.
@@ -285,6 +366,8 @@ def build_road_dataloaders(
         step_px=step_px,
         max_radius=max_radius,
         max_samples=max_samples,
+        is_train=True,
+        crop_size=crop_size,
     )
 
     val_dataset = DeepGlobeRoadGraphDataset(
@@ -297,6 +380,8 @@ def build_road_dataloaders(
         step_px=step_px,
         max_radius=max_radius,
         max_samples=max_samples,
+        is_train=False,
+        crop_size=crop_size,
     )
 
     train_loader = DataLoader(
@@ -305,7 +390,8 @@ def build_road_dataloaders(
         shuffle=True,
         num_workers=num_workers,
         collate_fn=collate_road_graph_batch,
-        pin_memory=torch.cuda.is_available(),
+        pin_memory=True,
+        persistent_workers=num_workers > 0,
         drop_last=True,
     )
 
@@ -315,7 +401,8 @@ def build_road_dataloaders(
         shuffle=False,
         num_workers=num_workers,
         collate_fn=collate_road_graph_batch,
-        pin_memory=torch.cuda.is_available(),
+        pin_memory=True,
+        persistent_workers=num_workers > 0,
     )
 
     return train_loader, val_loader

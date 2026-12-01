@@ -347,9 +347,11 @@ class TopoNetHead(nn.Module):
     Samples local high-res features for candidate vertices via F.grid_sample,
     concatenates normalized coordinates, and predicts edge logits for pairs within radius R.
     """
-    def __init__(self, in_features=64, node_dim=128, max_radius=80.0):
+    def __init__(self, in_features=64, node_dim=128, max_radius=80.0, top_k=512):
         super().__init__()
         self.max_radius = max_radius
+        # Bound NMS candidates before callers construct radius-neighbour pairs.
+        self.top_k = top_k
 
         # Node feature projection: [sampled_feat(64) + normalized_xy(2)] -> node_dim
         self.node_mlp = nn.Sequential(
@@ -371,7 +373,7 @@ class TopoNetHead(nn.Module):
             nn.Linear(node_dim // 2, 1),
         )
 
-    def extract_control_points_nms(self, heatmap, threshold=0.3, min_dist=8, max_points=400):
+    def extract_control_points_nms(self, heatmap, threshold=0.3, min_dist=8, max_points=None):
         """
         Extracts peak control-point coordinates (x, y) from a single 2D heatmap tensor (H, W).
         """
@@ -387,6 +389,7 @@ class TopoNetHead(nn.Module):
 
         scores = heatmap[y_coords, x_coords]
         # Sort by confidence score descending
+        max_points = self.top_k if max_points is None else min(max_points, self.top_k)
         order = torch.argsort(scores, descending=True)[:max_points]
         pts_x = x_coords[order].float()
         pts_y = y_coords[order].float()
@@ -475,6 +478,7 @@ class SAM2UNet3PlusRoadGraph(nn.Module):
         adapter_bottleneck=64,
         skip_ch=64,
         topo_max_radius=80.0,
+        topo_top_k=512,
     ):
         super().__init__()
         # 1. Encoder
@@ -501,6 +505,7 @@ class SAM2UNet3PlusRoadGraph(nn.Module):
             in_features=skip_ch,
             node_dim=128,
             max_radius=topo_max_radius,
+            top_k=topo_top_k,
         )
 
     def freeze_encoder_backbone(self):
@@ -593,17 +598,28 @@ class SAM2UNet3PlusRoadGraph(nn.Module):
         return dense_out
 
 
-def build_sam2_unet3plus_model(checkpoint_sam2=None, freeze_backbone=True):
+def build_sam2_unet3plus_model(
+    checkpoint_sam2=None,
+    freeze_backbone=True,
+    model_cfg="tiny",
+    topo_top_k=512,
+):
     """
     Builder function for the complete SAM 2 + UNet+++ + TopoNet road graph model.
     """
+    # Hiera-Tiny is the laptop-friendly default.  Small keeps the same feature
+    # widths but uses the deeper third stage from the SAM 2 configuration.
+    if model_cfg not in {"tiny", "small"}:
+        raise ValueError(f"Unsupported model_cfg={model_cfg!r}; expected 'tiny' or 'small'.")
+    stage2_depth = 7 if model_cfg == "tiny" else 11
     model = SAM2UNet3PlusRoadGraph(
         hiera_embed_dims=[96, 192, 384, 768],
-        hiera_depths=[1, 2, 8, 2],
+        hiera_depths=[1, 2, stage2_depth, 2],
         hiera_num_heads=[1, 2, 4, 8],
         adapter_bottleneck=64,
         skip_ch=64,
         topo_max_radius=80.0,
+        topo_top_k=topo_top_k,
     )
     if checkpoint_sam2 and osp.exists(checkpoint_sam2):
         model.load_sam2_weights(checkpoint_sam2)

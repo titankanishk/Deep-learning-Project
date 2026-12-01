@@ -3,7 +3,7 @@
 # setup.sh – Install dependencies for UNet3Plus + DeepGlobe Road Extraction
 # =============================================================================
 # Run this ONCE before training:
-#   cd UNet3Plus-pytorch
+#   cd UNet-3plus-pytorch
 #   bash setup.sh
 # =============================================================================
 
@@ -37,5 +37,5 @@ echo ""
 echo "✓ All packages installed."
 echo ""
 echo "Next steps:"
-echo "  cd UNet3Plus-pytorch"
+echo "  cd UNet-3plus-pytorch"
 echo "  python train_deepglobe.py --cfg config/deepglobe.yaml --data_dir ../deep_globe"

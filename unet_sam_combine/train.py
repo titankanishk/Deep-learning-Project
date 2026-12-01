@@ -22,7 +22,6 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.cuda import amp
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from tqdm import tqdm
@@ -134,7 +133,7 @@ class MultiTaskRoadLoss(nn.Module):
 # Training & Validation Loops
 # ──────────────────────────────────────────────────────────────────────────────
 
-def validate_epoch(model, val_loader, criterion, device, phase=1):
+def validate_epoch(model, val_loader, criterion, device, amp_dtype, phase=1):
     model.eval()
     metrics = StreamSegMetrics(n_classes=2)
     metrics.reset()
@@ -142,15 +141,15 @@ def validate_epoch(model, val_loader, criterion, device, phase=1):
     val_losses = []
     with torch.no_grad():
         for batch in tqdm(val_loader, desc="Validating", leave=False):
-            images = batch["image"].to(device)
-            masks = batch["mask"].to(device)
-            heatmaps = batch["keypoint_heatmap"].to(device)
+            images = batch["image"].to(device, non_blocking=True)
+            masks = batch["mask"].to(device, non_blocking=True)
+            heatmaps = batch["keypoint_heatmap"].to(device, non_blocking=True)
 
             verts_dev = [v.to(device) for v in batch["vertices"]]
             pairs_dev = [p.to(device) for p in batch["candidate_pairs"]]
             labels_dev = [l.to(device) for l in batch["pair_labels"]]
 
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 out_dict = model(images, verts_dev if phase == 2 else None, pairs_dev if phase == 2 else None)
                 loss, loss_details = criterion(out_dict, masks, heatmaps, labels_dev, phase=phase)
 
@@ -164,6 +163,30 @@ def validate_epoch(model, val_loader, criterion, device, phase=1):
     results = metrics.get_results()
     results["Val_Loss"] = np.mean(val_losses)
     return results
+
+
+def configure_training_phase(model, phase):
+    """Set trainability and keep every frozen BatchNorm module in eval mode."""
+    if phase == 1:
+        model.freeze_encoder_backbone()  # adapters remain trainable in phase 1
+        for module in (model.decoder, model.seg_head, model.keypoint_head):
+            module.requires_grad_(True)
+        model.topo_head.requires_grad_(False)
+        return
+
+    # Phase 2 learns topology only.  The frozen dense network remains a fixed
+    # feature extractor, including its adapters and BatchNorm running stats.
+    for module in (model.encoder, model.decoder, model.seg_head, model.keypoint_head):
+        module.requires_grad_(False)
+        module.eval()
+    model.topo_head.requires_grad_(True)
+
+
+def lock_frozen_modules_to_eval(model, phase):
+    """Call after model.train(), which recursively resets child module modes."""
+    if phase == 2:
+        for module in (model.encoder, model.decoder, model.seg_head, model.keypoint_head):
+            module.eval()
 
 
 def train_pipeline(args):
@@ -180,8 +203,10 @@ def train_pipeline(args):
 
     # 1. Build Model
     model = build_sam2_unet3plus_model(
-        checkpoint_sam2=args.checkpoint_sam2,
+        checkpoint_sam2=args.checkpoint,
         freeze_backbone=True,
+        model_cfg=args.model_cfg,
+        topo_top_k=args.top_k,
     ).to(device)
 
     # If resuming or transitioning to Phase 2
@@ -190,13 +215,7 @@ def train_pipeline(args):
         ckpt = torch.load(args.resume, map_location=device)
         model.load_state_dict(ckpt.get("state_dict", ckpt), strict=False)
 
-    # In Phase 1, freeze TopoNetHead to save compute
-    if args.phase == 1:
-        for p in model.topo_head.parameters():
-            p.requires_grad = False
-    else:
-        for p in model.topo_head.parameters():
-            p.requires_grad = True
+    configure_training_phase(model, args.phase)
 
     # 2. Build DataLoaders
     train_loader, val_loader = build_road_dataloaders(
@@ -209,23 +228,32 @@ def train_pipeline(args):
         step_px=args.step_px,
         max_radius=args.max_radius,
         max_samples=args.max_samples,
+        crop_size=args.crop_size,
     )
 
     # 3. Optimizer & Scheduler
     trainable_params = [p for p in model.parameters() if p.requires_grad]
     optimizer = AdamW(trainable_params, lr=args.lr, weight_decay=args.weight_decay)
     scheduler = CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=args.lr * 0.05)
-    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    amp_dtype = (
+        torch.bfloat16
+        if device.type == "cuda" and torch.cuda.is_bf16_supported()
+        else torch.float16
+    )
+    scaler = torch.amp.GradScaler(
+        "cuda", enabled=device.type == "cuda" and amp_dtype == torch.float16
+    )
     criterion = MultiTaskRoadLoss(keypoint_weight=args.kp_loss_weight, topo_weight=args.topo_loss_weight)
 
     best_road_iou = 0.0
     start_epoch = 1
 
     print(f"\n[train] Starting Phase {args.phase} training for {args.epochs} epochs.")
-    print(f"[train] Trainable parameters: {sum(p.numel() for p in trainable_params):,}")
+    print(f"[train] AMP dtype: {amp_dtype}; trainable parameters: {sum(p.numel() for p in trainable_params):,}")
 
     for epoch in range(start_epoch, args.epochs + 1):
         model.train()
+        lock_frozen_modules_to_eval(model, args.phase)
         pbar = tqdm(enumerate(train_loader), total=len(train_loader),
                     bar_format="{l_bar}{bar:10}{r_bar}{bar:-10b} epoch: " + f"{epoch}/{args.epochs}")
 
@@ -233,15 +261,15 @@ def train_pipeline(args):
         optimizer.zero_grad()
 
         for step, batch in pbar:
-            images = batch["image"].to(device)
-            masks = batch["mask"].to(device)
-            heatmaps = batch["keypoint_heatmap"].to(device)
+            images = batch["image"].to(device, non_blocking=True)
+            masks = batch["mask"].to(device, non_blocking=True)
+            heatmaps = batch["keypoint_heatmap"].to(device, non_blocking=True)
 
             verts_dev = [v.to(device) for v in batch["vertices"]]
             pairs_dev = [p.to(device) for p in batch["candidate_pairs"]]
             labels_dev = [l.to(device) for l in batch["pair_labels"]]
 
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 out_dict = model(images, verts_dev if args.phase == 2 else None, pairs_dev if args.phase == 2 else None)
                 loss, loss_details = criterion(out_dict, masks, heatmaps, labels_dev, phase=args.phase)
                 loss = loss / args.accum_steps
@@ -265,7 +293,7 @@ def train_pipeline(args):
 
         # Run Validation
         if epoch % args.val_interval == 0 or epoch == args.epochs:
-            val_results = validate_epoch(model, val_loader, criterion, device, phase=args.phase)
+            val_results = validate_epoch(model, val_loader, criterion, device, amp_dtype, phase=args.phase)
             miou = val_results.get("Mean IoU", 0.0)
             road_iou = val_results.get("Class IoU", {}).get(1, 0.0)
             overall_acc = val_results.get("Overall Acc", 0.0)
@@ -280,6 +308,8 @@ def train_pipeline(args):
                 "optimizer": optimizer.state_dict(),
                 "scheduler": scheduler.state_dict(),
                 "best_road_iou": best_road_iou,
+                "model_cfg": args.model_cfg,
+                "top_k": args.top_k,
             }
             torch.save(ckpt, osp.join(save_dir, "last.pth"))
 
@@ -295,17 +325,21 @@ if __name__ == "__main__":
                         help="1 = Dense Heads (Seg + Keypoints), 2 = Joint TopoNet Fine-Tuning")
     parser.add_argument("--data_dir", default="./deep_globe", type=str)
     parser.add_argument("--cache_dir", default="./deep_globe/cached_graphs", type=str)
-    parser.add_argument("--checkpoint_sam2", default=None, type=str,
-                        help="Optional path to official sam2.1_hiera_small.pt")
+    parser.add_argument("--model_cfg", default="tiny", choices=["tiny", "small"],
+                        help="SAM 2 Hiera configuration (tiny is the laptop default).")
+    parser.add_argument("--checkpoint", default=None, type=str,
+                        help="SAM 2 checkpoint; defaults to sam2.1_hiera_<model_cfg>.pt")
     parser.add_argument("--resume", default=None, type=str,
                         help="Path to previous checkpoint (e.g. phase 1 best.pth for phase 2)")
     parser.add_argument("--save_dir", default="./runs/sam2_unet3plus_road", type=str)
-    parser.add_argument("--epochs", default=25, type=int)
+    parser.add_argument("--epochs", default=None, type=int,
+                        help="Defaults to 10 for phase 1 and 5 for phase 2.")
     parser.add_argument("--batch_size", default=1, type=int,
                         help="Physical batch size (1-2 recommended for 6GB VRAM on 1024x1024 tiles)")
     parser.add_argument("--accum_steps", default=8, type=int,
                         help="Gradient accumulation steps (effective batch size = batch_size * accum_steps)")
-    parser.add_argument("--lr", default=3e-4, type=float)
+    parser.add_argument("--lr", default=None, type=float,
+                        help="Defaults to 5e-4 for phase 1 and 3e-4 for phase 2.")
     parser.add_argument("--weight_decay", default=1e-4, type=float)
     parser.add_argument("--kp_loss_weight", default=10.0, type=float)
     parser.add_argument("--topo_loss_weight", default=2.0, type=float)
@@ -313,11 +347,22 @@ if __name__ == "__main__":
     parser.add_argument("--max_radius", default=80.0, type=float)
     parser.add_argument("--val_interval", default=1, type=int)
     parser.add_argument("--num_workers", default=4, type=int)
+    parser.add_argument("--crop_size", default=512, type=int,
+                        help="Random train-crop side length; validation stays at 1024.")
+    parser.add_argument("--top_k", default=512, type=int,
+                        help="Maximum NMS control points per image for topology inference.")
     parser.add_argument("--max_samples", default=-1, type=int,
                         help="Subset training tiles (-1 for all)")
     parser.add_argument("--device", default="cuda", type=str)
 
     args = parser.parse_args()
+
+    if args.epochs is None:
+        args.epochs = 10 if args.phase == 1 else 5
+    if args.lr is None:
+        args.lr = 5e-4 if args.phase == 1 else 3e-4
+    if args.checkpoint is None:
+        args.checkpoint = f"sam2.1_hiera_{args.model_cfg}.pt"
 
     # Auto-resolve paths if running from within 'unet_sam_combine'
     if not osp.exists(args.data_dir) and osp.exists(osp.join("..", args.data_dir)):
@@ -326,6 +371,8 @@ if __name__ == "__main__":
         args.cache_dir = osp.join("..", args.cache_dir)
     elif not osp.exists(osp.dirname(args.cache_dir)) and osp.exists(osp.join("..", osp.dirname(args.cache_dir))):
         args.cache_dir = osp.join("..", args.cache_dir)
+    if args.checkpoint and not osp.exists(args.checkpoint) and osp.exists(osp.join("..", args.checkpoint)):
+        args.checkpoint = osp.join("..", args.checkpoint)
     if args.resume and not osp.exists(args.resume) and osp.exists(osp.join("..", args.resume)):
         args.resume = osp.join("..", args.resume)
     train_pipeline(args)

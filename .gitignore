@@ -1,2 +1,15 @@
+__pycache__/
+*.py[cod]
 *.pth
+*.ckpt
+*.pt
 unet_sam_combine/runs/
+UNet-3plus-pytorch/runs/
+deep_globe/
+download.py
+outputs/
+.venv/
+.vscode/
+.agents/
+.aws/
+.codex/

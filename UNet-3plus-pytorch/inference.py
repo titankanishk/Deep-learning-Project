@@ -4,7 +4,7 @@ inference.py
 Run trained UNet3Plus on DeepGlobe satellite images and save
 side-by-side visualisations with roads highlighted in red.
 
-Usage (from inside UNet3Plus-pytorch/):
+Usage (from inside UNet-3plus-pytorch/):
     # On the validation split (or test split):
     python inference.py --checkpoint runs/u3p_deepglobe_road/best.pth \
                         --data_dir ../deep_globe \
