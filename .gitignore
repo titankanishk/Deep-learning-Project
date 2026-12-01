@@ -11,10 +11,10 @@ data/*
 
 # SpaceNet 3, CityScale & DeepGlobe benchmark datasets
 SpaceNet3_Roads/
-deepglobe*/
+/deepglobe*/
 sam_road/spacenet/
 sam_road/cityscale/
-spacenet
+/spacenet
 
 # Large geospatial raster and vector formats
 *.tif
@@ -44,6 +44,7 @@ sam_road/sam_ckpts
 
 # Experiments and model output saves (63+ GB)
 sam_road/save/
+samples/**/*.png
 
 # ------------------------------------------------------------------------------
 # 3. Experiment Logs, WandB & Telemetry
