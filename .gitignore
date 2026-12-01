@@ -45,6 +45,8 @@ sam_road/sam_ckpts
 # Experiments and model output saves (63+ GB)
 sam_road/save/
 samples/**/*.png
+!samples/github_showcase/
+!samples/github_showcase/**
 
 # ------------------------------------------------------------------------------
 # 3. Experiment Logs, WandB & Telemetry
