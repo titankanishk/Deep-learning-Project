@@ -1,6 +1,6 @@
 # DeepGlobe Satellite Road Extraction & Vector Graph Reconstruction
 
-Deep learning models for binary road segmentation and vectorized road-network spline extraction on the **DeepGlobe Road Extraction** dataset (`1024 × 1024` satellite imagery).
+Deep learning models for binary road segmentation and vectorized road-network spline extraction on the **DeepGlobe Road Extraction** dataset (`1024 × 1024` satellite imagery)
 
 ---
 
