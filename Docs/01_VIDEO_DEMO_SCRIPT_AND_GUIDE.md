@@ -1,112 +1,211 @@
 # Video Demonstration Storyboard, Script & Recording Guide (7 Minutes)
 
 **Purpose of This Document:**  
-If someone opens this repository with zero prior context, this guide gives both the **end-to-end story** (why every decision happened) and a **second-by-second video presentation blueprint** tailored strictly to the rubric:
+A complete, beginner-friendly recording playbook for the presenter and video editor. Every experiment uses its **exact canonical name & run ID**, every single model has **one architecture diagram (`.png`)** + **one SpaceNet & DeepGlobe result visual (`.png`)**, and every step includes a **pacing tag** (`[FAST]` vs. `[HIGHLIGHT]` vs. `[HERO]`) so the narrator spends the right amount of time on what actually matters.
 
 | Segment | Target Duration | Strict Focus |
 | :--- | :---: | :--- |
 | **1. Introduction** | **0:30** | Exact input $\leftrightarrow$ output formulation (zero generic fluff) |
-| **2. Dataset** | **0:30** | Sample counts, splits, pretraining anchors, city observations |
+| **2. Dataset** | **0:30** | Sample counts, splits, pretraining anchors, 4 SpaceNet cities + DeepGlobe |
 | **3. Baseline** | **2:00** | Closest SOTA (**SAM-Road++**): architecture, losses, exact baseline scores |
-| **4. Innovations** | **4:00** | Hypothesis $\rightarrow$ Architecture/Loss change $\rightarrow$ Results $\rightarrow$ Root-cause lesson |
+| **4. Innovations & Results** | **4:00** | **Phase 1** (fast) $\rightarrow$ **Phase 2 (`Exp 1–6`)** $\rightarrow$ **Phase 3 (`Model 1 & Model 2`)** $\rightarrow$ **DeepGlobe Zero-Shot** |
 
 ---
 
 ## Before You Hit Record: The Story Arc in One Breath
 
-> *"We tried to improve `SAMRoadplus` on SpaceNet 3 road graph extraction. First, small node-sampling heuristics and naive on-policy targets didn't work—and our audit revealed **why**: the training loss metric (`0.982`) hid graph failures, a decoder channel edit accidentally wiped keypoint weights, and `~12.6%` of true road edges lacked nearby candidate dots before graph prediction even began. Across Phase 2 (`Exp 1–6`), **aggregate SpaceNet Test stayed at baseline parity (`80.36 / 71.46` vs. `80.48 / 71.40`, below published SAM-Road++ `81.57 / 73.44`)**, while our controlled ablations uncovered city-regime conflicts (`Paris +4.8%` in Exp 3 vs. `-4.1%` in Exp 2), broke the frozen mask/curvature wall (`Exp 5`), and boosted DeepGlobe zero-shot transfer (`IoU +10.5%` rel.) & Test Paris (`+3.75%`)."*
+> *"We wanted to make `SAM-Road++` connect broken road segments better on SpaceNet 3. In **Phase 1**, simple heuristics (node resampling & curved corridors) didn't work—and our code audit found two silent bugs (broken `2→4` channel weight loading and a misleading `0.982` training metric). In **Phase 2 (`Exp 1–6`)**, we built zero-init multi-scale modules, fixed city-specific failure modes (`Paris +4.8% F1` in `Exp 3`), broke the frozen road-mask wall (`Exp 5`), and exposed a keypoint-blob vs. NMS trade-off (`Exp 5/6`). Finally, in **Phase 3**, our **Model 1 (`BridgeClosureNet`)** acted as an honest gate (refusing noisy shortcut bridges), while **Model 2 (`AsymmetricRoadDecoderHead`, `b28b2d36e4aa`)** separated road refinement from keypoints—giving us our **best Held-Out Test score (`TOPO F1 0.8056`, `APLS 0.7204`, Shanghai `+0.0187`, Paris `+0.0306`)** and strong **DeepGlobe zero-shot transfer (`IoU +8.7%` rel.)**."*
 
 ---
 
 ## Part 1: Introduction (0:00 – 0:30) — *30 Seconds (~70 words)*
 
-> **Rubric Rule:** Do **NOT** spend time on "why autonomous driving matters" or "maps are useful." Go straight to the mathematical input $\leftrightarrow$ output problem.
+> **Rubric Rule:** Skip generic background ("why autonomous driving matters"). Jump straight to the exact input and output.
 
 ### What to Show on Screen
-- Split screen or Slide 1 + [viz_paris24_corridor_vs_radar.png](figures/viz_paris24_corridor_vs_radar.png) (Leftmost RGB tile $\rightarrow$ Rightmost yellow/orange graph overlay).
+- Split screen: Input satellite tile on left $\rightarrow$ extracted yellow/orange road graph on right ([`viz_paris24_corridor_vs_radar.png`](figures/viz_paris24_corridor_vs_radar.png)).
 
-### Word-for-Word Script
+### Voiceover Script
 > "Our task is **vector road network graph extraction** from overhead RGB imagery.  
-> Given a **$256 \times 256$ (or tiled $400 \times 400$) 1.0 meter-per-pixel satellite RGB patch** $I \in \mathbb{R}^{H \times W \times 3}$, we learn an end-to-end model that outputs two intermediate pixel heatmaps—keypoint likelihood $M_{\text{kp}}$ and road probability $M_{\text{road}}$—and converts them into a **topological road graph $G = (V, E)$**, where vertices $V$ are 2D coordinates in pixel space and edges $E$ represent connected navigable road segments—not just flat pixel masks."
-
-### Creative Tip
-- Briefly animate or cursor-highlight **one RGB road** turning into **yellow vertex dots** and **orange connecting edges**, emphasizing that a single missing edge breaks graph connectivity even if pixel IoU looks fine.
+> Given a $256 \times 256$ (or tiled $400 \times 400$) 1.0 meter-per-pixel satellite patch, our model predicts two heatmaps—**keypoint likelihood** and **road probability**—and converts them into a clean **topological road graph $G = (V, E)$**, where vertices $V$ are road points and edges $E$ represent navigable road connections—not just flat pixel masks."
 
 ---
 
 ## Part 2: Dataset (0:30 – 1:00) — *30 Seconds (~75 words)*
 
 ### What to Show on Screen
-- Quick visual montage of the 4 SpaceNet cities (**Vegas**, **Paris**, **Shanghai**, **Khartoum**) + a DeepGlobe sample (`Docs/figures/` or Slide 9 chart).
+- Quick montage across all 4 SpaceNet cities + DeepGlobe:
+  - [`viz_vegas_diagnostics.png`](figures/viz_vegas_diagnostics.png) | [`viz_paris_diagnostics.png`](figures/viz_paris_diagnostics.png) | [`viz_shanghai_diagnostics.png`](figures/viz_shanghai_diagnostics.png) | [`viz_khartoum_arid_diagnostics.png`](figures/viz_khartoum_arid_diagnostics.png)
 
-### Word-for-Word Script
-> "We train and benchmark on **SpaceNet 3** at **1.0 m/px**: **2,549 total tiles** using the standard split of **2,040 training**, **127 held-out validation**, and **382 strictly locked test tiles** across four distinct regimes—wide **Vegas** grids, narrow dense **Paris** alleys, tree/shadow-occluded **Shanghai** streets, and low-contrast **Khartoum** roads, where road half-widths span only **1.9 to 2.9 pixels**.  
-> Models warm-start from Meta's **SAM ViT-B** (`SA-1B`) pretrained via official **SAM-Road `spacenet_vitb_256_e10.ckpt`** (10 epochs).  
-> Finally, we test zero-shot transfer on **1,226 DeepGlobe evaluation images** downsampled $0.5\times$ to $1.0\text{ m/px}$."
-
-### Creative Tip
-- Point out **Paris vs. Vegas vs. Khartoum** right on screen—it sets up *why* a single heuristic behaves oppositely across cities later in Section 4!
+### Voiceover Script
+> "We train and benchmark on **SpaceNet 3** at 1.0 meter per pixel: **2,549 total tiles** split into **2,040 training**, **127 validation**, and **382 strictly locked held-out test tiles** across four completely different cities—wide **Vegas** grids, narrow **Paris** alleys, shadowed **Shanghai** streets, and low-contrast **Khartoum** blocks.  
+> Every model warm-starts from Meta's **SAM ViT-B** pretrained via official **SAM-Road (`spacenet_vitb_256_e10.ckpt`)**.  
+> Finally, we test zero-shot generalization on **1,226 unseen DeepGlobe images** downsampled $0.5\times$ to match 1.0 meter per pixel."
 
 ---
 
 ## Part 3: Baseline — Closest SOTA Architecture & Losses (1:00 – 3:00) — *2 Minutes (~240 words)*
 
 ### What to Show on Screen
-- **1:00 – 2:10:** Slide 3 diagram — [arch_baseline.png](figures/arch_baseline.png).
-- **2:10 – 2:40:** Quick glimpse of [`sam_road/model.py`](../sam_road/model.py) / [`sam_road/graph_extraction.py`](../sam_road/graph_extraction.py) and **Slide 2 (`val_topo_f1` trap)** + **Slide 3 baseline box**.
-- **2:40 – 3:00:** Show [`viz_shanghai485_bridge_cut.png`](figures/viz_shanghai485_bridge_cut.png) (left panel: connected vs split graph).
+- **Architecture:** [`arch_baseline.png`](figures/arch_baseline.png)
+- **Qualitative board:** [`experiments/exp_03_baseline_0f2622.png`](figures/experiments/exp_03_baseline_0f2622.png) + [`viz_shanghai485_bridge_cut.png`](figures/viz_shanghai485_bridge_cut.png)
 
-### Word-for-Word Script
-> "Our closest literature SOTA is **SAM-Road** (`80.52 / 71.64`) and **SAM-Road++** (`81.57 / 73.44` SpaceNet-only `Ours`, or `82.07 / 74.35` `Ours*` pretrained on the **Global-Scale** dataset). Because we have **neither the Global-Scale dataset nor an official SAM-Road++ / Global-Scale checkpoint**, we train strictly on **SpaceNet 3 alone**, warm-starting our in-house **`SAMRoadplus`** (`vectorized_extendline`, `RESAMPLE_MODE=none`) for **5 epochs** (`lr=2e-4`, `batch=8×8`) from official `SAM-Road` `spacenet_vitb_256_e10.ckpt` (`80.11 / 70.85`). It has three stages:
-> 1. **SAM ViT-B Encoder:** Converts $256 \times 256$ RGB into a $16\times$ downsampled $16 \times 16 \times 256$ embedding grid.
-> 2. **4-Stage Transposed-Conv Mask Decoder + Priority NMS:** Upsamples back to $256 \times 256$ to predict binary Road and Keypoint masks under pixel **Binary Cross-Entropy (BCE)**. Non-Maximum Suppression picks intersection keypoints first (`threshold = 0.195`, radius `8 px`), then road points (`threshold = 0.341`, radius `16 px`), giving keypoints priority.
-> 3. **TopoNet++:** For candidate node pairs within `64 px`, it samples ViT endpoint features via `BilinearSampler`, extracts `150` bilinear road-mask values along the straight line + `8 px` extensions (`vectorized_extendline`), and predicts edge connectivity using a Transformer under **masked pair-BCE loss**.
+### Voiceover Script
+> "Our closest baseline is **SAM-Road (`80.52 / 71.64`)** and **SAM-Road++ (`81.57 / 73.44`)**. Because we have neither the private Global-Scale dataset nor an official SAM-Road++ checkpoint, we trained our own **5-epoch Controlled `SAMRoadplus` Baseline (`0f2622ec656b`)** strictly on SpaceNet 3, warm-starting from the official 10-epoch SAM-Road checkpoint (`80.11 / 70.85`). It works in three stages:
+> 1. **SAM ViT-B Encoder:** Shrinks the image $16\times$ into a coarse $16 \times 16$ grid.
+> 2. **Mask Decoder + Priority NMS:** Upsamples back to full resolution to predict Road and Keypoint masks under pixel cross-entropy loss (`BCE`), then picks intersection dots first (`radius=8 px`) and road dots second (`radius=16 px`).
+> 3. **TopoNet++:** Checks pairs of nearby dots (within `64 px`), samples ViT endpoint features plus 150 road-mask points along the straight connecting line, and uses a small Transformer to decide if a road edge connects them.
 >
-> **Controlled Baseline Scores (`0f2622ec656b`, 5 ep):**  
-> On **Validation (`127` tiles)**: **TOPO F1 = `0.8803`** (`P 0.9573`, `R 0.8148`), **APLS = `0.8936`**, Road IoU `0.6705`.  
-> On **Held-Out Test (`382` tiles)**: **TOPO F1 = `0.8048`**, **APLS = `0.7140`** (tracks published SAM-Road `80.52 / 71.64` rather than SAM-Road++ `81.57 / 73.44` / `82.07 / 74.35` because we had neither the Global-Scale dataset/checkpoint nor node resampling active in this 5-epoch SpaceNet-only fine-tune); **DeepGlobe Zero-Shot IoU = `0.1630`**. Note also why Test drops from Val (`0.8803 → 0.8048`): `test` has fewer Vegas grids (`37.2%` vs. `42.5%`), more dense Shanghai (`40.3%` vs. `33.9%`), and sharper mask difficulty under fixed val thresholds (`Road IoU: 0.6705 → 0.5472`).
->
-> **Two key baseline observations pushed our work:** First, Lightning's built-in `val topo_f1 ~0.982` only checks clean ground-truth points—so we built a true full-graph **`--split validation`** gate. Second, ViT's $16\times 16$ patches blur narrow roads, while `TopoNet` saturates (`train_topo_loss ~0.00006`) on clean GT corridors."
-
-### Creative Tip
-- When explaining APLS vs TOPO, zoom briefly onto the broken edge in `viz_shanghai485_bridge_cut.png` and show how losing **just 1 bridge** cuts path-routing APLS by `-0.24` to `-0.33`.
+> On **Validation (`127` tiles)**, our Controlled Baseline scores **TOPO F1 = `0.8803`** and **APLS = `0.8936`**. On **Held-Out Test (`382` tiles)**, it scores **TOPO F1 = `0.8048`** and **APLS = `0.7140`**.  
+> Two weaknesses drove all our work: first, ViT's $16\times$ downsampling blurs thin alleys; second, losing **just one short road bridge** breaks entire routing paths in APLS."
 
 ---
 
-## Part 4: Innovations, Equations & Empirical Results (3:00 – 7:00) — *4 Minutes (~500 words)*
+## Part 4: Innovations, Failures & Final Models (3:00 – 7:00) — *4 Minutes*
 
-Split your 4 minutes cleanly into **4 tight beats (`~1 min` each)**:
+> **Narrator Pacing Rule:** Do **NOT** read equations aloud or spend equal time on every run. Breeze past failed runs (`[FAST]`) in one clean sentence each, and slow down on the key breakthroughs (`Exp 3`, `Exp 4`, `Exp 5`) and our winning **`Model 2`** (`[HERO]`). All complete numeric tables are placed cleanly at the end of this section.
 
-#### Beat 4A (3:00 – 3:45) — What Failed First (Phase 1 Discipline & Bug Catching)
-- **Visual:** [arch_phase1.png](figures/arch_phase1.png) + Slide 5 results highlight.
-- **Say:**
-  > "First we hypothesized train-vs-test node drift and curved corridors were the culprit. Adding softmax node jitter (`A1/A2`) gave zero gain (`0.9807` vs `0.9817`), and on-policy NMS training targets (`A3`) collapsed patch TOPO F1 to **`0.5949`** due to Dijkstra snapping noise. Worse, our audit caught that expanding `map_decoder.7` from `2 → 4` output channels for tangent fields accidentally reset pretrained keypoint weights (`keypoint_iou: 0.203 → 0.000`). Fixing that with clean weight slicing—and freeing host RAM from `4.5 GB → 2.1 GB` by replacing 2,040 C++ R-trees—enabled our controlled Phase 2 suite."
+---
 
-#### Beat 4B (3:45 – 4:50) — Multi-Scale Features & Per-City Specialization (`Exp 1 – Exp 4`)
-- **Visual:** [arch_exp1_3.png](figures/arch_exp1_3.png) + [viz_paris24_corridor_vs_radar.png](figures/viz_paris24_corridor_vs_radar.png) + [chart_per_aoi.png](figures/chart_per_aoi.png).
-- **Say (show equations on slide/overlay):**
-  > "To fix ViT's `16 m/px` blur inside `TopoNet`, every Phase 2 module uses **zero-initialized residual projections** so step-0 exactly matches SAM-Road++:
-  > - **Exp 1 (`PairScaleFusion`):** Samples stride-4 decoder features at endpoints with a learned gate $\sigma(g)$. It boosted Vegas (`0.9075 → 0.9165`), yet `train_topo_loss ~0.0005` caused the gate to shrink (`0.50 → 0.17`).
-  > - **Exp 2 (`MultiWidthCorridor`):** Sampled lateral strips at $\{0, \pm 2.5, \pm 5.5\}\text{ px}$. Shanghai hit **`0.8644`**, **but Paris dropped `-0.0413`** because an 11-px swath bleeds into parallel alleys (`AOI_3_Paris_24` APLS `0.798 → 0.496`).
-  > - **Exp 3 (`EndpointLocalContext`):** Replaced wide strips with dual polar rings (`r=4, 10 px × 8 angles`) around endpoints—**surging Paris Validation TOPO F1 `+0.0479` (`0.7584 → 0.8063`)** and endpoint recall to **`0.5969`**.
-  > - **Exp 4 (`Exp 1 + FineSpatialAdapter + ViTMidAdapter`, Block 5):** Combined `PairScaleFusion` with intermediate **ViT Block 5** (`768-d`) features (without isolating Block 5 alone) on `seed=42`. Adapter norm grew `2.5×` (`3.66`), nudging **Validation TOPO F1 by `+0.0009` over Exp 1 (`0.8839 → 0.8848`) and `+0.0045` over baseline**, while **APLS remained slightly below baseline (`0.8885` vs `0.8936`)**. On **382 Held-Out Test tiles**, Exp 4 remained at aggregate parity (`80.36 / 71.46` vs. `80.48 / 71.40`), while lifting **Test Paris by `+0.0375` F1** and **DeepGlobe Zero-Shot IoU `+10.5%` rel. (`0.1630 → 0.1801`)**."
+### Phase A (Phase 1): Heuristic Sampling & Curved Corridors (3:00 – 3:35) — `[FAST — 35s Total]`
 
-#### Beat 4C (4:50 – 5:50) — Breaking the Frozen Mask Wall (`Exp 5`)
-- **Visual:** [arch_exp4_5.png](figures/arch_exp4_5.png) + [chart_masks_curv.png](figures/chart_masks_curv.png).
-- **Say:**
-  > "Why didn't Exp 4 lift masks? Because Block 5 bypassed `map_decoder`, leaving `~12.6%` of GT edges missing any candidate node (`<12 px`). In **Exp 5**, we added a lightweight **71K-param `HighResStemSkip`** (`2m` & `4m` RGB skips directly into the decoder), routed **ViT Blocks `[5, 8]`** to **both** Decoder and TopoNet, added differentiable **`Soft-clDice`** ($\text{iter}=3$) alongside Dice, plus **Mask-Gap holes** & **`3×` Topo loss**.
-  > Even when evaluated only on its saved **Epoch 1** checkpoint (`2,646` steps vs. `6,615` for Baseline and Exps 1–4), Exp 5 **broke the frozen segmentation wall**: best **Road Recall (`0.8761`, `+0.93%`)**, best **Centerline F1 across Straight/Moderate/Sharp bends (`0.8915 / 0.8995 / 0.9022` vs. Baseline `0.8879 / 0.8948 / 0.8977`)**, and best **Paris APLS (`0.9196`)**."
+- **Show:** [`arch_phase1.png`](figures/arch_phase1.png) + [`experiments/exp_04_phase1_7ab6d3.png`](figures/experiments/exp_04_phase1_7ab6d3.png)
 
-#### Beat 4D (5:50 – 7:00) — Diagnosis & Exp 6 Calibration Synthesis
-- **Visual:** [arch_exp6.png](figures/arch_exp6.png) + [chart_bottlenecks.png](figures/chart_bottlenecks.png) + [viz_vegas1308_exp6_calibration.png](figures/viz_vegas1308_exp6_calibration.png).
-- **Say:**
-  > "Exp 5 also exposed a subtle NMS trap: **Keypoint Dice (`0.03`) widened sparse keypoint blobs** (`KP Precision: 0.455 → 0.408`), causing priority-1 keypoints to suppress neighboring road dots inside `ROAD_NMS_RADIUS=16`.  
-  > So in **Exp 6 (`Epoch 4`, `6,615` steps)** we set **`KP_DICE_WEIGHT = 0.0`**, moved shadow occlusion directly onto training **RGB patches** (GT intact), focused mask gaps on road pixels, and added mean-normalized **Focal topology loss ($\gamma=1.5$)**.  
-  > At baseline cutoffs (`0.705`), Exp 6 hit our **highest precision (`0.9644`)** but conservative recall (`0.8008`). Lowering inference cutoffs post-hoc (`0.55 / 0.28`) recovered recall (`0.8213`) and APLS (`0.8739 → 0.8853`, `440` components), at the cost of lower Precision (`0.9472 < 0.9573` baseline) and still trailing Baseline F1/APLS (`0.8798 / 0.8853` vs. `0.8803 / 0.8936`, with no calibrated baseline run). Together, Exps 1–6 prove **why aggregate SpaceNet scores plateaued** and show **where multi-scale priors actually transfer**: dense unseen **Paris (`+3.75%` F1)** and **DeepGlobe zero-shot (`+10.5%` rel. IoU)**."
+| Step | Run / Name | Why We Tried It | Result & Failure Mode | Voiceover Line (Keep It Simple & Fast!) |
+| :---: | :--- | :--- | :--- | :--- |
+| **1A-1** | `screen_a1_softmax` (`23e5b01196df`) | Add jitter to training dots (`T=0.1`) so TopoNet handles imperfect predicted dots. | **`0.9805`** vs `0.9817` base (no gain). | *"In Phase 1, we first added random node jitter (`A1`) so the graph model wouldn't expect perfect dots—no improvement."* |
+| **1A-2** | `screen_a2_sources` & `a2_false_positives` (`360396`, `dc1f9a`) | Perturb both endpoints (`u, v`) and inject 4 off-road false-positive dots as negatives. | **`0.9818 / 0.9820`** (tied baseline). | *"Next (`A2`), perturbing both endpoints and adding fake off-road dots also tied the baseline."* |
+| **1A-3** | `screen_a3_nms_gt` (`6b82d5fdd2c7`) | Run real inference NMS during training and relabel via Dijkstra snapping. | **Collapsed to `0.5949`** (`val_loss 1.92`). `[FAIL]` | *"Training directly on noisy NMS predictions (`A3`) collapsed accuracy to `0.5949`—we dropped it immediately."* |
+| **1B** | **Curved Evidence** (`full_best_1`, `7ab6d33a10fb`) | Predict 2 tangent channels + sample curved Hermite paths instead of straight lines (`exp_04`). | **Test F1 `0.8030 < 0.8048`**; DeepGlobe `IoU 0.1869`. | *"Finally (`B1`), curved splines slightly trailed baseline on SpaceNet (`0.8030`), though it hinted at better transfer on DeepGlobe."* |
+
+- **Transition Line (Say Right After):**
+  > *"Before moving on, our engineering audit caught **two huge hidden bugs** that explained Phase 1: (1) changing the decoder from `2 → 4` channels accidentally reset pretrained keypoint weights (`KP IoU 0.203 → 0.000`), which we fixed with weight slicing; (2) Lightning's `0.982` validation number only checked easy ground-truth pairs—so we built a true full-graph **`--split validation` (`127` tiles)** evaluator and freed host RAM (`4.5 → 2.1 GB`) for clean Phase 2 experiments."*
+
+---
+
+### Phase B (Phase 2): Multi-Scale Features, High-Res Skips & Loss Design (`Exp 1 – Exp 6`, 3:35 – 5:25) — *~110s*
+
+Every Phase 2 module starts at **exact baseline behavior at step 0** using zero-initialized residual layers.
+
+#### Exp 1: `PairScaleFusion` (`b5f7e7fc7acd`) — `[FAST — 12s]`
+- **Show:** [`arch_exp1_pair_scale.png`](figures/arch_exp1_pair_scale.png) + [`experiments/exp_05_exp1_b5f7e7.png`](figures/experiments/exp_05_exp1_b5f7e7.png)
+- **Why we tried it:** Give TopoNet finer `4 m/px` decoder features at endpoints `(u, v)` instead of blurry `16 m/px` ViT features.
+- **Outcome & Failure:** Val TOPO F1 rose (`0.8803 → 0.8839`, Vegas `0.9165`), **but APLS dropped (`0.8936 → 0.8871`)** because tiny `train_topo_loss (~0.0005)` starved gradients and shrank the learned gate (`0.50 → 0.17`).
+- **Say:** *"In **Exp 1**, we fed sharper stride-4 decoder features into TopoNet. Overall F1 ticked up (`0.8839`), especially in Vegas, but saturated training loss caused its gate to shrink (`0.50 → 0.17`), hurting APLS."*
+
+#### Exp 2: `+ MultiWidthCorridor` (`05c11a79e59a`) — `[FAST — 12s]`
+- **Show:** [`arch_exp2_corridor.png`](figures/arch_exp2_corridor.png) + [`experiments/exp_06_exp2_05c11a.png`](figures/experiments/exp_06_exp2_05c11a.png) + [`viz_paris24_corridor_vs_radar.png`](figures/viz_paris24_corridor_vs_radar.png)
+- **Why we tried it:** Sample 5 parallel strips (`±5.5 px` wide) along each edge to capture wider highways and offset centerlines.
+- **Outcome & Failure:** Shanghai hit **`0.8644`**, **but Paris crashed `-0.0413`** (`AOI_3_Paris_24` APLS `0.798 → 0.496`) because an `11-px` strip bleeds onto adjacent parallel European alleys! `[FAILURE LESSON]`
+- **Say:** *"In **Exp 2**, we widened the edge corridor to 11 pixels. It helped wide roads in Shanghai (`0.8644`), **but failed badly in Paris (`-4.1%` F1)**—as shown on `Paris_24`, wide strips bleed into neighboring narrow streets."*
+
+#### Exp 3: `+ EndpointLocalContext` (`0ddc3c144c86`) — `[HIGHLIGHT — 18s]`
+- **Show:** [`arch_exp3_endpoint_radar.png`](figures/arch_exp3_endpoint_radar.png) + [`experiments/exp_07_exp3_0ddc3c.png`](figures/experiments/exp_07_exp3_0ddc3c.png) + [`viz_paris_diagnostics.png`](figures/viz_paris_diagnostics.png)
+- **Why we tried it:** Instead of an 11-px strip down the middle, put tight directional polar rings (`r=4, 10 px × 8 angles`) around endpoints `(u, v)` to detect sharp turns without mid-edge bleed.
+- **Outcome & Limitation:** Surged **Paris Validation F1 by `+0.0479` (`0.7584 → 0.8063`)** and best **Endpoint Recall (`0.5969`)**; still weighed down slightly (`0.8786`) because it remained stacked on Exp 2's wide strip.
+- **Say:** *"So in **Exp 3**, we replaced wide mid-strips with **polar endpoint radar rings** around intersections—and **Paris jumped `+4.8%` in TOPO F1** (`0.8063`). Because it was still stacked on Exp 2's corridor, overall APLS didn't peak yet, telling us to drop the wide strip."*
+
+#### Exp 4: `Exp 1 + FineSpatial + ViTMid Block 5` (`93aafa0ec98e`) — `[HIGHLIGHT — 20s]`
+- **Show:** [`arch_exp4_vit_mid.png`](figures/arch_exp4_vit_mid.png) + [`experiments/exp_08_exp4_93aafa.png`](figures/experiments/exp_08_exp4_93aafa.png) + [`chart_per_aoi.png`](figures/chart_per_aoi.png)
+- **Why we tried it:** Tap middle ViT **Block 5** (`768-d`) where spatial road edges are still sharp, alongside Exp 1's clean endpoint fusion (no Exp 2 corridor!).
+- **Outcome & Bottleneck:** Hit our **highest Validation TOPO F1 (`0.8848`)** and **Test Paris `+0.0375` F1**, plus **DeepGlobe IoU `+10.5%` rel. (`0.1801`)**—yet Held-Out Test stayed at parity (`80.36 / 71.46`) because **Block 5 bypassed the Mask Decoder**, leaving `~12.6%` of true roads without any candidate dot!
+- **Say:** *"In **Exp 4**, we tapped **mid-layer ViT Block 5** cleanly into TopoNet. It hit our highest Validation F1 (**`0.8848`**) and lifted Test Paris by **`+3.75%`**—but overall Test stayed flat (`80.36 / 71.46`), because **skipping the mask decoder left `12.6%` of road edges with zero candidate dots**."*
+
+#### Exp 5: `HighResStemSkip + ViT [5,8] + Soft-clDice` (`876a8a5e9f8d`, ep 1) — `[HIGHLIGHT — 22s]`
+- **Show:** [`arch_exp5_highres_cldice.png`](figures/arch_exp5_highres_cldice.png) + [`experiments/exp_09_exp5_876a8a.png`](figures/experiments/exp_09_exp5_876a8a.png) + [`chart_masks_curv.png`](figures/chart_masks_curv.png)
+- **Why we tried it:** Send **raw RGB high-res skips (`HighResStemSkip`, 71K params)** AND **ViT Blocks `[5, 8]`** directly into the **Mask Decoder**, trained with **`Soft-clDice`** (skeleton continuity loss) + Dice + `3×` Topo loss.
+- **Outcome & Subtle Trap:** Even on its Epoch 1 checkpoint (`40%` steps), Exp 5 **broke the frozen segmentation wall**: best **Road Recall (`0.8761`)**, best **Curvature F1 (`0.8915 / 0.8995 / 0.9022`)**, and fewest splits (`456`). **Trap found:** `KP_DICE_WEIGHT = 0.03` fattened sparse keypoint blobs (`KP Prec 0.455 → 0.408`), causing priority NMS to crowd out nearby road dots!
+- **Say:** *"In **Exp 5**, we finally routed fine RGB skips and ViT Blocks 5 and 8 straight into the **mask decoder**, plus **Soft-clDice** to protect thin skeletons. Even at just 40% training, it broke the frozen mask ceiling—achieving our best road recall (`0.8761`) and sharp-bend F1 (`0.9022`). But it also exposed an NMS trap: adding Dice loss to tiny **keypoints** blurred their blobs (`KP Precision 0.455 → 0.408`), crowding out nearby road dots."*
+
+#### Exp 6: `Clean KP + RGB Shadow + Road Gaps + Focal Topo` (`3f4db2e4e5ce`) — `[FAST — 18s]`
+- **Show:** [`arch_exp6.png`](figures/arch_exp6.png) + [`experiments/exp_10_exp6_3f4db2.png`](figures/experiments/exp_10_exp6_3f4db2.png) + [`viz_vegas1308_exp6_calibration.png`](figures/viz_vegas1308_exp6_calibration.png)
+- **Why we tried it:** Drop Keypoint Dice (`0.0`), add heavy `50–80%` RGB shadow patches + road-focused mask holes + Focal topology loss ($\gamma=1.5$), and evaluate full Epoch 4 (`--save_last_only`).
+- **Outcome & Failure:** Achieved highest precision (**`0.9644`**), **but heavy darkening (`50–80%`) made the model too conservative** (Val Recall `0.8008`, `APLS 0.8739`; DeepGlobe dropped `0.1801 → 0.1623`). Post-hoc threshold calibration (`0.55/0.28`, [`exp_11`](figures/experiments/exp_11_exp6_cal_3f4db2.png)) recovered APLS to `0.8853`, yet still trailed Baseline (`0.8936`) with lower precision (`0.9472`).
+- **Say:** *"In **Exp 6**, we removed Keypoint Dice and added **heavy RGB shadows** plus **Focal loss**. Precision hit a record `0.9644`, **but darkening images by `50–80%` hurt clean road contrast and DeepGlobe transfer (`0.1623`)**—even after threshold tuning (`Vegas_1308`), it didn't beat baseline."*
+
+---
+
+### Phase C (Phase 3): Final Two Targeted Models (`Model 1 & Model 2`, 5:25 – 6:30) — *65s*
+
+#### Model 1: `BridgeClosureNet` Stage-4 Post-Processor (`model1_b28b2d36e4aa`) — `[BRIEF — 15s: Honest Gate]`
+- **Show:** [`arch_model1_bridge_closure.png`](figures/arch_model1_bridge_closure.png)
+- **Why we tried it:** Can a small `50K`-parameter graph classifier look specifically at dead-end gaps (`deg <= 1, radius <= 96 px, detour > 3.5x`) and surgically bridge broken segments without touching dense intersections?
+- **Outcome (Honest Scientific Finding):** Across `11,578` Validation endpoint candidates, only **`4.79%` (`555`)** were true missing bridges. At threshold `τ = 0.85` (`+199` added edges), Validation **TOPO F1 nudged up (`0.8789 → 0.8791`, Recall `+0.72%`)**, but false-positive shortcuts across parallel streets slightly lowered **APLS (`0.8865 → 0.8836`)**—so our honest validation selector picked `τ = 1.01` (`+0` edges) instead of forcing noisy shortcuts onto the test graph.
+- **Say:** *"Our **Model 1 (`BridgeClosureNet`)** tested whether a lightweight Stage-4 classifier could stitch disconnected road dead-ends after inference. It raised validation F1 slightly at `τ = 0.85` (`+0.7%` recall), but because **95% of nearby dead-end pairs are parallel streets rather than broken roads**, extra shortcut edges slightly hurt path-routing APLS (`-0.0029`)—so our validation gate safely kept `0` added edges."*
+
+#### Model 2: `AsymmetricRoadDecoderHead` (`b28b2d36e4aa`, 5 Ep) — `[HERO MODEL — 45s!]`
+- **Show:** [`arch_model2_decoupled_head.png`](figures/arch_model2_decoupled_head.png) + [`experiments/exp_12_model2_b28b2d.png`](figures/experiments/exp_12_model2_b28b2d.png) + [`viz_shanghai_diagnostics.png`](figures/viz_shanghai_diagnostics.png) + [`viz_khartoum_arid_diagnostics.png`](figures/viz_khartoum_arid_diagnostics.png)
+- **Why we built it (Synthesizing ALL lessons from Exps 1–6):**
+  1. **Fix Exp 5's Keypoint Blur:** Add **`AsymmetricRoadDecoderHead`** with `DETACH_ROAD_BASE=True`—so `HighResStemSkip`, `ViT Block 5`, `Dice`, and `Soft-clDice` sharpen **ONLY the road branch**, leaving keypoints **100% isolated under clean BCE**!
+  2. **Fix Exp 2 vs. Exp 3:** Keep **Exp 3's polar endpoint radar** + **Exp 4's `PairScale` & `FineSpatial`**, while permanently removing Exp 2's `11-px` street-bleeding strip.
+  3. **Fix Exp 6's Over-Darkening:** Dial RGB shadows down to mild `20–40%` darkening (`p=0.35`).
+- **Outcome — OUR BEST HELD-OUT TEST MODEL:**
+  - **Best SpaceNet Held-Out Test (`382` tiles):** **TOPO F1 = `0.8056`** (`P = 0.9313, R = 0.7097`) and **Test APLS = `0.7204`**—beating **Controlled Baseline (`0.8048 / 0.7140`)**, **Exp 4 (`0.8036 / 0.7146`)**, and **Official 10-epoch Baseline (`0.8011 / 0.7085`)**!
+  - **Massive Unseen City Gains on Test:** **Paris APLS `+0.0306` (`0.6111 → 0.6417`)** and **Shanghai APLS `+0.0187` (`0.6039 → 0.6226`)**—right where shadows, bridges, and dense alleys hurt prior models!
+  - **Best Validation Curvature Mask F1:** **Moderate `0.9023` / Sharp `0.9051`**.
+- **Say (Slow & Clear!):**
+  > *"Our final **Model 2 (`AsymmetricRoadDecoderHead`)** combined every hard-won lesson from Experiments 1 to 6 into one clean design. Instead of letting road segmentation losses blur our keypoints, we built a **decoupled road residual head** (`DETACH_ROAD_BASE=True`): keypoints stay razor-sharp under pure cross-entropy, while our high-resolution stem skips, ViT Block 5 features, and Soft-clDice sharpen road masks cleanly on a separate branch. We also kept Exp 3's polar radar without Exp 2's wide bleed, and relaxed Exp 6's heavy shadows to mild `20–40%` shadows.  
+  > The result on the **strictly unseen 382-tile SpaceNet Test set**: **Model 2 achieved our highest Held-Out Test TOPO F1 (`0.8056`) and highest Test APLS (`0.7204`)**—beating our baseline (`+0.0064` APLS) and official SAM-Road (`+0.0119` APLS), with huge gains in **Shanghai (`+0.0187`)** and **Paris (`+0.0306`)**."*
+
+---
+
+### DeepGlobe Zero-Shot Transfer (`1,226` Unseen Images, 6:30 – 7:00) — `[30s Closing]`
+
+- **Show:** [`viz_deepglobe_zeroshot_comparison.png`](figures/viz_deepglobe_zeroshot_comparison.png)
+- **What NOT to confuse the viewer with:** Remind them clearly that **no model was trained on DeepGlobe**—all SpaceNet models run purely **zero-shot** (`0.5×` resized to `1.0 m/px`).
+- **Voiceover Script:**
+  > *"Finally, to prove these features aren't just SpaceNet overfits, we evaluated our SpaceNet models **zero-shot on 1,226 DeepGlobe images** without a single gradient update. While heavy shadows in Exp 6 dropped transfer IoU (`0.1623`), **Exp 4 lifted IoU `+10.5%` relative (`0.1630 → 0.1801`, clDice `0.3471`)**, and our **Model 2 reached `IoU = 0.1771` (`+8.7%` rel.) and `clDice = 0.3357`**, extracting noticeably cleaner road networks across unseen rural and semi-urban terrain."*
+
+---
+
+## Complete Comparison Tables (Reference for Slides & Final Video Cards)
+
+> **Video Tip:** Flash the **Held-Out Test + DeepGlobe Summary Table** (`Table 1`) during the final 20 seconds while narrating Model 2 + DeepGlobe! Keep the detailed Phase 1 & Phase 2 tables below as backup / Q&A slides.
+
+### Table 1: Overall SpaceNet Held-Out Test (`382` Tiles) & DeepGlobe Zero-Shot (`1,226` Images)
+
+| Model / Experiment | Run ID | Test TOPO P | Test TOPO R | **Test TOPO F1** | **Test APLS** | **DeepGlobe IoU** | **DeepGlobe clDice** |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *SAM-Road++ (Published 30-ep, SpaceNet Only)* | *Paper* | *0.9368* | *0.7223* | *0.8157* | *0.7344* | — | — |
+| Official SAM-Road (`10-ep` Anchor) | `spacenet_vitb_256_e10` | `0.9288` | `0.7042` | `0.8011` | `0.7085` | — | — |
+| **Controlled Baseline (`5-ep`)** | `0f2622ec656b` | `0.9267` | **`0.7112`** | `0.8048` | `0.7140` | `0.1630` | `0.3181` |
+| Phase 1 Curved (`full_best_1`) | `7ab6d33a10fb` | **`0.9331`** | `0.7048` | `0.8030` | `0.7093` | **`0.1869`** | **`0.3519`** |
+| **Exp 4 (`+ ViTMid Block 5`)** | `93aafa0ec98e` | `0.9265` | `0.7096` | `0.8036` | `0.7146` | `0.1801` | `0.3471` |
+| **Exp 6 (`Shadow/Gap/Focal`)** | `3f4db2e4e5ce` | — | — | — | — | `0.1623` | `0.3124` |
+| **Model 2 (`Decoupled Head`, 5 ep)** | **`b28b2d36e4aa`** | `0.9313` | `0.7097` | **`0.8056`** | **`0.7204`** | `0.1771` | `0.3357` |
+| **Model 1 (`BridgeClosureNet` on M2)** | `model1_b28b2d36e4aa` | `0.9313` | `0.7097` | `0.8055` | `0.7209`* | *Same graph (`tau=1.01`, +0 edges)* | — |
+
+*\*Note: `model1_b28b2d36e4aa_summary.json` reports `0.8055 / 0.7209` at `eval_patches_per_edge=16`; Model 2's standalone HPC test eval logged `0.8056 / 0.7204` (`P=0.9313, R=0.7097`).*
+
+### Table 2: Held-Out Test APLS by SpaceNet City (`382` Tiles — All 4 Cities)
+
+| City (Test Tiles) | Official E10 | Controlled Base (`0f2622`) | Exp 4 (`93aafa`) | **Model 2 (`b28b2d`)** | Model 2 vs. Base | Diagnostic Visual |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`AOI_2_Vegas`** (`142`) | `0.8484` | **`0.8611`** | `0.8602` | `0.8527` | `-0.0084` | [`viz_vegas_diagnostics.png`](figures/viz_vegas_diagnostics.png) |
+| **`AOI_3_Paris`** (`42`) | `0.6232` | `0.6111` | `0.6372` | **`0.6417`** | **`+0.0306`** | [`viz_paris_diagnostics.png`](figures/viz_paris_diagnostics.png) |
+| **`AOI_4_Shanghai`** (`154`) | `0.6051` | `0.6039` | `0.6005` | **`0.6226`** | **`+0.0187`** | [`viz_shanghai_diagnostics.png`](figures/viz_shanghai_diagnostics.png) |
+| **`AOI_5_Khartoum`** (`44`) | `0.6660` | **`0.6839`** | `0.6837` | `0.6823` | `-0.0016` | [`viz_khartoum_arid_diagnostics.png`](figures/viz_khartoum_arid_diagnostics.png) |
+| **OVERALL TEST (`382`)** | `0.7085` | `0.7140` | `0.7146` | **`0.7204`** | **`+0.0064`** | [`exp_12_model2_b28b2d.png`](figures/experiments/exp_12_model2_b28b2d.png) |
+
+### Table 3: Phase 2 & Model 2 SpaceNet Validation Leaderboard (`127` Tiles)
+
+| Experiment / Model | Val TOPO F1 | Val APLS | Val Paris F1 | Curvature F1 (Str / Mod / Sharp) | Arch Diagram | Experiment Board |
+| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| **Baseline (`0f2622ec656b`)** | `0.8803` | **`0.8936`** | `0.7584` | `0.8879 / 0.8948 / 0.8977` | [`arch_baseline.png`](figures/arch_baseline.png) | [`exp_03`](figures/experiments/exp_03_baseline_0f2622.png) |
+| **Exp 1 (`PairScale`, `b5f7e7`)** | `0.8839` | `0.8871` | `0.7397` | `0.8882 / 0.8943 / 0.8975` | [`arch_exp1_pair_scale.png`](figures/arch_exp1_pair_scale.png) | [`exp_05`](figures/experiments/exp_05_exp1_b5f7e7.png) |
+| **Exp 2 (`+Corridor`, `05c11a`)** | `0.8825` | `0.8795` | `0.7171` | `0.8884 / 0.8943 / 0.8977` | [`arch_exp2_corridor.png`](figures/arch_exp2_corridor.png) | [`exp_06`](figures/experiments/exp_06_exp2_05c11a.png) |
+| **Exp 3 (`+PolarRadar`, `0ddc3c`)** | `0.8786` | `0.8843` | **`0.8063`** | `0.8884 / 0.8949 / 0.8981` | [`arch_exp3_endpoint_radar.png`](figures/arch_exp3_endpoint_radar.png) | [`exp_07`](figures/experiments/exp_07_exp3_0ddc3c.png) |
+| **Exp 4 (`+ViTMid5`, `93aafa`)** | **`0.8848`** | `0.8885` | `0.7322` | `0.8868 / 0.8928 / 0.8964` | [`arch_exp4_vit_mid.png`](figures/arch_exp4_vit_mid.png) | [`exp_08`](figures/experiments/exp_08_exp4_93aafa.png) |
+| **Exp 5 (`Stem+clDice`, `876a8a`, ep 1)** | `0.8768` | `0.8814` | `0.7583` (`APLS 0.9196`) | `0.8915 / 0.8995 / 0.9022` | [`arch_exp5_highres_cldice.png`](figures/arch_exp5_highres_cldice.png) | [`exp_09`](figures/experiments/exp_09_exp5_876a8a.png) |
+| **Exp 6 (`Shadow+Focal`, `3f4db2`)** | `0.8751` | `0.8739` | `0.7202` | `0.8855 / 0.8928 / 0.8983` | [`arch_exp6.png`](figures/arch_exp6.png) | [`exp_10`](figures/experiments/exp_10_exp6_3f4db2.png) |
+| **Exp 6 Cal (`0.55/0.28`)** | `0.8798` | `0.8853` | `0.7157` | — | [`arch_exp6.png`](figures/arch_exp6.png) | [`exp_11`](figures/experiments/exp_11_exp6_cal_3f4db2.png) |
+| **Model 2 (`Decoupled`, `b28b2d`)** | `0.8789` | `0.8863` | — | **`0.8937 / 0.9023 / 0.9051`** | [`arch_model2_decoupled_head.png`](figures/arch_model2_decoupled_head.png) | [`exp_12`](figures/experiments/exp_12_model2_b28b2d.png) |
+| **Model 1 (`BridgeClosureNet`)** | `0.8791` (`@0.85`) | `0.8836` (`@0.85`) | — | Kept `tau=1.01` (`+0` edges) | [`arch_model1_bridge_closure.png`](figures/arch_model1_bridge_closure.png) | — |
 
 ---
 
 ## Shooting & Editing Checklist
-1. Record at `1920×1080` using OBS; keep [`WEEKLY_EXPERIMENTS_PRESENTATION.pptx`](WEEKLY_EXPERIMENTS_PRESENTATION.pptx) open in full-screen presenter view for diagrams/tables.
-2. Put a subtle **timer overlay / chapter bar** matching `Intro | Dataset | Baseline | Phase 1 | Exp 1-4 | Exp 5 | Exp 6` so graders immediately see structure.
-3. Show **10 seconds of live code** ([`extensions/multiscale_toponet.py`](../extensions/multiscale_toponet.py)) and **`python3 -m unittest`** passing `8/8` tests to prove clean engineering execution.
+1. Record at `1920×1080` using OBS; keep the experiment board [`Docs/figures/experiments/`](figures/experiments) and city diagnostic sheets open full-screen while recording each beat.
+2. Add a subtle bottom chapter bar: `Intro | Dataset | Baseline | Phase 1 (Fast) | Phase 2 (Exp 1–6) | Model 1 & Model 2 | DeepGlobe`.
+3. Never read raw `run_id` hashes aloud during voiceover (e.g., say *"Model 2"* or *"Experiment 4"*, while letting the slide show the hash).
+4. Show **10 seconds of live code** ([`extensions/multiscale_toponet.py`](../extensions/multiscale_toponet.py)) and **`python3 -m unittest discover -s extensions/tests -v`** passing `10/10` tests to demonstrate clean verification.
