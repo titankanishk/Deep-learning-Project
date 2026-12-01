@@ -138,9 +138,59 @@ Every module in `extensions/multiscale_toponet.py` uses **zero-initialized final
 
 ---
 
-## 4. Complete Master Comparison Across All Splits
+## 4. Phase 3 Final Targeted Models (`Model 1 & Model 2`)
 
+### Model 1 — `BridgeClosureNet` Stage-4 Topological Post-Processor (`model1_b28b2d36e4aa`)
+
+![Model 1 BridgeClosureNet Architecture](figures/arch_model1_bridge_closure.png)
+
+- **Intuition:** Rather than modifying dense predictions globally inside `TopoNet`, apply a frozen post-inference Stage-4 classifier on extracted Stage-3 graph $G_0 = (V_0, E_0)$ strictly over disconnected dead-ends or extreme routing detours.
+- **Topological Candidate Gate:** A non-edge pair $(u, v) \notin E_0$ enters the Stage-4 candidate set $\mathcal{C}(G_0)$ if and only if:
+  1. $6.0 \le d(u, v) = \|p_v - p_u\|_2 \le 96.0\text{ px}$
+  2. At least one endpoint is a dead-end or isolated vertex: $\min\big(\deg_{G_0}(u), \deg_{G_0}(v)\big) \le 1$
+  3. Either $\text{comp}_{G_0}(u) \ne \text{comp}_{G_0}(v)$ OR weighted shortest-path detour exceeds $3.5\times$:
+     $$d_{G_0}(u, v) > 3.5 \, \|p_v - p_u\|_2$$
+- **Symmetric `30-d` Pair Feature Vector $\phi_{\text{bridge}}(u, v) \in \mathbb{R}^{30}$:** Encodes normalized gap distance $\frac{d}{96}$, long-range indicator $\mathbb{I}[d>64]$, ordered endpoint degrees, connectivity & inverse detour $d / d_{G_0}(u,v)$, outward stub alignment $\dot{u} = \max(\hat{\mathbf{s}}_u \cdot \hat{\mathbf{t}}_{uv}, 0)$ & symmetric max/min, chord/extension road & keypoint percentiles ($\text{mean}, \min, q_{15}, q_{50}, \max$), and rotated $r=6\text{ px}$ polar stencil averages/extrema across $\{0, \pi, \pm\frac{\pi}{4}, \pm\frac{\pi}{2}\}$.
+- **Ground-Truth Labeling & Model Architecture (`~50K` params):** Candidate edge $(u, v)$ is positive ($y_{uv}=1$) iff nearest snapped endpoints are reachable on the densely subdivided GT graph within Hausdorff centerline deviation $\le 12\text{ px}$. Classifier uses LayerNorm + Residual MLP ($\text{hidden}=128$, dropout $0.15$):
+  $$h_0 = \text{Dropout}\big(\text{GELU}(\text{LN}(W_{\text{in}}\,\text{LN}(\phi_{\text{bridge}})))\big), \qquad \hat{p}_{\text{bridge}}(u, v) = \sigma\!\big(w_{\text{head}}^\top (h_0 + f_{\text{res}}(h_0))\big)$$
+- **Validation Calibration & Empirical Outcome (`11,578` Val candidates, `555` = `4.79%` positive):**
+  Sweeping merge threshold $\tau \in \{0.45, 0.55, 0.65, 0.75, 0.85, 1.01\}$ on `127` Validation tiles under $\frac{1}{2}(\text{TOPO F1} + \text{APLS})$: at $\tau = 0.85$ (`+199` bridges), **Val TOPO F1 improved `0.8789 → 0.8791`** (`Recall +0.72%`), yet `~95%` negative parallel-street candidates introduced shortcut false positives (`Val APLS: 0.8865 → 0.8836`), so the honest validator selected **`tau = 1.01`** (`+0` edges added).
+
+---
+
+### Model 2 — Asymmetric Head-Decoupled `SAM-Road++` (`b28b2d36e4aa`, 5 Ep = `6,615` Steps — **Best Held-Out Test Model**)
+
+![Model 2 Decoupled Head Architecture](figures/arch_model2_decoupled_head.png)
+
+- **Intuition (Synthesizing Exps 1–6):**
+  1. **Fix Exp 5's Keypoint-vs-Road Gradient Conflict:** Isolate sparse binary keypoints on `map_decoder` under pure BCE while routing high-res RGB skips (`HighResStemSkip`), mid-ViT Block 5 (`mid_res`), Dice, and `Soft-clDice` strictly through an asymmetric residual road head (`AsymmetricRoadDecoderHead`) with **`DETACH_ROAD_BASE = True`**.
+  2. **Fix Exp 2 vs. Exp 3 Regime Conflict:** Combine `PairScaleFusion` (`Exp 1`) + `FineFeatureSpatialAdapter` + `ViTMidAdapter` Block 5 (`Exp 4`) + `EndpointLocalContext` polar rings (`Exp 3`), **without** Exp 2's `11-px` street-bleeding corridor.
+  3. **Fix Exp 6's Over-Darkening:** Reduce training RGB shadow darkening from `[0.50, 0.80]` (`prob=0.5`) to mild `[0.20, 0.40]` (`prob=0.35`).
+- **Exact Decoupled Forward Equations (`extensions/multiscale_toponet.py`):**
+  Let $(F_{\text{s4}}, F_{\text{s2}}) = \text{DecodeFeatures}(F_{\text{enc}})$ and $\hat{Y}_{\text{base}} = [\hat{Y}_{\text{base}}^{\text{kp}}, \hat{Y}_{\text{base}}^{\text{road}}]$. Detaching base decoder tensors ($\text{sg}[\cdot]$ = `stopgrad`):
+  $$f_4 = \text{sg}[F_{\text{s4}}] + R_{\text{stem}}^{(4)}(I) + \text{ZeroConv}_{1\times 1}\big(\text{Up}_{\times 4}(R_{\text{mid}}^{\text{blk5}})\big), \qquad f_4' = f_4 + \text{ResBlock}_{3\times 3}(f_4)$$
+  $$f_2 = \text{sg}[F_{\text{s2}}] + \text{UpConv}_{2\times 2}(f_4') + R_{\text{stem}}^{(2)}(I), \qquad f_2' = f_2 + \text{ResBlock}_{3\times 3}(f_2)$$
+  $$\hat{Y}_{\text{road}} = \hat{Y}_{\text{base}}^{\text{road}} + \text{ZeroConv}_{3\times 3}\big(\text{UpConv}_{2\times 2}(f_2')\big), \qquad \hat{Y}_{\text{kp}} = \hat{Y}_{\text{base}}^{\text{kp}}$$
+  Because `ZeroConv` (`res_head` + `mid_proj_s4`) initializes at exact zero, **step-0 predictions match SAM-Road++ cleanly**, while **`DETACH_ROAD_BASE = True`** guarantees zero `Soft-clDice` / `Dice` / `HighResStem` gradient leaks into keypoint detection!
+- **Training Objective:**
+  $$\mathcal{L}_{\text{Model2}} = \mathcal{L}_{\text{BCE}}(\hat{Y}, Y_{\text{gt}}) + 0.04\,\mathcal{L}_{\text{Dice}}^{\text{road}}(\hat{Y}_{\text{road}}) + 0.06\,\mathcal{L}_{\text{clDice}}^{\text{road}}(\hat{Y}_{\text{road}}; \text{iter}=3) + 2.0\,\mathcal{L}_{\text{BCE}}^{\text{topo}}(z_{ij}, e_{ij}^{\text{gt}})$$
+  with `KP_DICE_WEIGHT = 0.0`, `MASK_GAP_AUG_PROB = 0.4` (road-focused), and `TOPO_POINT_JITTER = 1.5`.
+- **Empirical Breakthrough (`HPC` Training + Held-Out SpaceNet Test + DeepGlobe Zero-Shot):**
+  - **SpaceNet Held-Out Test (`382` tiles) — NEW BEST:** **`TOPO F1 = 0.8056`** (`P = 0.9313`, `R = 0.7097`) and **`Test APLS = 0.7204`** (**`+0.0064`** over Controlled Baseline `0.7140`, **`+0.0058`** over Exp 4 `0.7146`, **`+0.0119`** over Official E10 `0.7085`).
+  - **Held-Out Test By City (`APLS`):** **Shanghai `0.6226`** (**`+0.0187`** vs Base `0.6039`, **`+0.0221`** vs Exp 4 `0.6005`); **Paris `0.6417`** (**`+0.0306`** vs Base `0.6111`); Vegas `0.8527`; Khartoum `0.6823`.
+  - **SpaceNet Validation (`127` tiles):** `TOPO F1 = 0.8789`, `APLS = 0.8863`, and **highest Validation curvature centerline F1 (`Straight 0.8937 / Moderate 0.9023 / Sharp 0.9051`)**.
+  - **DeepGlobe Zero-Shot (`1,226` eval images, `0.5×`):** **`IoU = 0.1771`** (**`+8.7%` rel.** over Baseline `0.1630` and recovering strongly from Exp 6's `0.1623`), **`clDice = 0.3357`** (`skel_f1 = 0.3612`).
+
+---
+
+## 5. Complete Master Comparison & Cross-City Visual Diagnostics
+
+![Vegas Diagnostics](figures/viz_vegas_diagnostics.png)
+![Paris Diagnostics](figures/viz_paris_diagnostics.png)
+![Shanghai Diagnostics](figures/viz_shanghai_diagnostics.png)
+![Khartoum Diagnostics](figures/viz_khartoum_arid_diagnostics.png)
+![DeepGlobe Zero-Shot](figures/viz_deepglobe_zeroshot_comparison.png)
 ![Validation Leaderboard](figures/chart_phase2_overall.png)
 ![Per-AOI City Breakdown](figures/chart_per_aoi.png)
 
-*(Full per-city and stratification numbers remain cross-referenced cleanly in [`WEEKLY_EXPERIMENTS_REPORT.md`](WEEKLY_EXPERIMENTS_REPORT.md) and [`sam_road/results.csv`](../sam_road/results.csv).)*
+*(Full per-city numbers, sample comparison grids, and per-experiment `2×5` boards are indexed in [`WEEKLY_EXPERIMENTS_REPORT.md`](WEEKLY_EXPERIMENTS_REPORT.md), [`samples/summary_metrics_table.csv`](../samples/summary_metrics_table.csv), [`Docs/figures/experiments/`](figures/experiments), and [`sam_road/results.csv`](../sam_road/results.csv).)*
