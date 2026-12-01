@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45309"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B91C1C"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6D28D9"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-bg">
+    <rect x="0.0" y="0.0" width="1600.0" height="940.0" rx="0.0" fill="#FFFFFF" stroke="none"/>
+    <rect x="14.0" y="12.0" width="1572.0" height="916.0" rx="16.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <g id="layer-regions">
+    <rect x="28.0" y="114.0" width="1544.0" height="492.0" rx="14.0" fill="#F8FAFC" fill-opacity="0.72" stroke="#475569" stroke-width="1.8"/>
+    <rect x="36.0" y="120.0" width="757.0" height="30.0" rx="7.0" fill="#334155" stroke="#334155" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 270.0 319.0 L 316.0 319.0" fill="none" stroke="#1E3A8A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 628.0 240.0 L 678.0 213.0" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 628.0 370.0 L 678.0 390.0" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1020.0 390.0 L 1088.0 336.0" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <rect x="1028.5" y="337.0" width="51.0" height="20.0" rx="5.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+    <path d="M 1310.0 319.0 L 1356.0 319.0" fill="none" stroke="#1E3A8A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 775.0 769.0 L 825.0 769.0" fill="none" stroke="#15803D" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="170.0" width="222.0" height="298.0" rx="11.0" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="50.0" y="172.0" width="218.0" height="294.0" rx="10.0" fill="#EFF6FF" fill-opacity="0.65" stroke="none"/>
+    <rect x="56.0" y="178.0" width="206.0" height="34.0" rx="8.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="58.0" y="434.0" width="202.0" height="26.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="316.0" y="170.0" width="312.0" height="298.0" rx="11.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <rect x="318.0" y="172.0" width="308.0" height="294.0" rx="10.0" fill="#FEF2F2" fill-opacity="0.65" stroke="none"/>
+    <rect x="324.0" y="178.0" width="296.0" height="34.0" rx="8.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="519.5" y="160.0" width="96.5" height="20.0" rx="6.0" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5"/>
+    <rect x="326.0" y="434.0" width="292.0" height="26.0" rx="6.0" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="678.0" y="148.0" width="342.0" height="130.0" rx="11.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="680.0" y="150.0" width="338.0" height="126.0" rx="10.0" fill="#F0FDFA" fill-opacity="0.65" stroke="none"/>
+    <rect x="686.0" y="156.0" width="326.0" height="34.0" rx="8.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="934.0" y="138.0" width="74.0" height="20.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="678.0" y="298.0" width="342.0" height="185.0" rx="11.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="680.0" y="300.0" width="338.0" height="181.0" rx="10.0" fill="#F0FDFA" fill-opacity="0.65" stroke="none"/>
+    <rect x="686.0" y="306.0" width="326.0" height="34.0" rx="8.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="934.0" y="288.0" width="74.0" height="20.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="688.0" y="449.0" width="322.0" height="26.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1088.0" y="170.0" width="222.0" height="298.0" rx="11.0" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="1090.0" y="172.0" width="218.0" height="294.0" rx="10.0" fill="#EFF6FF" fill-opacity="0.65" stroke="none"/>
+    <rect x="1096.0" y="178.0" width="206.0" height="34.0" rx="8.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1098.0" y="434.0" width="202.0" height="26.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1356.0" y="170.0" width="194.0" height="298.0" rx="11.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+    <rect x="1358.0" y="172.0" width="190.0" height="294.0" rx="10.0" fill="#FFFBEB" fill-opacity="0.65" stroke="none"/>
+    <rect x="1364.0" y="178.0" width="178.0" height="34.0" rx="8.0" fill="#B45309" stroke="#B45309" stroke-width="1.0"/>
+    <rect x="1366.0" y="434.0" width="174.0" height="26.0" rx="6.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1.0"/>
+    <rect x="48.0" y="498.0" width="1502.0" height="88.0" rx="11.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+    <rect x="50.0" y="500.0" width="1498.0" height="84.0" rx="10.0" fill="#FFFBEB" fill-opacity="0.65" stroke="none"/>
+    <rect x="30.0" y="626.0" width="745.0" height="286.0" rx="11.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <rect x="32.0" y="628.0" width="741.0" height="282.0" rx="10.0" fill="#FEF2F2" fill-opacity="0.65" stroke="none"/>
+    <rect x="38.0" y="634.0" width="729.0" height="34.0" rx="8.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="825.0" y="626.0" width="745.0" height="286.0" rx="11.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+    <rect x="827.0" y="628.0" width="741.0" height="282.0" rx="10.0" fill="#F0FDF4" fill-opacity="0.65" stroke="none"/>
+    <rect x="833.0" y="634.0" width="729.0" height="34.0" rx="8.0" fill="#15803D" stroke="#15803D" stroke-width="1.0"/>
+  </g>
+  <g id="layer-gfx">
+  </g>
+  <g id="layer-text">
+    <text x="159.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1. Input &amp; SAM ViT-B</text>
+    <text x="62.0" y="230.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="start">RGB Patch [256×256×3]</text>
+    <text x="62.0" y="247.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#1E3A8A" text-anchor="start">SAM ViT-B Encoder</text>
+    <text x="62.0" y="263.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">[B, 256, 16, 16]</text>
+    <text x="62.0" y="279.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start">GT subdivided nodes</text>
+    <text x="62.0" y="295.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#0F172A" text-anchor="start">RESAMPLE_MODE = none</text>
+    <text x="159.0" y="449.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#1E3A8A" text-anchor="middle">No Node Resampling</text>
+    <text x="472.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2. Expanded 4-Ch Decoder</text>
+    <text x="567.8" y="171.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="bold" fill="#991B1B" text-anchor="middle">BUG CAUGHT!</text>
+    <text x="330.0" y="230.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#0F766E" text-anchor="start">map_decoder.7: 2 -&gt; 4 channels!</text>
+    <text x="330.0" y="246.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="normal" fill="#0F172A" text-anchor="start">• Ch 0-1: Keypoint &amp; Road logits</text>
+    <text x="330.0" y="261.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="normal" fill="#0F172A" text-anchor="start">• Ch 2-3: Tangent norm(u_x, u_y)</text>
+    <text x="330.0" y="277.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B91C1C" text-anchor="start">SILENT CHECKPOINT BUG:</text>
+    <text x="330.0" y="293.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#B91C1C" text-anchor="start">Shape mismatch [32,2] vs [32,4]</text>
+    <text x="330.0" y="309.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="start">SKIPPED pretrained KP+Road weights!</text>
+    <text x="472.0" y="449.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#991B1B" text-anchor="middle">KP IoU Dropped 0.203 -&gt; 0.0007</text>
+    <text x="849.0" y="175.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3A. Antipodal Tangent Supervision</text>
+    <text x="971.0" y="149.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="bold" fill="#115E59" text-anchor="middle">+ NEW 1B</text>
+    <text x="692.0" y="207.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">GT tangent via 2θ doubling (conf ≥ 0.75)</text>
+    <text x="692.0" y="223.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#0F766E" text-anchor="start">L_orient = mean(1 - |t_pred · t_gt|)</text>
+    <text x="692.0" y="239.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">Trains continuous road direction at pixels</text>
+    <text x="849.0" y="325.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3B. Cubic Hermite Curve Sampler</text>
+    <text x="971.0" y="299.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="bold" fill="#115E59" text-anchor="middle">+ NEW 1B</text>
+    <text x="692.0" y="357.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="bold" fill="#0F766E" text-anchor="start">vectorized_curve_samples() (scale=0.5)</text>
+    <text x="692.0" y="372.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="normal" fill="#0F172A" text-anchor="start">• Bilinear-sample tangents t0, t1 at (p0, p1)</text>
+    <text x="692.0" y="388.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="normal" fill="#0F172A" text-anchor="start">• Align sign to chord: dot(t, chord) ≥ 0</text>
+    <text x="692.0" y="404.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#0F172A" text-anchor="start">• Fit H00·p0 + H10·m0 + H01·p1 + H11·m1</text>
+    <text x="692.0" y="419.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="bold" fill="#0F172A" text-anchor="start">• Sample 150 bilinear pts on M_road (±8 px)</text>
+    <text x="849.0" y="464.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#115E59" text-anchor="middle">Replaces Straight ExtendLine</text>
+    <text x="1199.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4. TopoNetPlus</text>
+    <text x="1102.0" y="230.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">Inputs [408-d -&gt; 128]:</text>
+    <text x="1102.0" y="246.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="normal" fill="#0F172A" text-anchor="start">• ViT src/tgt at GT pts</text>
+    <text x="1102.0" y="261.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="bold" fill="#0F766E" text-anchor="start">• 150 Hermite samples</text>
+    <text x="1102.0" y="277.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="normal" fill="#0F172A" text-anchor="start">• Offset Δ_xy</text>
+    <text x="1102.0" y="293.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B45309" text-anchor="start">Proxy Blindspot:</text>
+    <text x="1102.0" y="309.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="normal" fill="#B45309" text-anchor="start">Uses GT pts, so</text>
+    <text x="1102.0" y="325.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="bold" fill="#B45309" text-anchor="start">KP IoU≈0 stayed hidden!</text>
+    <text x="1199.0" y="449.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#1E3A8A" text-anchor="middle">3-Layer Transformer</text>
+    <text x="1453.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5. 2h Screening</text>
+    <text x="1370.0" y="230.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">3 seeds (42, 43, 44):</text>
+    <text x="1370.0" y="245.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.6" font-weight="normal" fill="#0F172A" text-anchor="start">1b368d, ae4765, 702aea</text>
+    <text x="1370.0" y="260.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.6" font-weight="bold" fill="#0F172A" text-anchor="start">Patch F1: 0.9808</text>
+    <text x="1370.0" y="276.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.6" font-weight="bold" fill="#0F766E" text-anchor="start">Chamfer: 30.61 px</text>
+    <text x="1370.0" y="292.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="start">(lowest in 2×2 grid)</text>
+    <text x="1370.0" y="308.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.6" font-weight="bold" fill="#B91C1C" text-anchor="start">KP IoU: 0.0007!</text>
+    <text x="1453.0" y="449.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#92400E" text-anchor="middle">Ranked #1 in Screen</text>
+    <text x="62.0" y="537.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#991B1B" text-anchor="start">Why Was screen_a0b1 Promoted Despite KP IoU = 0.0007?  Automated promote_screen_configs.py ranked runs by saturated patch val topo_f1 (~0.981)!</text>
+    <text x="62.0" y="554.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start">Because validation_step() during training only scored GT-sampled dot pairs (never running NMS on predicted keypoint masks), the keypoint wipeout went undetected until full eval.</text>
+    <text x="1054.0" y="350.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="bold" fill="#0F766E" text-anchor="middle">150-pt</text>
+    <text x="402.5" y="653.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Result &amp; Why Phase 1-B1 Failed (screen_a0b1, 3 Seeds: 42, 43, 44)</text>
+    <text x="44.0" y="685.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="bold" fill="#0F172A" text-anchor="start">• 3-Seed Mean: patch topo_f1 = 0.9808 ± 0.0004 (vs. 0.9817 a0b0) | road_iou = 0.6281</text>
+    <text x="44.0" y="701.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="normal" fill="#991B1B" text-anchor="start">  node_chamfer = 30.61 px (-1.65 px) | val_loss = 0.1039 | keypoint_iou = 0.0007!</text>
+    <text x="44.0" y="718.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#991B1B" text-anchor="start">• Failure Cause 1 (map_decoder.7 Weight Reset): Changing 2 -&gt; 4 output channels broke exact shape</text>
+    <text x="44.0" y="735.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">  matching during warm-start from e10.ckpt, wiping out pretrained keypoint &amp; road heads.</text>
+    <text x="44.0" y="752.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">• Failure Cause 2 (Misleading Patch Proxy): Patch topo_f1 (~0.981) masked the collapsed KP head.</text>
+    <text x="1197.5" y="653.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">What Is Needed Next -&gt; Phase 1-B2 &amp; Phase 1-B3</text>
+    <text x="839.0" y="686.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">1. Complete the Planned 2×2 Factorial Grid (Phase 1-B2): Test whether combining A1/A2</text>
+    <text x="839.0" y="703.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">   resampling + B1 curved Hermite evidence (screen_a1b1) shows synergy or hurts further.</text>
+    <text x="839.0" y="720.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">2. Run Full 5-Epoch Real Graph Evaluation (Phase 1-B3): Run full_best_1 (a0b1) for 5 epochs</text>
+    <text x="839.0" y="737.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">   and evaluate actual extracted SpaceNet Test (382) &amp; DeepGlobe Zero-Shot (1,226) graphs!</text>
+    <text x="839.0" y="754.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.6" font-weight="bold" fill="#0F766E" text-anchor="start">-&gt; Next Experiment: Phase 1-B2 (screen_a1b1, 3 seeds).</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="24.0" width="960.0" height="74.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="48.0" y="54.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="21.0" font-weight="bold" fill="#0F172A" text-anchor="start">Phase 1 - B1: 4-Channel Tangent Head &amp; Cubic Hermite Corridor</text>
+    <text x="48.0" y="75.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="normal" fill="#475569" text-anchor="start">Runs: screen_a0b1 (1b368d060798, ae4765879e37, 702aea32e5f9; 3 seeds)  •  Tangent field + 150-pt spline</text>
+    <rect x="1008.0" y="24.0" width="562.0" height="74.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="1024.0" y="37.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" fill="#64748B" text-anchor="start">PHASE 1 EXPERIMENT CHAIN</text>
+    <rect x="1024.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1053.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Map</text>
+    <line x1="1083.0" y1="68.0" x2="1089.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1090.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1119.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-1</text>
+    <line x1="1149.5" y1="68.0" x2="1156.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1157.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1186.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-2</text>
+    <line x1="1216.0" y1="68.0" x2="1222.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1223.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1252.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-3</text>
+    <line x1="1282.5" y1="68.0" x2="1289.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1290.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1319.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Why 1B</text>
+    <line x1="1349.0" y1="68.0" x2="1355.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1356.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="1385.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1B-1</text>
+    <line x1="1415.5" y1="68.0" x2="1422.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1423.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1452.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-2</text>
+    <line x1="1482.0" y1="68.0" x2="1488.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1489.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1518.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-3</text>
+    <text x="46.0" y="136.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="bold" fill="#FFFFFF" text-anchor="start">Phase 1-B1 Architecture: 4-Channel Orientation Head + Cubic Hermite Sampling (screen_a0b1)</text>
+  </g>
+</svg>

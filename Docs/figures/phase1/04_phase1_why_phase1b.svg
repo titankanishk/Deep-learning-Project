@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45309"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B91C1C"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6D28D9"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-bg">
+    <rect x="0.0" y="0.0" width="1600.0" height="940.0" rx="0.0" fill="#FFFFFF" stroke="none"/>
+    <rect x="14.0" y="12.0" width="1572.0" height="916.0" rx="16.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <g id="layer-regions">
+    <rect x="28.0" y="114.0" width="485.0" height="492.0" rx="14.0" fill="#FEF2F2" fill-opacity="0.72" stroke="#B91C1C" stroke-width="1.8"/>
+    <rect x="36.0" y="120.0" width="303.4" height="30.0" rx="7.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="545.0" y="114.0" width="510.0" height="492.0" rx="14.0" fill="#FFFBEB" fill-opacity="0.72" stroke="#B45309" stroke-width="1.8"/>
+    <rect x="553.0" y="120.0" width="352.0" height="30.0" rx="7.0" fill="#B45309" stroke="#B45309" stroke-width="1.0"/>
+    <rect x="1087.0" y="114.0" width="485.0" height="492.0" rx="14.0" fill="#F0FDFA" fill-opacity="0.72" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="1095.0" y="120.0" width="335.8" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 513.0 360.0 L 545.0 360.0" fill="none" stroke="#B91C1C" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+    <path d="M 1055.0 360.0 L 1087.0 360.0" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 775.0 769.0 L 825.0 769.0" fill="none" stroke="#15803D" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="162.0" width="445.0" height="116.0" rx="11.0" fill="#FFFFFF" stroke="#475569" stroke-width="2.2"/>
+    <rect x="50.0" y="164.0" width="441.0" height="112.0" rx="10.0" fill="#F8FAFC" fill-opacity="0.65" stroke="none"/>
+    <rect x="56.0" y="170.0" width="429.0" height="34.0" rx="8.0" fill="#334155" stroke="#334155" stroke-width="1.0"/>
+    <rect x="48.0" y="294.0" width="445.0" height="116.0" rx="11.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <rect x="50.0" y="296.0" width="441.0" height="112.0" rx="10.0" fill="#FEF2F2" fill-opacity="0.65" stroke="none"/>
+    <rect x="56.0" y="302.0" width="429.0" height="34.0" rx="8.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="48.0" y="426.0" width="445.0" height="160.0" rx="11.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+    <rect x="50.0" y="428.0" width="441.0" height="156.0" rx="10.0" fill="#FFFBEB" fill-opacity="0.65" stroke="none"/>
+    <rect x="56.0" y="434.0" width="429.0" height="34.0" rx="8.0" fill="#B45309" stroke="#B45309" stroke-width="1.0"/>
+    <rect x="565.0" y="162.0" width="470.0" height="282.0" rx="11.0" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="567.0" y="164.0" width="466.0" height="278.0" rx="10.0" fill="#EFF6FF" fill-opacity="0.65" stroke="none"/>
+    <rect x="573.0" y="170.0" width="454.0" height="34.0" rx="8.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="565.0" y="456.0" width="470.0" height="130.0" rx="11.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+    <rect x="567.0" y="458.0" width="466.0" height="126.0" rx="10.0" fill="#FFFBEB" fill-opacity="0.65" stroke="none"/>
+    <rect x="573.0" y="464.0" width="454.0" height="34.0" rx="8.0" fill="#B45309" stroke="#B45309" stroke-width="1.0"/>
+    <rect x="1107.0" y="162.0" width="445.0" height="195.0" rx="11.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="1109.0" y="164.0" width="441.0" height="191.0" rx="10.0" fill="#F0FDFA" fill-opacity="0.65" stroke="none"/>
+    <rect x="1115.0" y="170.0" width="429.0" height="34.0" rx="8.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1107.0" y="376.0" width="445.0" height="210.0" rx="11.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="1109.0" y="378.0" width="441.0" height="206.0" rx="10.0" fill="#F0FDFA" fill-opacity="0.65" stroke="none"/>
+    <rect x="1115.0" y="384.0" width="429.0" height="34.0" rx="8.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1117.0" y="552.0" width="425.0" height="26.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="30.0" y="626.0" width="745.0" height="286.0" rx="11.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+    <rect x="32.0" y="628.0" width="741.0" height="282.0" rx="10.0" fill="#FFFBEB" fill-opacity="0.65" stroke="none"/>
+    <rect x="38.0" y="634.0" width="729.0" height="34.0" rx="8.0" fill="#B45309" stroke="#B45309" stroke-width="1.0"/>
+    <rect x="825.0" y="626.0" width="745.0" height="286.0" rx="11.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+    <rect x="827.0" y="628.0" width="741.0" height="282.0" rx="10.0" fill="#F0FDF4" fill-opacity="0.65" stroke="none"/>
+    <rect x="833.0" y="634.0" width="729.0" height="34.0" rx="8.0" fill="#15803D" stroke="#15803D" stroke-width="1.0"/>
+  </g>
+  <g id="layer-gfx">
+    <rect x="588" y="254" width="424" height="172" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 622 372 Q 797 268 972 365" fill="none" stroke="#99F6E4" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 622 372 Q 797 268 972 365" fill="none" stroke="#0F766E" stroke-width="3.2" stroke-dasharray="6 4"/>
+    <line x1="622" y1="372" x2="972" y2="365" stroke="#B91C1C" stroke-width="3.2"/>
+    <circle cx="622" cy="372" r="6.5" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="972" cy="365" r="6.5" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="612" y="394" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A">p0</text>
+    <text x="968" y="388" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A">p1</text>
+    <text x="797" y="284" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">True Curved Road / Roundabout (Hermite Path)</text>
+    <text x="797" y="405" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">Straight Chord Cuts Off Road (M_road ≈ 0!)</text>
+  </g>
+  <g id="layer-text">
+    <text x="270.5" y="189.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">A1 &amp; A2: Softmax Shift + FP Negatives</text>
+    <text x="62.0" y="221.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="bold" fill="#0F172A" text-anchor="start">• A1 (23e5b0): 0.9805 | A2/a1b0 (3 seeds): 0.9807</text>
+    <text x="62.0" y="237.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">• Verdict: ≤2 px shifts lie inside extend_length=8 px</text>
+    <text x="62.0" y="254.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">  and bg FP negs do not mimic real road junctions.</text>
+    <text x="270.5" y="321.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">A3: On-Policy NMS + Dijkstra Snap</text>
+    <text x="62.0" y="353.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="bold" fill="#B91C1C" text-anchor="start">• A3 (6b82d5): topo_f1 COLLAPSED -&gt; 0.5949!</text>
+    <text x="62.0" y="369.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">• Verdict: Unstable NMS dots + τ=8 px snapping</text>
+    <text x="62.0" y="386.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">  flip edge labels and poison TopoNet gradients.</text>
+    <text x="270.5" y="453.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Scientific Conclusion of Phase 1-A</text>
+    <text x="62.0" y="486.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#991B1B" text-anchor="start">Exposure bias in node placement is NOT the</text>
+    <text x="62.0" y="503.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#991B1B" text-anchor="start">primary bottleneck — even given clean nodes,</text>
+    <text x="62.0" y="520.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#0F172A" text-anchor="start">TopoNet still mis-scores curved &amp; winding roads!</text>
+    <text x="62.0" y="537.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#0F766E" text-anchor="start">We must fix HOW edge evidence is sampled.</text>
+    <text x="800.0" y="189.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Baseline: vectorized_extendline (Straight Chord)</text>
+    <text x="579.0" y="222.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">Baseline connects p0 -&gt; p1 by a rigid straight line (±8 px)</text>
+    <text x="579.0" y="238.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">and samples 150 integer road pixels along that chord.</text>
+    <text x="800.0" y="483.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Impact on SpaceNet &amp; DeepGlobe</text>
+    <text x="579.0" y="516.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">• Roundabouts, highway ramps &amp; winding rural roads:</text>
+    <text x="579.0" y="532.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#B91C1C" text-anchor="start">  Straight chord drops off the road mask -&gt; false negative.</text>
+    <text x="579.0" y="548.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start">• Straight chords can also cut across parallel alleys.</text>
+    <text x="1329.5" y="189.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Idea B-1: 4-Channel Orientation Head</text>
+    <text x="1121.0" y="222.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#0F766E" text-anchor="start">• Expand map_decoder.7: 2 -&gt; 4 channels</text>
+    <text x="1121.0" y="238.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="normal" fill="#0F172A" text-anchor="start">  Ch 0-1: KP + Road | Ch 2-3: (u_x, u_y)</text>
+    <text x="1121.0" y="254.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• L2-normalize to unit tangent t_hat</text>
+    <text x="1121.0" y="270.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">• Antipodal orientation loss:</text>
+    <text x="1121.0" y="286.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#0F766E" text-anchor="start">  L_orient = 1 - |t_hat · t_gt|  (2θ GT)</text>
+    <text x="1329.5" y="403.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Idea B-2: Cubic Hermite Spline Sampler</text>
+    <text x="1121.0" y="436.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#0F766E" text-anchor="start">• Sample endpoint tangents at p0 &amp; p1</text>
+    <text x="1121.0" y="452.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• Sign-align tangents along chord dir</text>
+    <text x="1121.0" y="469.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• Compute Hermite tangents m0, m1 (scale=0.5)</text>
+    <text x="1121.0" y="485.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• Evaluate cubic curve p(t) across 150 pts</text>
+    <text x="1121.0" y="500.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="normal" fill="#0F766E" text-anchor="start">  with ±8 px extension -&gt; bilinear sample M_road</text>
+    <text x="1329.5" y="567.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#115E59" text-anchor="middle">CURVED_EVIDENCE = true</text>
+    <text x="402.5" y="653.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Why Phase 1-A Could Not Solve Connectivity Alone</text>
+    <text x="44.0" y="686.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#0F172A" text-anchor="start">• All three Phase 1-A designs (A1 softmax, A2 dual+FP, A3 on-policy NMS) kept straight-chord</text>
+    <text x="44.0" y="703.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">  corridor sampling (vectorized_extendline) completely unchanged.</text>
+    <text x="44.0" y="720.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">• Thus, moving candidate points by ≤2 px could never fix straight lines cutting off curving roads,</text>
+    <text x="44.0" y="737.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#991B1B" text-anchor="start">  while raw NMS + Dijkstra snapping in A3 destabilized training supervision (F1 0.5949).</text>
+    <text x="1197.5" y="653.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">What Phase 1-B Tests Step-by-Step (1B-1 -&gt; 1B-2 -&gt; 1B-3)</text>
+    <text x="839.0" y="686.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">• Phase 1-B1 (screen_a0b1, 3 seeds): Test 4-ch tangent head + cubic Hermite corridor alone.</text>
+    <text x="839.0" y="703.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">• Phase 1-B2 (screen_a1b1, 3 seeds): Test 2×2 interaction combining A1/A2 resampling + Hermite.</text>
+    <text x="839.0" y="720.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">• Phase 1-B3 (full_best_1, 5 epochs): Train &amp; evaluate on real 382 SpaceNet Test + 1,226 DeepGlobe.</text>
+    <text x="839.0" y="737.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.6" font-weight="bold" fill="#0F766E" text-anchor="start">-&gt; Next Diagram: Phase 1-B1 (screen_a0b1).</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="24.0" width="960.0" height="74.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="48.0" y="54.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="21.0" font-weight="bold" fill="#0F172A" text-anchor="start">Phase 1 - Pivot: Why Phase 1-B? (Falsifying 1A -&gt; Curved Evidence)</text>
+    <text x="48.0" y="75.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="normal" fill="#475569" text-anchor="start">Diagnostic Transition  •  Why node-placement heuristics failed and why straight-chord sampling misses curves</text>
+    <rect x="1008.0" y="24.0" width="562.0" height="74.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="1024.0" y="37.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" fill="#64748B" text-anchor="start">PHASE 1 EXPERIMENT CHAIN</text>
+    <rect x="1024.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1053.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Map</text>
+    <line x1="1083.0" y1="68.0" x2="1089.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1090.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1119.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-1</text>
+    <line x1="1149.5" y1="68.0" x2="1156.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1157.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1186.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-2</text>
+    <line x1="1216.0" y1="68.0" x2="1222.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1223.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1252.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-3</text>
+    <line x1="1282.5" y1="68.0" x2="1289.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1290.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="1319.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Why 1B</text>
+    <line x1="1349.0" y1="68.0" x2="1355.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1356.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1385.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-1</text>
+    <line x1="1415.5" y1="68.0" x2="1422.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1423.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1452.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-2</text>
+    <line x1="1482.0" y1="68.0" x2="1488.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1489.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1518.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-3</text>
+    <text x="46.0" y="136.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="bold" fill="#FFFFFF" text-anchor="start">1. Phase 1-A Falsification Verdict</text>
+    <text x="563.0" y="136.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="bold" fill="#FFFFFF" text-anchor="start">2. The Straight-Line Sampling Blind Spot</text>
+    <text x="1105.0" y="136.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="bold" fill="#FFFFFF" text-anchor="start">3. Phase 1-B Solution: Curved Evidence</text>
+  </g>
+</svg>
