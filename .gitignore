@@ -1,0 +1,44 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+pipeline_env/
+
+# Datasets
+datasets/
+data/
+
+# Pretrained weights and checkpoints
+checkpoints/
+sam_ckpts/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Training outputs
+outputs/*
+!outputs/.gitkeep
+wandb/
+lightning_logs/
+logs/
+runs/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
