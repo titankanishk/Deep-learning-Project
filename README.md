@@ -1,11 +1,11 @@
-# SAMRoad++: Road Segmentation Using Segment Anything Models
+# Pixel-2-Path: Road Segmentation Using Segment Anything Models
 
 **Deep Learning Project — Group 19**  
 **Plaksha University**
 
 ## Overview
 
-This repository contains the implementation and experiments for our Deep Learning project on road extraction from satellite imagery using **SAMRoad++**.
+This repository contains the implementation and experiments for our Deep Learning project on road extraction from satellite imagery using **architectrure of SAMRoad++**.
 
 The project focuses on predicting road masks from satellite images. It explores the use of Segment Anything Model (SAM)-based visual representations and topology-aware learning for road segmentation.
 
@@ -37,7 +37,6 @@ The repository includes preprocessing support for:
 
 - **DeepGlobe Road Extraction Dataset** — primary dataset used for road segmentation experiments.
 - **SpaceNet** — additional dataset preprocessing support.
-- **CityScale** — additional dataset preprocessing support.
 
 Datasets are not included in this repository. Download the required datasets separately and place them in the corresponding directories under `datasets/`.
 
@@ -114,5 +113,4 @@ This project builds upon the Segment Anything Model (SAM). The upstream implemen
 ## Authors
 
 **Group 19**  
-Deep Learning Project  
-Plaksha University
+Deep Learning Project
