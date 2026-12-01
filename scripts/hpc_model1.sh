@@ -22,20 +22,55 @@ if [ ! -e "$PROJ_HOME/sam_road/sam_ckpts" ] && [ -e "$DATA_HOME/sam_road/sam_ckp
     ln -sfn "$DATA_HOME/sam_road/sam_ckpts" "$PROJ_HOME/sam_road/sam_ckpts"
 fi
 
-BASE_RUN_ID="${BASE_RUN_ID:-93aafa0ec98e}"
+BASE_RUN_ID="${BASE_RUN_ID:-}"
 BASE_CFG="${BASE_CFG:-}"
-for c_cand in "$PROJ_HOME/sam_road/experiments/${BASE_RUN_ID}.yaml" "$DATA_HOME/sam_road/experiments/${BASE_RUN_ID}.yaml"; do
-    if [ -z "$BASE_CFG" ] && [ -f "$c_cand" ]; then
-        BASE_CFG="$c_cand"
-    fi
-done
-
 BASE_CKPT="${BASE_CKPT:-}"
-if [ -z "$BASE_CKPT" ]; then
-    BASE_CKPT=$(ls -t "$PROJ_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"last.ckpt \
-                     "$PROJ_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"*.ckpt \
-                     "$DATA_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"last.ckpt \
-                     "$DATA_HOME/sam_road/save/experiments/"*"/${BASE_RUN_ID}/"*.ckpt 2>/dev/null | head -1 || true)
+
+find_cfg() {
+    local rid="$1"
+    for c_cand in "$PROJ_HOME/sam_road/experiments/${rid}.yaml" "$DATA_HOME/sam_road/experiments/${rid}.yaml"; do
+        if [ -f "$c_cand" ]; then
+            echo "$c_cand"
+            return 0
+        fi
+    done
+    return 1
+}
+
+find_ckpt_for_run() {
+    local rid="$1"
+    ls -t "$PROJ_HOME/sam_road/save/experiments/"*"/${rid}/"latest-epoch=*.ckpt \
+          "$PROJ_HOME/sam_road/save/experiments/"*"/${rid}/"last.ckpt \
+          "$PROJ_HOME/sam_road/save/experiments/"*"/${rid}/"*.ckpt \
+          "$DATA_HOME/sam_road/save/experiments/"*"/${rid}/"latest-epoch=*.ckpt \
+          "$DATA_HOME/sam_road/save/experiments/"*"/${rid}/"last.ckpt \
+          "$DATA_HOME/sam_road/save/experiments/"*"/${rid}/"*.ckpt 2>/dev/null | head -1 || true
+}
+
+if [ -n "$BASE_RUN_ID" ]; then
+    [ -z "$BASE_CFG" ] && BASE_CFG=$(find_cfg "$BASE_RUN_ID" || true)
+    [ -z "$BASE_CKPT" ] && BASE_CKPT=$(find_ckpt_for_run "$BASE_RUN_ID")
+else
+    # Auto-select newest available base checkpoint (prefer completed Model 2, then 93aafa0ec98e, then screen_ms_vit_mid).
+    for cand_ckpt in $(ls -t \
+        "$PROJ_HOME/sam_road/save/experiments/model2_decoupled_head/"*"/"latest-epoch=*.ckpt \
+        "$PROJ_HOME/sam_road/save/experiments/model2_decoupled_head/"*"/"last.ckpt \
+        "$PROJ_HOME/sam_road/save/experiments/model2_decoupled_head/"*"/"*.ckpt \
+        "$DATA_HOME/sam_road/save/experiments/model2_decoupled_head/"*"/"latest-epoch=*.ckpt \
+        "$DATA_HOME/sam_road/save/experiments/model2_decoupled_head/"*"/"*.ckpt \
+        "$PROJ_HOME/sam_road/save/experiments/"*"/93aafa0ec98e/"*.ckpt \
+        "$DATA_HOME/sam_road/save/experiments/"*"/93aafa0ec98e/"*.ckpt \
+        "$PROJ_HOME/sam_road/save/experiments/screen_ms_vit_mid/"*"/"*.ckpt \
+        "$DATA_HOME/sam_road/save/experiments/screen_ms_vit_mid/"*"/"*.ckpt 2>/dev/null || true); do
+        cand_rid=$(basename "$(dirname "$cand_ckpt")")
+        cand_cfg=$(find_cfg "$cand_rid" || true)
+        if [ -f "$cand_ckpt" ] && [ -n "$cand_cfg" ]; then
+            BASE_CKPT=$(readlink -f "$cand_ckpt")
+            BASE_CFG="$cand_cfg"
+            BASE_RUN_ID="$cand_rid"
+            break
+        fi
+    done
 fi
 TAG="${TAG:-model1_${BASE_RUN_ID}}"
 

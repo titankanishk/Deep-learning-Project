@@ -51,16 +51,30 @@ source ~/envs/samroad/bin/activate
 export PYTHONPATH="$PROJ_HOME/extensions:${PYTHONPATH:-}"
 cd "$WORKDIR"
 
-echo "[2/5] Training Model 2 (5 epochs, save_last_only, fp16)..."
-env WANDB_MODE=offline python3 train.py \
-    --config experiments/configs/model2_decoupled_head.yaml \
-    --seed 42 \
-    --precision=16 \
-    --data_worker_num=4 \
-    --save_last_only \
-    2>&1 | tee save/experiment_logs/hpc_model2_seed42.log
+FORCE_RETRAIN="${FORCE_RETRAIN:-0}"
+EXISTING_CKPT=$(ls -t save/experiments/model2_decoupled_head/*/latest-epoch=4-*.ckpt \
+                    save/experiments/model2_decoupled_head/*/last.ckpt 2>/dev/null | head -1 || true)
 
-LATEST_CKPT=$(ls -t save/experiments/model2_decoupled_head/*/last.ckpt 2>/dev/null | head -1 || ls -t save/experiments/model2_decoupled_head/*/*.ckpt | head -1)
+if [ -n "$EXISTING_CKPT" ] && [ "$FORCE_RETRAIN" != "1" ]; then
+    echo "[2/5] Found existing completed Model 2 checkpoint: $EXISTING_CKPT (set FORCE_RETRAIN=1 to retrain)."
+else
+    echo "[2/5] Training Model 2 (5 epochs, save_last_only, fp16)..."
+    env WANDB_MODE=offline python3 train.py \
+        --config experiments/configs/model2_decoupled_head.yaml \
+        --seed 42 \
+        --precision=16 \
+        --data_worker_num=4 \
+        --save_last_only \
+        2>&1 | tee save/experiment_logs/hpc_model2_seed42.log
+fi
+
+LATEST_CKPT=$(ls -t save/experiments/model2_decoupled_head/*/latest-epoch=4-*.ckpt \
+                  save/experiments/model2_decoupled_head/*/last.ckpt \
+                  save/experiments/model2_decoupled_head/*/*.ckpt 2>/dev/null | head -1 || true)
+if [ -z "$LATEST_CKPT" ]; then
+    echo "ERROR: No Model 2 checkpoint found after training step."
+    exit 1
+fi
 LATEST_CKPT=$(readlink -f "$LATEST_CKPT")
 RUN_ID=$(basename "$(dirname "$LATEST_CKPT")")
 CFG_PATH="$PROJ_HOME/sam_road/experiments/${RUN_ID}.yaml"

@@ -4,6 +4,7 @@
 import argparse
 import csv
 import json
+import os
 import pickle
 from pathlib import Path
 import sys
@@ -51,10 +52,13 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--split", choices=["test", "validation"], default="test")
     args = parser.parse_args()
-    with Path(args.config).open() as f:
+    config_path = Path(args.config).resolve()
+    output_dir = Path(args.output_dir).resolve()
+    with config_path.open() as f:
         config = yaml.safe_load(f)
 
-    output_dir = Path(args.output_dir).resolve()
+    # spacenet_data_partition() reads ./spacenet/data_split.json relative to CWD.
+    os.chdir(SAM_ROAD)
     _, val_ids, test_ids = spacenet_data_partition()
     tile_ids = val_ids if args.split == "validation" else test_ids
     if args.limit:
