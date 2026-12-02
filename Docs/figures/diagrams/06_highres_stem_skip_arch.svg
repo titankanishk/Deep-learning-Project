@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#C2410C"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-regions">
+    <rect x="30.0" y="102.0" width="1540.0" height="326.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="30.0" y="102.0" width="1540.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="30.0" y="496.0" width="1540.0" height="380.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="30.0" y="496.0" width="1540.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 283.0 243.0 L 312.0 243.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 507.0 243.0 L 536.0 243.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 726.0 243.0 L 741.0 243.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 789.0 243.0 L 822.0 243.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1042.0 243.0 L 1072.0 243.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1257.0 243.0 L 1271.0 243.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 1319.0 243.0 L 1348.0 243.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 283.0 643.0 L 320.0 643.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 600.0 643.0 L 640.0 643.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 765.0 548.0 L 765.0 444.0 L 765.0 267.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <rect x="631.6" y="432.0" width="116.8" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#C2410C" stroke-width="1.0"/>
+    <path d="M 460.0 548.0 L 460.0 462.0 L 1295.0 462.0 L 1295.0 267.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <rect x="953.4" y="452.0" width="203.2" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#C2410C" stroke-width="1.0"/>
+    <path d="M 920.0 643.0 L 960.0 643.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="150.0" width="235.0" height="186.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="56.0" y="158.0" width="219.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="58.0" y="304.0" width="215.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="312.0" y="150.0" width="195.0" height="186.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="320.0" y="158.0" width="179.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="322.0" y="304.0" width="175.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="536.0" y="150.0" width="190.0" height="186.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="544.0" y="158.0" width="174.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="546.0" y="304.0" width="170.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <circle cx="765.0" cy="243.0" r="24.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.5"/>
+    <rect x="822.0" y="150.0" width="220.0" height="186.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="830.0" y="158.0" width="204.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="832.0" y="304.0" width="200.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1072.0" y="150.0" width="185.0" height="186.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="1080.0" y="158.0" width="169.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="1082.0" y="304.0" width="165.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <circle cx="1295.0" cy="243.0" r="24.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.5"/>
+    <rect x="1348.0" y="150.0" width="202.0" height="186.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="1356.0" y="158.0" width="186.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1358.0" y="304.0" width="182.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="48.0" y="352.0" width="1502.0" height="62.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#C2410C" stroke-width="1.8"/>
+    <rect x="48.0" y="548.0" width="235.0" height="190.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="56.0" y="556.0" width="219.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="58.0" y="706.0" width="215.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="320.0" y="548.0" width="280.0" height="190.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="328.0" y="556.0" width="264.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="330.0" y="706.0" width="260.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="640.0" y="548.0" width="280.0" height="190.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="648.0" y="556.0" width="264.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="650.0" y="706.0" width="260.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="960.0" y="548.0" width="275.0" height="190.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="968.0" y="556.0" width="259.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="970.0" y="706.0" width="255.0" height="24.0" rx="6.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="1265.0" y="548.0" width="285.0" height="190.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="48.0" y="754.0" width="1502.0" height="104.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#CBD5E1" stroke-width="1.8"/>
+  </g>
+  <g id="layer-text">
+    <text x="165.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Encoder Output</text>
+    <text x="60.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">F_enc + ΔF_mid (Exp 5/6)</text>
+    <text x="60.0" y="220.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">16 m/px ViT tokens</text>
+    <text x="60.0" y="236.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="start">Misses 1.9–2.9 px wide</text>
+    <text x="60.0" y="252.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="start">road &amp; shadow edges</text>
+    <text x="165.5" y="318.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">[B, 256, 16, 16]</text>
+    <text x="409.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Decoder Stage 1 (8×)</text>
+    <text x="324.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">map_decoder[0..2]:</text>
+    <text x="324.0" y="220.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">ConvT2d(256→128, s=2)</text>
+    <text x="324.0" y="236.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">→ LN2d → GELU</text>
+    <text x="324.0" y="252.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">8 m/px feature grid</text>
+    <text x="409.5" y="318.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">feat_s8 [B,128,32,32]</text>
+    <text x="631.0" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Decoder Stage 2 (4×)</text>
+    <text x="548.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">map_decoder[3..4]:</text>
+    <text x="548.0" y="220.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">ConvT2d(128→64, s=2)</text>
+    <text x="548.0" y="236.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">→ GELU</text>
+    <text x="548.0" y="252.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">4 m/px feature grid</text>
+    <text x="631.0" y="318.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">feat_s4 [B,64,64,64]</text>
+    <text x="765.0" y="249.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#9A3412" text-anchor="middle">⊕</text>
+    <text x="765.0" y="205.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">+ stem_s4</text>
+    <text x="932.0" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FineSpatialAdapter</text>
+    <text x="834.0" y="203.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">DECODER_FINE_MIX=true</text>
+    <text x="834.0" y="219.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">x + GELU(LN2d(</text>
+    <text x="834.0" y="235.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">  ZeroConv3×3(64→64)))</text>
+    <text x="834.0" y="251.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="start">Also tapped → TopoNet!</text>
+    <text x="932.0" y="318.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">fine_map [B,64,64,64]</text>
+    <text x="1164.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Decoder Stage 3 (2×)</text>
+    <text x="1084.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">map_decoder[5..6]:</text>
+    <text x="1084.0" y="220.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">ConvT2d(64→32, s=2)</text>
+    <text x="1084.0" y="236.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">→ GELU</text>
+    <text x="1084.0" y="252.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">2 m/px feature grid</text>
+    <text x="1164.5" y="317.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="bold" fill="#334155" text-anchor="middle">feat_s2 [B,32,128,128]</text>
+    <text x="1295.0" y="249.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#9A3412" text-anchor="middle">⊕</text>
+    <text x="1295.0" y="205.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">+ stem_s2</text>
+    <text x="1449.0" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Head &amp; Output Masks</text>
+    <text x="1360.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">map_decoder[7]:</text>
+    <text x="1360.0" y="220.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">ConvT2d(32→2, s=2)</text>
+    <text x="1360.0" y="236.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">→ σ(·) = [M_kp, M_road]</text>
+    <text x="1360.0" y="252.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Full 1 m/px resolution</text>
+    <text x="1449.0" y="318.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">M̂ ∈ [B, 2, 256, 256]</text>
+    <text x="799.0" y="377.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="middle">F'_s4 = FineSpatialAdapter( feat_s4 + ZeroConv1×1(f_s4) )   |   F'_s2 = MapDecoder[5..6](F'_s4) + ZeroConv1×1(f_s2)   |   Ŷ = MapDecoder[7](F'_s2)</text>
+    <text x="799.0" y="393.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">Step-0 safety: both proj_s4 &amp; proj_s2 initialize weights to zero so initial decoder outputs equal pretrained SAM-Road++ (atol &lt; 1e-4).</text>
+    <text x="165.5" y="571.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Normalized RGB Input</text>
+    <text x="60.0" y="603.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">x = (RGB − μ) / σ</text>
+    <text x="60.0" y="620.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">Direct 1.0 m/px pixels</text>
+    <text x="60.0" y="637.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Bypasses 16×16 ViT</text>
+    <text x="60.0" y="653.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">patch_embed bottleneck</text>
+    <text x="165.5" y="720.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">x ∈ [B, 3, 256, 256]</text>
+    <text x="460.0" y="571.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">stem_s2  (2× Downsample, 2 m/px)</text>
+    <text x="332.0" y="601.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="bold" fill="#0F172A" text-anchor="start">Conv3×3(3→32, s=2, p=1) → LN2d → GELU</text>
+    <text x="332.0" y="615.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="bold" fill="#0F172A" text-anchor="start">Conv3×3(32→32, s=1, p=1) → LN2d → GELU</text>
+    <text x="332.0" y="631.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Captures crisp 1–2 px street edges &amp; gaps</text>
+    <text x="460.0" y="720.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">f_s2 ∈ [B, 32, 128, 128]</text>
+    <text x="780.0" y="571.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">stem_s4  (4× Downsample, 4 m/px)</text>
+    <text x="652.0" y="601.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="bold" fill="#0F172A" text-anchor="start">Conv3×3(32→64, s=2, p=1) → LN2d → GELU</text>
+    <text x="652.0" y="615.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="bold" fill="#0F172A" text-anchor="start">Conv3×3(64→64, s=1, p=1) → LN2d → GELU</text>
+    <text x="652.0" y="631.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Matches MapDecoder[3..4] width &amp; stride</text>
+    <text x="780.0" y="720.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">f_s4 ∈ [B, 64, 64, 64]</text>
+    <text x="1097.5" y="571.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Zero-Init Residual Gates</text>
+    <text x="972.0" y="602.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="start">proj_s4: Conv1×1(64→64, W=0)</text>
+    <text x="972.0" y="618.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">  → injects at ⊕ (4 m/px)</text>
+    <text x="972.0" y="634.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="start">proj_s2: Conv1×1(32→32, W=0)</text>
+    <text x="972.0" y="650.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">  → injects at ⊕ (2 m/px)</text>
+    <text x="1097.5" y="720.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">stem_residuals {'4', '2'}</text>
+    <text x="1407.5" y="596.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#0F766E" text-anchor="middle">Exp 5 Impact (Even at Ep 1!)</text>
+    <text x="1407.5" y="613.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Broke frozen mask ceiling:</text>
+    <text x="1407.5" y="630.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">• Best Road Recall: 0.8761</text>
+    <text x="1407.5" y="647.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="middle">• Curvature Mask F1:</text>
+    <text x="1407.5" y="662.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">  Str/Mod/Shp: .892/.900/.902</text>
+    <text x="1407.5" y="678.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">  (vs Base: .888/.895/.898)</text>
+    <text x="1407.5" y="694.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">• Best Paris APLS: 0.9196</text>
+    <text x="799.0" y="800.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Clean Non-Crossing Skip Routing:   f_s4 → proj_s4 (straight up at x=765) → ⊕ (+stem_s4)   |   f_s2 → proj_s2 (corridor y=462) → ⊕ (+stem_s2)</text>
+    <text x="799.0" y="816.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">In Exp 5 &amp; 6, HighResStemSkip works jointly with ViT Blocks [5,8] → MapDecoder + Soft-clDice(0.06) + Soft-Dice(0.04) so fine mask gradients refine both stems.</text>
+    <text x="690.0" y="444.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#C2410C" text-anchor="middle">proj_s4(64→64)</text>
+    <text x="1055.0" y="464.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#C2410C" text-anchor="middle">proj_s2(32→32) ZeroConv1×1</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="14.0" width="1010.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <text x="48.0" y="38.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#0F172A" text-anchor="start">Exp 5 &amp; 6: HighResStemSkip &amp; Residual MapDecoder</text>
+    <text x="48.0" y="58.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">71K-param RGB bypass at 2 m/px &amp; 4 m/px injecting zero-init residual skips around the 16×16 ViT patch bottleneck</text>
+    <rect x="1058.0" y="14.0" width="512.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <rect x="1078.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <text x="1103.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Baseline (SAM-Road++)</text>
+    <rect x="1265.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <text x="1290.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Our Additions</text>
+    <rect x="1418.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <text x="1443.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Feature Fusion</text>
+    <text x="44.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Main Decoder Stream: SAM ViT + 4-Stage MapDecoder (decode_map_multiscale_residual)</text>
+    <text x="44.0" y="514.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Our Addition: HighResStemSkip (~71K Params — Direct Sub-Patch RGB Bypass)</text>
+  </g>
+</svg>

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B45309"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B91C1C"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6D28D9"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-bg">
+    <rect x="0.0" y="0.0" width="1600.0" height="940.0" rx="0.0" fill="#FFFFFF" stroke="none"/>
+    <rect x="14.0" y="12.0" width="1572.0" height="916.0" rx="16.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+  <g id="layer-regions">
+    <rect x="28.0" y="114.0" width="1544.0" height="492.0" rx="14.0" fill="#F8FAFC" fill-opacity="0.72" stroke="#475569" stroke-width="1.8"/>
+    <rect x="36.0" y="120.0" width="821.8" height="30.0" rx="7.0" fill="#334155" stroke="#334155" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 280.0 324.0 L 326.0 324.0" fill="none" stroke="#1E3A8A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 581.0 324.0 L 645.0 324.0" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <rect x="587.5" y="298.0" width="51.0" height="20.0" rx="5.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+    <path d="M 940.0 324.0 L 1004.0 324.0" fill="none" stroke="#B91C1C" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+    <rect x="943.2" y="298.0" width="57.5" height="20.0" rx="5.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+    <path d="M 1286.0 324.0 L 1348.0 324.0" fill="none" stroke="#B91C1C" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+    <rect x="1291.5" y="298.0" width="51.0" height="20.0" rx="5.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+    <path d="M 775.0 769.0 L 825.0 769.0" fill="none" stroke="#15803D" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="170.0" width="232.0" height="308.0" rx="11.0" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="50.0" y="172.0" width="228.0" height="304.0" rx="10.0" fill="#EFF6FF" fill-opacity="0.65" stroke="none"/>
+    <rect x="56.0" y="178.0" width="216.0" height="34.0" rx="8.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="58.0" y="444.0" width="212.0" height="26.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="326.0" y="170.0" width="255.0" height="308.0" rx="11.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="328.0" y="172.0" width="251.0" height="304.0" rx="10.0" fill="#F0FDFA" fill-opacity="0.65" stroke="none"/>
+    <rect x="334.0" y="178.0" width="239.0" height="34.0" rx="8.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="495.0" y="160.0" width="74.0" height="20.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="336.0" y="444.0" width="235.0" height="26.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="645.0" y="170.0" width="295.0" height="308.0" rx="11.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <rect x="647.0" y="172.0" width="291.0" height="304.0" rx="10.0" fill="#FEF2F2" fill-opacity="0.65" stroke="none"/>
+    <rect x="653.0" y="178.0" width="279.0" height="34.0" rx="8.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="839.0" y="160.0" width="89.0" height="20.0" rx="6.0" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5"/>
+    <rect x="655.0" y="444.0" width="275.0" height="26.0" rx="6.0" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="1004.0" y="170.0" width="282.0" height="308.0" rx="11.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <rect x="1006.0" y="172.0" width="278.0" height="304.0" rx="10.0" fill="#FEF2F2" fill-opacity="0.65" stroke="none"/>
+    <rect x="1012.0" y="178.0" width="266.0" height="34.0" rx="8.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="1014.0" y="444.0" width="262.0" height="26.0" rx="6.0" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="1348.0" y="170.0" width="202.0" height="308.0" rx="11.0" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="1350.0" y="172.0" width="198.0" height="304.0" rx="10.0" fill="#EFF6FF" fill-opacity="0.65" stroke="none"/>
+    <rect x="1356.0" y="178.0" width="186.0" height="34.0" rx="8.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1358.0" y="444.0" width="182.0" height="26.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="48.0" y="498.0" width="1502.0" height="88.0" rx="11.0" fill="#FFFFFF" stroke="#B45309" stroke-width="2.2"/>
+    <rect x="50.0" y="500.0" width="1498.0" height="84.0" rx="10.0" fill="#FFFBEB" fill-opacity="0.65" stroke="none"/>
+    <rect x="30.0" y="626.0" width="745.0" height="286.0" rx="11.0" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.2"/>
+    <rect x="32.0" y="628.0" width="741.0" height="282.0" rx="10.0" fill="#FEF2F2" fill-opacity="0.65" stroke="none"/>
+    <rect x="38.0" y="634.0" width="729.0" height="34.0" rx="8.0" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+    <rect x="825.0" y="626.0" width="745.0" height="286.0" rx="11.0" fill="#FFFFFF" stroke="#15803D" stroke-width="2.2"/>
+    <rect x="827.0" y="628.0" width="741.0" height="282.0" rx="10.0" fill="#F0FDF4" fill-opacity="0.65" stroke="none"/>
+    <rect x="833.0" y="634.0" width="729.0" height="34.0" rx="8.0" fill="#15803D" stroke="#15803D" stroke-width="1.0"/>
+  </g>
+  <g id="layer-gfx">
+  </g>
+  <g id="layer-text">
+    <text x="164.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1. Encoder &amp; 2-Ch Maps</text>
+    <text x="62.0" y="230.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="start">RGB Patch [256×256×3]</text>
+    <text x="62.0" y="247.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">SAM ViT-B -&gt; MapDecoder</text>
+    <text x="62.0" y="263.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">Predicts raw probabilities:</text>
+    <text x="62.0" y="278.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="normal" fill="#0F172A" text-anchor="start">mask_scores [B,2,256,256]</text>
+    <text x="62.0" y="294.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#B91C1C" text-anchor="start">Note: Early masks contain</text>
+    <text x="62.0" y="310.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#B91C1C" text-anchor="start">noisy peaks &amp; broken lines</text>
+    <text x="164.0" y="459.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Detached to CPU/NumPy</text>
+    <text x="453.5" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2. Inference Peak NMS</text>
+    <text x="532.0" y="171.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="bold" fill="#115E59" text-anchor="middle">+ NEW A3</text>
+    <text x="340.0" y="229.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#0F766E" text-anchor="start">extract_graph_points()</text>
+    <text x="340.0" y="245.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="normal" fill="#0F172A" text-anchor="start">• ITSC &gt; 0.195 (r = 8 px)</text>
+    <text x="340.0" y="260.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="normal" fill="#0F172A" text-anchor="start">• ROAD &gt; 0.341 (r = 16 px)</text>
+    <text x="340.0" y="276.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• Cap ≤ 512 nodes/patch</text>
+    <text x="340.0" y="292.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">Produces true on-policy</text>
+    <text x="340.0" y="309.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#0F172A" text-anchor="start">predicted vertex set V_pred</text>
+    <text x="453.5" y="459.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#115E59" text-anchor="middle">NMS_GT_TRAINING_NODES=true</text>
+    <text x="792.5" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3. KDTree Snap (τ ≤ 8 px)</text>
+    <text x="883.5" y="171.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="bold" fill="#991B1B" text-anchor="middle">BOTTLENECK</text>
+    <text x="659.0" y="229.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="bold" fill="#B91C1C" text-anchor="start">cKDTree(GT_subdivide).query()</text>
+    <text x="659.0" y="244.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• Keep nodes with d ≤ τ = 8 px</text>
+    <text x="659.0" y="261.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">• Drop unmatched noisy peaks</text>
+    <text x="659.0" y="277.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B91C1C" text-anchor="start">SILENT TRAP AT JUNCTIONS:</text>
+    <text x="659.0" y="293.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#991B1B" text-anchor="start">A slightly shifted NMS peak</text>
+    <text x="659.0" y="310.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#991B1B" text-anchor="start">snaps to the WRONG branch</text>
+    <text x="659.0" y="326.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#991B1B" text-anchor="start">or parallel alley within 8 px!</text>
+    <text x="792.5" y="459.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#991B1B" text-anchor="middle">extensions/on_policy_nodes.py</text>
+    <text x="1145.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4. Dijkstra Edge Relabel</text>
+    <text x="1018.0" y="230.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.2" font-weight="bold" fill="#0F172A" text-anchor="start">Shortest-path check on GT:</text>
+    <text x="1018.0" y="246.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="bold" fill="#0F172A" text-anchor="start">d_G ≤ 1.25·d_euclid + 2 px</text>
+    <text x="1018.0" y="261.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#0F172A" text-anchor="start">Drop |Δ| ≤ AMBIGUITY (4 px)</text>
+    <text x="1018.0" y="277.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B91C1C" text-anchor="start">Wrong-branch snap flips</text>
+    <text x="1018.0" y="293.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#B91C1C" text-anchor="start">connected: True &lt;-&gt; False!</text>
+    <text x="1018.0" y="308.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.4" font-weight="normal" fill="#475569" text-anchor="start">Also bypasses softmax resamp</text>
+    <text x="1145.0" y="459.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#991B1B" text-anchor="middle">Corrupted Supervision!</text>
+    <text x="1449.0" y="197.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5. TopoNetPlus</text>
+    <text x="1362.0" y="230.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="normal" fill="#0F172A" text-anchor="start">Queries pairs inside</text>
+    <text x="1362.0" y="246.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="normal" fill="#0F172A" text-anchor="start">R = 64 px (k ≤ 16)</text>
+    <text x="1362.0" y="262.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B91C1C" text-anchor="start">Trains on noisy</text>
+    <text x="1362.0" y="278.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B91C1C" text-anchor="start">flipped edge labels</text>
+    <text x="1362.0" y="294.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.8" font-weight="bold" fill="#B91C1C" text-anchor="start">Result: Loss explodes</text>
+    <text x="1362.0" y="310.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="normal" fill="#B91C1C" text-anchor="start">val_topo_loss = 1.881</text>
+    <text x="1449.0" y="459.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Collapse: F1 0.5949</text>
+    <text x="62.0" y="537.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="bold" fill="#991B1B" text-anchor="start">Runtime &amp; Optimization Cost:  CPU NMS + cKDTree + Dijkstra per patch slowed 1 epoch to 7,278.6 s (~2.02 h, 600 steps) vs ~3,400 s!</text>
+    <text x="62.0" y="553.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Because predicted mask peaks shift on every gradient step, the target graph topology itself is non-stationary — destabilizing TopoNet's pretrained Transformer weights.</text>
+    <text x="613.0" y="311.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="bold" fill="#0F766E" text-anchor="middle">V_pred</text>
+    <text x="972.0" y="311.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="bold" fill="#B91C1C" text-anchor="middle">snapped</text>
+    <text x="1317.0" y="311.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="bold" fill="#B91C1C" text-anchor="middle">y_flip</text>
+    <text x="402.5" y="653.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Result &amp; Why Phase 1-A3 Failed (Run 6b82d5fdd2c7, 2h, Seed 42)</text>
+    <text x="44.0" y="685.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#991B1B" text-anchor="start">• Measured Metrics: patch topo_f1 COLLAPSED 0.9817 -&gt; 0.5949 | val_topo_loss = 1.8809</text>
+    <text x="44.0" y="701.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">  val_loss = 1.9238 (vs. 0.0701 ctrl) | road_iou = 0.6423 | keypoint_iou = 0.1888.</text>
+    <text x="44.0" y="718.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#991B1B" text-anchor="start">• Failure Cause 1 (Non-Stationary Label Inversion): Snapping noisy NMS dots to GT within 8 px</text>
+    <text x="44.0" y="735.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">  frequently binds dots onto intersecting or parallel branches, flipping Dijkstra True/False labels.</text>
+    <text x="44.0" y="752.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">• Failure Cause 2 (CPU Bottleneck): Per-patch NMS + Dijkstra doubled epoch wall time (7,279 s/ep).</text>
+    <text x="1197.5" y="653.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">What Is Needed Next -&gt; Pivot to Why Phase 1-B?</text>
+    <text x="839.0" y="686.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">1. Stop Perturbing Nodes (Phase 1-A Falsified): Across A1, A2, and A3, shifting nodes either</text>
+    <text x="839.0" y="703.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">   had zero effect (A1/A2) or catastrophically broke edge supervision (A3).</text>
+    <text x="839.0" y="720.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="bold" fill="#166534" text-anchor="start">2. Re-Diagnose the True Edge Bottleneck: Why does TopoNet miss connections even with valid nodes?</text>
+    <text x="839.0" y="737.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.4" font-weight="normal" fill="#0F172A" text-anchor="start">   Look at the corridor feature itself: vectorized_extendline ONLY checks a straight chord!</text>
+    <text x="839.0" y="754.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.6" font-weight="bold" fill="#0F766E" text-anchor="start">-&gt; Next Step: Phase 1 Pivot Diagram ('Why Phase 1-B?') -&gt; Curved Hermite Evidence.</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="24.0" width="960.0" height="74.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="48.0" y="54.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="21.0" font-weight="bold" fill="#0F172A" text-anchor="start">Phase 1 - A3: On-Policy Inference NMS + Dijkstra Snapping</text>
+    <text x="48.0" y="75.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="normal" fill="#475569" text-anchor="start">Run: screen_a3_nms_gt (6b82d5fdd2c7, 2h, seed=42)  •  Extract live NMS dots during training &amp; relabel via GT</text>
+    <rect x="1008.0" y="24.0" width="562.0" height="74.0" rx="12.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="1024.0" y="37.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="bold" fill="#64748B" text-anchor="start">PHASE 1 EXPERIMENT CHAIN</text>
+    <rect x="1024.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1053.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Map</text>
+    <line x1="1083.0" y1="68.0" x2="1089.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1090.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1119.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-1</text>
+    <line x1="1149.5" y1="68.0" x2="1156.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1157.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+    <text x="1186.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">1A-2</text>
+    <line x1="1216.0" y1="68.0" x2="1222.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1223.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.5"/>
+    <text x="1252.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1A-3</text>
+    <line x1="1282.5" y1="68.0" x2="1289.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1290.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1319.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">Why 1B</text>
+    <line x1="1349.0" y1="68.0" x2="1355.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1356.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1385.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-1</text>
+    <line x1="1415.5" y1="68.0" x2="1422.0" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1423.0" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1452.0" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-2</text>
+    <line x1="1482.0" y1="68.0" x2="1488.5" y2="68.0" stroke="#94A3B8" stroke-width="1.6"/>
+    <rect x="1489.5" y="52.0" width="58.0" height="32.0" rx="7.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="1518.5" y="70.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.0" font-weight="bold" fill="#64748B" text-anchor="middle">1B-3</text>
+    <text x="46.0" y="136.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.8" font-weight="bold" fill="#FFFFFF" text-anchor="start">Phase 1-A3 Architecture: True Inference NMS + GT Graph Snapping During Training (screen_a3_nms_gt)</text>
+  </g>
+</svg>

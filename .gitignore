@@ -1,0 +1,86 @@
+# ==============================================================================
+# Git Ignore - Deep Learning Project: Vectorized Road Network Graph Extraction
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Bulky Datasets & Imagery (149+ GB) — NEVER Commit Datasets to Git
+# ------------------------------------------------------------------------------
+data/*
+!data/README.md
+!data/spacenet_full_manifest.json
+
+# SpaceNet 3, CityScale & DeepGlobe benchmark datasets
+SpaceNet3_Roads/
+/deepglobe*/
+sam_road/spacenet/
+sam_road/cityscale/
+/spacenet
+
+# Large geospatial raster and vector formats
+*.tif
+*.tiff
+*.geojson
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.rar
+
+# ------------------------------------------------------------------------------
+# 2. Model Weights & Checkpoints (3.4+ GB)
+# ------------------------------------------------------------------------------
+# Model weight extensions
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.safetensors
+*.h5
+
+# Symlinks to checkpoints
+sam_ckpts
+sam_road/sam_ckpts
+
+# Experiments and model output saves (63+ GB)
+sam_road/save/
+samples/**/*.png
+!samples/github_showcase/
+!samples/github_showcase/**
+
+# ------------------------------------------------------------------------------
+# 3. Experiment Logs, WandB & Telemetry
+# ------------------------------------------------------------------------------
+wandb/
+sam_road/wandb/
+*.log
+lightning_logs/
+events.out.tfevents.*
+
+# ------------------------------------------------------------------------------
+# 4. Python, Testing & Build Artifacts
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.cache/
+
+# ------------------------------------------------------------------------------
+# 5. Environment & OS Metadata
+# ------------------------------------------------------------------------------
+.env
+.venv/
+env/
+venv/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak

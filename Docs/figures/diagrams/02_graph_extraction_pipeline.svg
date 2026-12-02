@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#C2410C"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-regions">
+    <rect x="30.0" y="102.0" width="330.0" height="535.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="30.0" y="102.0" width="330.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="395.0" y="102.0" width="385.0" height="535.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="395.0" y="102.0" width="385.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="815.0" y="102.0" width="380.0" height="535.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="815.0" y="102.0" width="380.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1230.0" y="102.0" width="340.0" height="535.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="1230.0" y="102.0" width="340.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 195.0 277.0 L 195.0 296.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 195.0 446.0 L 195.0 466.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 496.0 337.0 L 535.0 372.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 678.0 337.0 L 639.0 372.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1005.0 282.0 L 1005.0 300.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 1005.0 445.0 L 1005.0 464.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 1400.0 282.0 L 1400.0 302.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1400.0 427.0 L 1400.0 448.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 342.0 540.0 L 378.0 540.0 L 378.0 245.0 L 413.0 245.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 761.0 495.0 L 795.0 495.0 L 795.0 217.0 L 833.0 217.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <rect x="768.0" y="193.0" width="54.0" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#C2410C" stroke-width="1.0"/>
+    <path d="M 1177.0 541.0 L 1212.0 541.0 L 1212.0 217.0 L 1248.0 217.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <rect x="1185.0" y="193.0" width="54.0" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#1E3A8A" stroke-width="1.0"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="152.0" width="294.0" height="125.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="56.0" y="160.0" width="278.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="58.0" y="245.0" width="274.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="48.0" y="296.0" width="294.0" height="150.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="56.0" y="304.0" width="278.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="58.0" y="414.0" width="274.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="48.0" y="466.0" width="294.0" height="152.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="413.0" y="152.0" width="166.0" height="185.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="421.0" y="160.0" width="150.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="423.0" y="305.0" width="146.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="595.0" y="152.0" width="166.0" height="185.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="603.0" y="160.0" width="150.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="605.0" y="305.0" width="146.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="413.0" y="372.0" width="348.0" height="246.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="421.0" y="380.0" width="332.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="423.0" y="586.0" width="328.0" height="24.0" rx="6.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="833.0" y="152.0" width="344.0" height="130.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="841.0" y="160.0" width="328.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="843.0" y="250.0" width="324.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="833.0" y="300.0" width="344.0" height="145.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="841.0" y="308.0" width="328.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="843.0" y="413.0" width="324.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="833.0" y="464.0" width="344.0" height="154.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="841.0" y="472.0" width="328.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="843.0" y="586.0" width="324.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="1248.0" y="152.0" width="304.0" height="130.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#1E3A8A" stroke-width="1.8"/>
+    <rect x="1248.0" y="302.0" width="304.0" height="125.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#C2410C" stroke-width="1.8"/>
+    <rect x="1248.0" y="448.0" width="304.0" height="170.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="1256.0" y="456.0" width="288.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1258.0" y="586.0" width="284.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="30.0" y="662.0" width="750.0" height="212.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="38.0" y="670.0" width="734.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="815.0" y="662.0" width="755.0" height="212.0" rx="11.0" fill="#F8FAFC" fill-opacity="0.97" stroke="#475569" stroke-width="2.2" stroke-dasharray="8 5"/>
+    <rect x="823.0" y="670.0" width="739.0" height="30.0" rx="7.0" fill="#334155" stroke="#334155" stroke-width="1.0"/>
+  </g>
+  <g id="layer-text">
+    <text x="195.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">400×400 SpaceNet RGB Tile</text>
+    <text x="60.0" y="206.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">get_patch_info_one_img()</text>
+    <text x="60.0" y="223.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">16 × 16 = 256 overlapping patches</text>
+    <text x="60.0" y="241.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Patch: 256×256 | Batch: 64</text>
+    <text x="195.0" y="259.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">INFER_PATCHES_PER_EDGE=16</text>
+    <text x="195.0" y="319.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Pass 1: Mask &amp; Feature Cache</text>
+    <text x="60.0" y="350.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">net.infer_masks_and_img_features()</text>
+    <text x="60.0" y="366.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Fuses M_kp, M_road ÷ pixel_counter</text>
+    <text x="60.0" y="383.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Caches per-patch F_enc &amp; M_patch</text>
+    <text x="60.0" y="400.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">quantized uint8 [0..255] on CPU</text>
+    <text x="195.0" y="428.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">M_kp, M_road ∈ [400, 400]</text>
+    <text x="195.0" y="519.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Saved Full-Tile Probability Masks</text>
+    <text x="195.0" y="536.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">M_kp(y,x) = (1/N_xy) ∑ σ(Ŷ_kp)</text>
+    <text x="195.0" y="553.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">M_road(y,x) = (1/N_xy) ∑ σ(Ŷ_road)</text>
+    <text x="195.0" y="569.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">Overlap smoothing removes patch seams</text>
+    <text x="496.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Keypoints (Pri = 1)</text>
+    <text x="425.0" y="206.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">M_kp &gt; 0.195×255</text>
+    <text x="425.0" y="221.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="start">(ITSC_THRESHOLD)</text>
+    <text x="425.0" y="237.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">nms_points(r = 8)</text>
+    <text x="425.0" y="253.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="start">ITSC_NMS_RADIUS=8</text>
+    <text x="496.0" y="319.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">V_kp (score = 1.0)</text>
+    <text x="678.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Road Nodes (Pri = 0)</text>
+    <text x="607.0" y="206.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">M_road &gt; 0.341×255</text>
+    <text x="607.0" y="221.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="start">(ROAD_THRESHOLD)</text>
+    <text x="607.0" y="237.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">nms_points(r = 16)</text>
+    <text x="607.0" y="253.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="normal" fill="#475569" text-anchor="start">ROAD_NMS_RADIUS=16</text>
+    <text x="678.0" y="318.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.0" font-weight="bold" fill="#334155" text-anchor="middle">V_road (score = 0.0)</text>
+    <text x="587.0" y="395.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Priority Merge NMS (Critical Funnel)</text>
+    <text x="425.0" y="426.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Concat [V_kp ; V_road], scores=[1..1, 0..0]</text>
+    <text x="425.0" y="443.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">kps = nms_points(concat, scores, r=16)</text>
+    <text x="425.0" y="460.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Keypoints (score=1) ALWAYS suppress</text>
+    <text x="425.0" y="477.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">nearby road dots (score=0) inside 16 px!</text>
+    <text x="425.0" y="494.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">Returns candidate vertices V (x, y)</text>
+    <text x="587.0" y="600.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">V ∈ ℝ^(|V|×2) vertices</text>
+    <text x="1005.0" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R-tree Spatial Crop per Patch</text>
+    <text x="845.0" y="206.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Insert V into rtree.index.Index()</text>
+    <text x="845.0" y="223.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Query box [x0, y0, x1, y1] → local V_patch</text>
+    <text x="845.0" y="239.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">Normalize coords: V_loc = V_patch − [x0, y0]</text>
+    <text x="1005.0" y="264.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">Local nodes in [0, 256)²</text>
+    <text x="1005.0" y="323.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">KDTree Neighborhood Star Query</text>
+    <text x="845.0" y="354.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">kdtree.query(V_loc, k=16+1, r=64 px)</text>
+    <text x="845.0" y="371.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Drop self (col 0); keep valid = idx &lt; |V_loc|</text>
+    <text x="845.0" y="388.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Build [src_idx, tgt_idx] star queries</text>
+    <text x="1005.0" y="427.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">pairs ∈ [B, N_s, 16, 2]</text>
+    <text x="1005.0" y="487.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Batched net.infer_toponet()</text>
+    <text x="845.0" y="518.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Runs TopoNetPlus on cached patch F_enc,</text>
+    <text x="845.0" y="535.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">M_patch &amp; fine_map (Exp 1–6 additions)</text>
+    <text x="845.0" y="552.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">resample=False at inference time</text>
+    <text x="1005.0" y="600.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">topo_scores ∈ [0, 1]^(B×N_s×16)</text>
+    <text x="1400.0" y="194.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Edge Score Accumulation</text>
+    <text x="1400.0" y="211.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">Across valid patches &amp; directions:</text>
+    <text x="1400.0" y="228.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">edge_scores[(u,v)] += ê_ij</text>
+    <text x="1400.0" y="244.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">edge_counts[(u,v)] += 1</text>
+    <text x="1400.0" y="341.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#9A3412" text-anchor="middle">Average &amp; Probability Cutoff</text>
+    <text x="1400.0" y="359.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">p̄(u,v) = edge_scores / edge_counts</text>
+    <text x="1400.0" y="376.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Keep (u,v) iff  p̄(u,v) &gt; TOPO_THRESHOLD</text>
+    <text x="1400.0" y="392.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">Default: 0.705  |  Exp 6 Cal: 0.55</text>
+    <text x="1400.0" y="471.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Final Output Vector Graph</text>
+    <text x="1260.0" y="502.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Vertices V: (row, col) pixel coords</text>
+    <text x="1260.0" y="519.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Edges E: (idx_u, idx_v) pairs</text>
+    <text x="1260.0" y="536.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Scored directly via:</text>
+    <text x="1260.0" y="552.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">SpaceNet TOPO &amp; Go APLS</text>
+    <text x="1400.0" y="600.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">G = (V, E) saved .p + .json</text>
+    <text x="795.0" y="205.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#C2410C" text-anchor="middle">V</text>
+    <text x="1212.0" y="205.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">ê_ij</text>
+    <text x="405.0" y="685.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Measured Structural Bottlenecks Found in This Pipeline</text>
+    <text x="42.0" y="717.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">1. Upstream Node Deficit (~12.6%): Across Baseline &amp; Exps 1–6, 1,038–1,185 of ~8,591 GT edges lack ANY</text>
+    <text x="42.0" y="734.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">   extracted vertex V within 12 px — TopoNetPass 2 cannot connect nodes Priority NMS never creates.</text>
+    <text x="42.0" y="751.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">2. NMS Priority Interaction (Exp 5): KP_DICE=0.03 lowered KP Precision (0.455 → 0.408); wider score=1.0</text>
+    <text x="42.0" y="768.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">   keypoints suppressed adjacent score=0.0 road dots inside r=16 (nodes dropped 13,347 → 13,303).</text>
+    <text x="42.0" y="785.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">3. 1-Bridge APLS Cliff: Dropping one shadow bridge (p̄ &lt; 0.705) cuts tile APLS by −0.24 to −0.33.</text>
+    <text x="1192.5" y="685.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Legacy Fallback: extract_graph_astar() (Commented Out in inferencer.py L121–126)</text>
+    <text x="827.0" y="717.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#0F172A" text-anchor="start">• graph_extraction.py preserves SAM-Road's non-neural heuristic path (extract_graph_astar):</text>
+    <text x="827.0" y="734.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">    cost_field = max(kp_circle(r=6), 255 − M_road); zero out cells &gt; block_threshold (200)</text>
+    <text x="827.0" y="751.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">    KDTree r=64 px → tcod.path.AStar(cost_field).get_path(u, v) checks len(path) &lt; 64 px</text>
+    <text x="827.0" y="767.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">• In SAM-Road / SAM-Road++, A* is commented out and Stage 3+4 TopoNetPlus is the active extractor.</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="14.0" width="1010.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <text x="48.0" y="38.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#0F172A" text-anchor="start">Inference &amp; Vector Graph Extraction Pipeline</text>
+    <text x="48.0" y="58.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">256-patch mask blending → Priority NMS (KP pri=1 r=8, Road pri=0 r=16) → KDTree star TopoNet inference → edge averaging</text>
+    <rect x="1058.0" y="14.0" width="512.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <rect x="1078.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <text x="1103.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Baseline (SAM-Road++)</text>
+    <rect x="1265.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <text x="1290.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Our Additions</text>
+    <rect x="1418.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <text x="1443.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Feature Fusion</text>
+    <text x="44.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Stage 1: Tiled Patch Blending</text>
+    <text x="409.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Stage 2: Priority NMS (extract_graph_points)</text>
+    <text x="829.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Stage 3: Candidate Pairing &amp; TopoNet Pass 2</text>
+    <text x="1244.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Stage 4: Multi-Patch Vector Assembly</text>
+  </g>
+</svg>

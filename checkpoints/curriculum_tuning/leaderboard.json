@@ -1,0 +1,73 @@
+[
+  {
+    "exp_name": "Exp1_BCE_Dice_pos2.5_lr1e-4",
+    "config": {
+      "name": "Exp1_BCE_Dice_pos2.5_lr1e-4",
+      "stage1_lr": 0.0001,
+      "stage2_lr": 2e-05,
+      "pos_weight": 2.5,
+      "loss_type": "bce_dice",
+      "description": "Baseline BCE+Dice with moderate road positive weight (2.5)"
+    },
+    "deepglobe_iou": 0.4584648659484597,
+    "spacenet_iou": 0.12503069325939095,
+    "spacenet_dice": 0.22227072382659235,
+    "spacenet_precision": 0.15244750980063917,
+    "spacenet_recall": 0.41010477646664634,
+    "optimal_thresh": 0.6,
+    "timestamp": "2026-11-02 20:19:37"
+  },
+  {
+    "exp_name": "Exp2_BCE_Dice_pos4.0_lr1e-4",
+    "config": {
+      "name": "Exp2_BCE_Dice_pos4.0_lr1e-4",
+      "stage1_lr": 0.0001,
+      "stage2_lr": 2e-05,
+      "pos_weight": 4.0,
+      "loss_type": "bce_dice",
+      "description": "High road penalty (pos_weight 4.0) to prioritize thin road recall"
+    },
+    "deepglobe_iou": 0.46604412297697634,
+    "spacenet_iou": 0.13492245290267604,
+    "spacenet_dice": 0.23776506061228006,
+    "spacenet_precision": 0.15242127630567734,
+    "spacenet_recall": 0.5402774152670111,
+    "optimal_thresh": 0.6,
+    "timestamp": "2026-11-02 21:37:05"
+  },
+  {
+    "exp_name": "Exp3_Focal_Dice_lr1e-4",
+    "config": {
+      "name": "Exp3_Focal_Dice_lr1e-4",
+      "stage1_lr": 0.0001,
+      "stage2_lr": 2e-05,
+      "loss_type": "focal_dice",
+      "description": "Focal Loss + Dice to focus gradient on hard/occluded road segments"
+    },
+    "deepglobe_iou": 0.46556618120228344,
+    "spacenet_iou": 0.12827011740844574,
+    "spacenet_dice": 0.2273748376899571,
+    "spacenet_precision": 0.14588120016308595,
+    "spacenet_recall": 0.5151571646984782,
+    "optimal_thresh": 0.45,
+    "timestamp": "2026-11-02 22:55:22"
+  },
+  {
+    "exp_name": "Exp4_Fast_LR_pos2.5",
+    "config": {
+      "name": "Exp4_Fast_LR_pos2.5",
+      "stage1_lr": 0.0002,
+      "stage2_lr": 4e-05,
+      "pos_weight": 2.5,
+      "loss_type": "bce_dice",
+      "description": "Higher learning rate (2e-4 / 4e-5) for faster convergence"
+    },
+    "deepglobe_iou": 0.4794432130858984,
+    "spacenet_iou": 0.13546875670988465,
+    "spacenet_dice": 0.23861291807274027,
+    "spacenet_precision": 0.15851615662513063,
+    "spacenet_recall": 0.4823296916384565,
+    "optimal_thresh": 0.3,
+    "timestamp": "2026-11-03 00:11:18"
+  }
+]

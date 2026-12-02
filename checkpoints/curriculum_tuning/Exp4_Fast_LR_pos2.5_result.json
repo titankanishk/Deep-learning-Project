@@ -1,0 +1,110 @@
+{
+  "exp_name": "Exp4_Fast_LR_pos2.5",
+  "config": {
+    "name": "Exp4_Fast_LR_pos2.5",
+    "stage1_lr": 0.0002,
+    "stage2_lr": 4e-05,
+    "pos_weight": 2.5,
+    "loss_type": "bce_dice",
+    "description": "Higher learning rate (2e-4 / 4e-5) for faster convergence",
+    "stage1_epochs": 5,
+    "stage2_epochs": 5,
+    "max_dg_samples": 2800,
+    "accum_steps": 4,
+    "img_size": 1024,
+    "batch_size": 1
+  },
+  "stage1_deepglobe": [
+    {
+      "epoch": 1,
+      "train_loss": 1.362903606998069,
+      "val_loss": 1.1733424544334412,
+      "val_iou": 0.43443964388601913,
+      "val_dice": 0.6057273245865131,
+      "thresh": 0.6
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0393498942468848,
+      "val_loss": 0.9400471472740173,
+      "val_iou": 0.43416163485414255,
+      "val_dice": 0.6054570479403946,
+      "thresh": 0.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8409610324140105,
+      "val_loss": 0.8062341034412384,
+      "val_iou": 0.45010155961053555,
+      "val_dice": 0.6207862568348114,
+      "thresh": 0.35
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7282124480818,
+      "val_loss": 0.7099468660354614,
+      "val_iou": 0.4794432130858984,
+      "val_dice": 0.6481400689733692,
+      "thresh": 0.45
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6741253773016589,
+      "val_loss": 0.7073390221595764,
+      "val_iou": 0.4698419765620426,
+      "val_dice": 0.6393095095310034,
+      "thresh": 0.3
+    }
+  ],
+  "stage2_spacenet": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3288123272359371,
+      "val_loss": 2.1136849373579025,
+      "val_iou": 0.1216771865345175,
+      "val_dice": 0.21695580153514687,
+      "thresh": 0.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2600493859499693,
+      "val_loss": 1.3350604623556137,
+      "val_iou": 0.12787242889560285,
+      "val_dice": 0.22674980896624317,
+      "thresh": 0.3
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2160118967294693,
+      "val_loss": 1.2077601701021194,
+      "val_iou": 0.13010732544733808,
+      "val_dice": 0.23025658274609917,
+      "thresh": 0.3
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1830713357776403,
+      "val_loss": 1.1785243153572083,
+      "val_iou": 0.13523657846634382,
+      "val_dice": 0.23825267971656916,
+      "thresh": 0.3
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.193487985059619,
+      "val_loss": 1.1726321130990982,
+      "val_iou": 0.13546875670988465,
+      "val_dice": 0.23861291807274027,
+      "thresh": 0.3
+    }
+  ],
+  "best_deepglobe_iou": 0.4794432130858984,
+  "best_spacenet_iou": 0.13546875670988465,
+  "best_spacenet_thresh": 0.3,
+  "best_spacenet_metrics": {
+    "iou": 0.13546875670988465,
+    "dice": 0.23861291807274027,
+    "precision": 0.15851615662513063,
+    "recall": 0.4823296916384565
+  }
+}

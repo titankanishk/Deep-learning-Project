@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#C2410C"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-regions">
+    <rect x="30.0" y="102.0" width="345.0" height="756.0" rx="14.0" fill="#EFF6FF" fill-opacity="0.88" stroke="#1E3A8A" stroke-width="2.0"/>
+    <rect x="30.0" y="102.0" width="345.0" height="34.0" rx="10.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="422.0" y="102.0" width="425.0" height="756.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="422.0" y="102.0" width="425.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="915.0" y="102.0" width="655.0" height="756.0" rx="14.0" fill="#FFF7ED" fill-opacity="0.88" stroke="#C2410C" stroke-width="2.0"/>
+    <rect x="915.0" y="102.0" width="655.0" height="34.0" rx="10.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 359.0 224.0 L 438.0 224.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <rect x="371.5" y="200.0" width="54.0" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#0F766E" stroke-width="1.0"/>
+    <path d="M 634.0 298.0 L 634.0 322.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 359.0 412.0 L 398.0 412.0 L 398.0 582.0 L 438.0 582.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 831.0 403.0 L 880.0 403.0 L 880.0 232.0 L 935.0 232.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <rect x="839.6" y="208.0" width="80.8" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#0F766E" stroke-width="1.0"/>
+    <path d="M 831.0 582.0 L 886.0 582.0 L 886.0 282.0 L 935.0 282.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1150.0 330.0 L 1082.0 358.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1335.0 330.0 L 1402.0 358.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 359.0 598.0 L 386.0 598.0 L 386.0 666.0 L 878.0 666.0 L 878.0 446.0 L 935.0 446.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <path d="M 359.0 622.0 L 378.0 622.0 L 378.0 876.0 L 1475.0 876.0 L 1475.0 608.0 L 1431.0 608.0" fill="none" stroke="#1E3A8A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-navy)"/>
+    <rect x="1254.6" y="866.0" width="80.8" height="20.0" rx="5.0" fill="#FFFFFF" fill-opacity="0.96" stroke="#1E3A8A" stroke-width="1.0"/>
+    <path d="M 1082.0 533.0 L 1082.0 608.0 L 1214.0 608.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1402.0 533.0 L 1402.0 560.0 L 1240.0 560.0 L 1240.0 582.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1266.0 608.0 L 1379.0 608.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1405.0 634.0 L 1405.0 668.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="46.0" y="150.0" width="313.0" height="162.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="54.0" y="158.0" width="297.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="56.0" y="280.0" width="293.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="46.0" y="338.0" width="313.0" height="148.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="54.0" y="346.0" width="297.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="56.0" y="454.0" width="293.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="46.0" y="512.0" width="313.0" height="178.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="54.0" y="520.0" width="297.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="56.0" y="658.0" width="293.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="46.0" y="712.0" width="313.0" height="128.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#475569" stroke-width="1.8"/>
+    <rect x="438.0" y="150.0" width="393.0" height="148.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="8 5"/>
+    <rect x="446.0" y="158.0" width="377.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="448.0" y="266.0" width="373.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="438.0" y="322.0" width="393.0" height="162.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="446.0" y="330.0" width="377.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="448.0" y="452.0" width="373.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="438.0" y="508.0" width="393.0" height="148.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="446.0" y="516.0" width="377.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="448.0" y="624.0" width="373.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="438.0" y="678.0" width="393.0" height="162.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#0F766E" stroke-width="1.8"/>
+    <rect x="935.0" y="150.0" width="615.0" height="180.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="943.0" y="158.0" width="599.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="945.0" y="298.0" width="595.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="935.0" y="358.0" width="295.0" height="175.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="943.0" y="366.0" width="279.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="945.0" y="501.0" width="275.0" height="24.0" rx="6.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+    <rect x="1255.0" y="358.0" width="295.0" height="175.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="1263.0" y="366.0" width="279.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="1265.0" y="501.0" width="275.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <circle cx="1240.0" cy="608.0" r="26.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.5"/>
+    <circle cx="1405.0" cy="608.0" r="26.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.5"/>
+    <rect x="935.0" y="668.0" width="615.0" height="172.0" rx="11.0" fill="#EFF6FF" fill-opacity="0.97" stroke="#1E3A8A" stroke-width="2.2"/>
+    <rect x="943.0" y="676.0" width="599.0" height="30.0" rx="7.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <rect x="945.0" y="808.0" width="595.0" height="24.0" rx="6.0" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.0"/>
+  </g>
+  <g id="layer-text">
+    <text x="202.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">decode_map_multiscale(map_decoder)</text>
+    <text x="58.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">F_enc [B, 256, 16, 16] (16 m/px)</text>
+    <text x="58.0" y="220.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">→ feat_s8 [B, 128, 32, 32] (8 m/px)</text>
+    <text x="58.0" y="237.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">→ feat_s4 [B, 64, 64, 64] (4 m/px)</text>
+    <text x="58.0" y="253.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">→ feat_s2 [B, 32, 128, 128] (2 m/px)</text>
+    <text x="202.5" y="294.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">Preserves pretrained param names</text>
+    <text x="202.5" y="361.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Candidate Pair Geometry Offset</text>
+    <text x="58.0" y="392.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">src_pts, tgt_pts ∈ [B, M, 2]</text>
+    <text x="58.0" y="408.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">offset_xy Δ = tgt_xy − src_xy</text>
+    <text x="58.0" y="424.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">NEIGHBOR_RADIUS R = 64 px</text>
+    <text x="202.5" y="468.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">Δ_xy ∈ [B, M, 2]</text>
+    <text x="202.5" y="535.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Coarse TopoNet Pair Embedding</text>
+    <text x="58.0" y="566.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">F_enc endpoints + 150-pt extendline</text>
+    <text x="58.0" y="582.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">ReLU(pair_proj([src‖tgt‖c_ij‖Δ]))</text>
+    <text x="58.0" y="597.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">Untouched baseline trunk before fusion</text>
+    <text x="202.5" y="672.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">base_pair ∈ [B, M, 128]</text>
+    <text x="202.5" y="754.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Exp 1 Empirical Result (b5f7e7fc)</text>
+    <text x="202.5" y="770.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Val TOPO F1: 0.8803 → 0.8839 (+0.0036)</text>
+    <text x="202.5" y="786.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="middle">Vegas F1: 0.9075 → 0.9165 (+0.0090)</text>
+    <text x="202.5" y="802.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#9A3412" text-anchor="middle">Gate σ(g) shrank 0.50 → 0.17 (loss~5e-4)</text>
+    <text x="634.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FineFeatureSpatialAdapter (Exp 4/5/6, optional)</text>
+    <text x="450.0" y="203.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">FINE_SPATIAL_MIX=true (Zero-Init Conv3×3)</text>
+    <text x="450.0" y="219.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">F'_s4 = F_s4 + GELU(LN2d(ZeroConv3×3(F_s4)))</text>
+    <text x="450.0" y="234.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">3×3 spatial context before point lookup</text>
+    <text x="634.5" y="280.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">F'_s4 ∈ [B, 64, 64, 64]</text>
+    <text x="634.5" y="345.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">bilinear_sample_nodes + fine_node_proj</text>
+    <text x="450.0" y="375.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">F.grid_sample(F'_s4, norm_pts) → [B, N, 64]</text>
+    <text x="450.0" y="391.7" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Linear(64→128) → LayerNorm → GELU</text>
+    <text x="450.0" y="407.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">gather(src_idx, tgt_idx) along edge pairs</text>
+    <text x="634.5" y="466.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">s_src, s_tgt ∈ [B, M, 128]</text>
+    <text x="634.5" y="531.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">normalized_pair_geometry(Δ_xy, R=64)</text>
+    <text x="450.0" y="562.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Scale- &amp; orientation-normalized 5-D vector:</text>
+    <text x="450.0" y="578.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="start">g_ij = [Δx/R, Δy/R, ‖Δ‖/R, cos α, sin α]</text>
+    <text x="450.0" y="594.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">(cos α, sin α) = (Δx, Δy) / max(‖Δ‖₂, 1e-4)</text>
+    <text x="634.5" y="638.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">g_ij ∈ [B, M, 5]</text>
+    <text x="634.5" y="729.1" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#115E59" text-anchor="middle">Zero-Initialization Guarantee (RESIDUAL_ZERO_INIT=true)</text>
+    <text x="634.5" y="746.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">res_proj.weight = 0,  res_proj.bias = 0</text>
+    <text x="634.5" y="762.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="middle">At training step 0: γ_ij ⊙ res_proj(z_fine) ≡ 0</text>
+    <text x="634.5" y="778.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">Exact logit match (atol &lt; 1e-4) to pretrained CKPT,</text>
+    <text x="634.5" y="793.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">non-zero ∂L/∂res_proj immediately from step 1!</text>
+    <text x="1242.5" y="173.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Symmetric Fine-Pair Interaction MLP (fine_pair_mlp)</text>
+    <text x="947.0" y="204.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="start">x_in = [ s_src ‖ s_tgt ‖ |s_src − s_tgt| ‖ (s_src ⊙ s_tgt) ‖ g_ij ]</text>
+    <text x="947.0" y="220.4" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Dim = 4 × 128 + 5 = 517 channels  (symmetric diff &amp; Hadamard prod)</text>
+    <text x="947.0" y="237.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Linear(517→128) → LN → GELU → Linear(128→128) → LN</text>
+    <text x="1242.5" y="312.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">z_fine ∈ [B, M, 128]</text>
+    <text x="1082.5" y="381.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Pair-Conditioned Scale Gate</text>
+    <text x="947.0" y="411.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">gate_in = [ base_pair ‖ z_fine ‖ g_ij ]</text>
+    <text x="947.0" y="427.3" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">Dim = 128 + 128 + 5 = 261-d</text>
+    <text x="947.0" y="443.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">scale_gate: Linear(261→128)</text>
+    <text x="947.0" y="459.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">γ_ij = σ(scale_gate(gate_in))</text>
+    <text x="1082.5" y="515.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#334155" text-anchor="middle">γ_ij ∈ (0, 1)^128 (init ≈ 0.5)</text>
+    <text x="1402.5" y="381.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Zero-Init Residual Head</text>
+    <text x="1267.0" y="412.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">res_proj = Linear(128 → 128)</text>
+    <text x="1267.0" y="428.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">W_res = 0,  b_res = 0</text>
+    <text x="1267.0" y="445.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">Gate scales fine residual</text>
+    <text x="1267.0" y="461.0" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">elementwise: γ_ij ⊙ res_proj(z_fine)</text>
+    <text x="1402.5" y="515.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">Δ_pair ∈ [B, M, 128]</text>
+    <text x="1240.0" y="614.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#9A3412" text-anchor="middle">⊙</text>
+    <text x="1405.0" y="614.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#9A3412" text-anchor="middle">⊕</text>
+    <text x="1242.5" y="691.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Fused Output → 3× TransformerEncoder → output_proj</text>
+    <text x="947.0" y="722.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">z_fused = base_pair + γ_ij ⊙ ZeroLinear(z_fine) ∈ [B, M, 128]</text>
+    <text x="947.0" y="739.1" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">Reshaped [B·N_s, 16, 128] → 3× Transformer (d=128, 4h) → σ(z_ij)</text>
+    <text x="947.0" y="755.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Downstream modules (Exp 2 Corridor / Exp 3 EndpointCtx) add onto z_fused</text>
+    <text x="1242.5" y="822.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#1E3A8A" text-anchor="middle">ê_ij ∈ [B, S, 16, 1]</text>
+    <text x="398.5" y="212.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#0F766E" text-anchor="middle">F_s4</text>
+    <text x="880.0" y="220.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#0F766E" text-anchor="middle">s_src,tgt</text>
+    <text x="1295.0" y="878.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">base_pair</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="14.0" width="1010.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <text x="48.0" y="38.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#0F172A" text-anchor="start">Exp 1: PairScaleFusion &amp; FineFeatureSpatialAdapter</text>
+    <text x="48.0" y="58.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Zero-initialized gated residual fusion tapping 4 m/px MapDecoder features with normalized 5-D pair geometry</text>
+    <rect x="1058.0" y="14.0" width="512.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <rect x="1078.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <text x="1103.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Baseline (SAM-Road++)</text>
+    <rect x="1265.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <text x="1290.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Our Additions</text>
+    <rect x="1418.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <text x="1443.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Feature Fusion</text>
+    <text x="44.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Baseline Streams (Frozen at Step 0)</text>
+    <text x="436.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Our Additions (extensions/multiscale_toponet.py)</text>
+    <text x="929.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">PairScaleFusion Gated Residual Fusion Core</text>
+  </g>
+</svg>

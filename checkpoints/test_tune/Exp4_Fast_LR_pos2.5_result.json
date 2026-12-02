@@ -1,0 +1,46 @@
+{
+  "exp_name": "Exp4_Fast_LR_pos2.5",
+  "config": {
+    "name": "Exp4_Fast_LR_pos2.5",
+    "stage1_lr": 0.0002,
+    "stage2_lr": 4e-05,
+    "pos_weight": 2.5,
+    "loss_type": "bce_dice",
+    "description": "Higher learning rate (2e-4 / 4e-5) for faster convergence",
+    "stage1_epochs": 1,
+    "stage2_epochs": 1,
+    "max_dg_samples": 8,
+    "accum_steps": 4,
+    "img_size": 1024,
+    "batch_size": 1
+  },
+  "stage1_deepglobe": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7276214063167572,
+      "val_loss": 1.727914147377014,
+      "val_iou": 0.03982097625734254,
+      "val_dice": 0.07659198490236753,
+      "thresh": 0.3
+    }
+  ],
+  "stage2_spacenet": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7349957451224327,
+      "val_loss": 1.7146591991186142,
+      "val_iou": 0.07560133894499782,
+      "val_dice": 0.14057501828436625,
+      "thresh": 0.55
+    }
+  ],
+  "best_deepglobe_iou": 0.03982097625734254,
+  "best_spacenet_iou": 0.07560133894499782,
+  "best_spacenet_thresh": 0.55,
+  "best_spacenet_metrics": {
+    "iou": 0.07560133894499782,
+    "dice": 0.14057501828436625,
+    "precision": 0.10384103980038512,
+    "recall": 0.21752488907409848
+  }
+}

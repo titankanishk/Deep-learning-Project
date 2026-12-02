@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E3A8A"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0F766E"/></marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#C2410C"/></marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/></marker>
+  </defs>
+  <g id="layer-regions">
+    <rect x="30.0" y="102.0" width="755.0" height="772.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="30.0" y="102.0" width="755.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="815.0" y="102.0" width="755.0" height="772.0" rx="14.0" fill="#ECFDF5" fill-opacity="0.88" stroke="#0F766E" stroke-width="2.0"/>
+    <rect x="815.0" y="102.0" width="755.0" height="34.0" rx="10.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 407.0 367.0 L 407.0 384.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 407.0 512.0 L 407.0 530.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+    <path d="M 1192.0 367.0 L 1192.0 384.0" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+    <path d="M 1192.0 512.0 L 1192.0 530.0" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+  </g>
+  <g id="layer-cards">
+    <rect x="48.0" y="152.0" width="719.0" height="215.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="56.0" y="160.0" width="703.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="48.0" y="384.0" width="719.0" height="128.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="56.0" y="392.0" width="703.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="58.0" y="480.0" width="699.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="48.0" y="530.0" width="719.0" height="138.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="56.0" y="538.0" width="703.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="58.0" y="636.0" width="699.0" height="24.0" rx="6.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="48.0" y="686.0" width="719.0" height="166.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#C2410C" stroke-width="1.8"/>
+    <rect x="833.0" y="152.0" width="719.0" height="215.0" rx="11.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.2"/>
+    <rect x="841.0" y="160.0" width="703.0" height="30.0" rx="7.0" fill="#0F172A" stroke="#0F172A" stroke-width="1.0"/>
+    <rect x="833.0" y="384.0" width="719.0" height="128.0" rx="11.0" fill="#ECFDF5" fill-opacity="0.97" stroke="#0F766E" stroke-width="2.2"/>
+    <rect x="841.0" y="392.0" width="703.0" height="30.0" rx="7.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="843.0" y="480.0" width="699.0" height="24.0" rx="6.0" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+    <rect x="833.0" y="530.0" width="719.0" height="138.0" rx="11.0" fill="#FFF7ED" fill-opacity="0.97" stroke="#C2410C" stroke-width="2.2"/>
+    <rect x="841.0" y="538.0" width="703.0" height="30.0" rx="7.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="843.0" y="636.0" width="699.0" height="24.0" rx="6.0" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.0"/>
+    <rect x="833.0" y="686.0" width="719.0" height="166.0" rx="9.0" fill="#FFFFFF" fill-opacity="0.98" stroke="#0F766E" stroke-width="1.8"/>
+  </g>
+  <g id="layer-text">
+    <text x="407.5" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Lateral Swath Bilinear Sampling Geometry (32 steps × 5 offsets × 2 masks)</text>
+    <line x1="105.0" y1="282.0" x2="365.0" y2="282.0" stroke="#1E3A8A" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="82.0" y1="244.0" x2="388.0" y2="244.0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+    <line x1="82.0" y1="264.0" x2="388.0" y2="264.0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="82.0" y1="300.0" x2="388.0" y2="300.0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="82.0" y1="320.0" x2="388.0" y2="320.0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+    <line x1="82.0" y1="282.0" x2="105.0" y2="282.0" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4"/>
+    <line x1="365.0" y1="282.0" x2="388.0" y2="282.0" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 4"/>
+    <circle cx="105.0" cy="282.0" r="7.0" fill="#EA580C" stroke="#0F172A" stroke-width="1.8"/>
+    <circle cx="365.0" cy="282.0" r="7.0" fill="#EA580C" stroke="#0F172A" stroke-width="1.8"/>
+    <text x="68.0" y="210.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">  p₀ (−8 px)            chord t̂             (+8 px) p₁</text>
+    <text x="85.0" y="335.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="start">Widths w ∈ {0, ±2.5, ±5.5} px (11 px total swath) | L = 32 steps</text>
+    <text x="420.0" y="208.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">s(u) = −8 + u·(‖p₁−p₀‖ + 16), u ∈ [0,1]</text>
+    <text x="420.0" y="225.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F766E" text-anchor="start">p(s, w) = p₀ + s·t̂ + w·n̂</text>
+    <text x="420.0" y="241.9" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">n̂ = (−t̂_y, t̂_x)  (edge normal)</text>
+    <text x="420.0" y="258.6" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">Symmetric channel pairing (+w, −w):</text>
+    <text x="420.0" y="274.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">  w=0: [c] (1ch) | w&gt;0: [mean, min, max] (3ch)</text>
+    <text x="420.0" y="290.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">  × 2 masks [M_kp, M_road] = 14 channels</text>
+    <text x="407.5" y="407.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1D Longitudinal Conv + 3-Zone Adaptive Pooling</text>
+    <text x="60.0" y="438.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">Input: corr ∈ [B·N, 14, 32]  (F.grid_sample bilinear over masks)</text>
+    <text x="60.0" y="455.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Conv1d(14→32, k=5, p=2) → GELU → Conv1d(32→48, k=5, s=2, p=2) → GELU</text>
+    <text x="60.0" y="471.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Pool over 3 longitudinal zones (pre-src, chord, post-tgt): AvgPool(3) ‖ MaxPool(3)</text>
+    <text x="407.5" y="494.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">pooled ∈ [B·N, 48×6 = 288]</text>
+    <text x="407.5" y="553.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Projection, Zero-Init Residual &amp; Fusion</text>
+    <text x="60.0" y="584.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">mlp: Linear(288→128) → LayerNorm → GELU → res_proj: ZeroLinear(128→128)</text>
+    <text x="60.0" y="601.5" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">z_out = z_pair + ZeroLinear(mlp(pooled))   (Order-invariant under p₀ ↔ p₁!)</text>
+    <text x="407.5" y="650.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">Δ_corr ∈ [B, N, 128] added to pair_features</text>
+    <text x="407.5" y="738.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#9A3412" text-anchor="middle">Exp 2 Diagnosis: City-Scale Regime Conflict (05c11a79e59a)</text>
+    <text x="407.5" y="755.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">• Shanghai F1 rose to 0.8644 (+0.0060) &amp; Khartoum to 0.8379 — wide arterials benefited</text>
+    <text x="407.5" y="772.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#C2410C" text-anchor="middle">• Paris Val F1 CRASHED −0.0413 (0.7584 → 0.7171) &amp; overall APLS fell to 0.8795:</text>
+    <text x="407.5" y="789.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="middle">  ±5.5 px (11 m) wide swath bled onto adjacent parallel narrow Parisian streets,</text>
+    <text x="407.5" y="805.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#334155" text-anchor="middle">  falsely merging separate alleys (e.g., AOI_3_Paris_24 APLS 0.798 → 0.496).</text>
+    <text x="1192.5" y="175.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Mirror-Oriented Polar Stencil Around Both Endpoints (r = 4, 10 px × 8 angles)</text>
+    <circle cx="935.0" cy="275.0" r="44.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <circle cx="935.0" cy="275.0" r="20.0" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+    <circle cx="935.0" cy="275.0" r="5.0" fill="#EA580C" stroke="#0F172A" stroke-width="1.5"/>
+    <circle cx="955.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="979.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="949.1" cy="289.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="966.1" cy="306.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="935.0" cy="295.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="935.0" cy="319.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="920.9" cy="289.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="903.9" cy="306.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="915.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="891.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="920.9" cy="260.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="903.9" cy="243.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="935.0" cy="255.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="935.0" cy="231.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="949.1" cy="260.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="966.1" cy="243.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1105.0" cy="275.0" r="44.0" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <circle cx="1105.0" cy="275.0" r="20.0" fill="none" stroke="#1E3A8A" stroke-width="1.8"/>
+    <circle cx="1105.0" cy="275.0" r="5.0" fill="#EA580C" stroke="#0F172A" stroke-width="1.5"/>
+    <circle cx="1125.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1149.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1119.1" cy="289.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1136.1" cy="306.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1105.0" cy="295.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1105.0" cy="319.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1090.9" cy="289.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1073.9" cy="306.1" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1085.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1061.0" cy="275.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1090.9" cy="260.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1073.9" cy="243.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1105.0" cy="255.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1105.0" cy="231.0" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1119.1" cy="260.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <circle cx="1136.1" cy="243.9" r="3.0" fill="#0F766E" stroke="#0F766E" stroke-width="0.5"/>
+    <line x1="935.0" y1="275.0" x2="1105.0" y2="275.0" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="1010.0" y="208.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">u: 0°→v        edge axis        v: 0°→u</text>
+    <text x="1010.0" y="335.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">Mirrored partner frame guarantees u↔v symmetry</text>
+    <text x="1190.0" y="208.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Radii: r ∈ {4.0, 10.0} px | S = 1 + 8×2 = 17 pts</text>
+    <text x="1190.0" y="224.4" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#0F172A" text-anchor="start">Angles θ ∈ {0°, 180°, ±45°, ±90°, ±135°}</text>
+    <text x="1190.0" y="240.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">Sampled masks: [M_kp, M_road] (2 ch)</text>
+    <text x="1190.0" y="257.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#115E59" text-anchor="start">Symmetric angular ops per ring (8 vals):</text>
+    <text x="1190.0" y="273.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="normal" fill="#0F172A" text-anchor="start">  fwd(0), back(180), mean/max(±45,±90,±135)</text>
+    <text x="1190.0" y="289.6" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">Node context dim = 2 × (1 + 8×2) = 34-d</text>
+    <text x="1192.5" y="407.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Symmetric Pair Context Construction</text>
+    <text x="845.0" y="438.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">u_ctx = encode_endpoint(p_src, +t̂, +n̂),   v_ctx = encode_endpoint(p_tgt, −t̂, −n̂)</text>
+    <text x="845.0" y="455.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="bold" fill="#9A3412" text-anchor="start">pair_ctx = [ u_ctx ‖ v_ctx ‖ |u_ctx − v_ctx| ‖ (u_ctx ⊙ v_ctx) ]</text>
+    <text x="845.0" y="471.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="start">4 × 34 = 136-d descriptor capturing T-junctions, alley crossings &amp; continuation stubs</text>
+    <text x="1192.5" y="494.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">pair_ctx ∈ [B, N, 136]</text>
+    <text x="1192.5" y="553.9" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2-Layer MLP, Zero-Init Residual &amp; Fusion</text>
+    <text x="845.0" y="584.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#0F172A" text-anchor="start">Linear(136→128) → LN → GELU → Linear(128→128) → LN → GELU → ZeroLinear(128→128)</text>
+    <text x="845.0" y="600.8" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="bold" fill="#9A3412" text-anchor="start">z_out = z_pair + ZeroLinear(MLP(pair_ctx))   (Exact step-0 equivalence)</text>
+    <text x="1192.5" y="650.2" font-family="'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.0" font-weight="bold" fill="#9A3412" text-anchor="middle">Δ_ctx ∈ [B, N, 128] added to pair_features</text>
+    <text x="1192.5" y="738.3" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="bold" fill="#0F766E" text-anchor="middle">Exp 3 Breakthrough: Narrow-City Resolution (0ddc3c144c86)</text>
+    <text x="1192.5" y="755.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">• Paris Val TOPO F1 SURGED +0.0479 (0.7584 → 0.8063); AOI_3_Paris_24 recovered 0.496 → 0.814!</text>
+    <text x="1192.5" y="772.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">• Highest TOPO Precision among Exps 1–4 (0.9594) &amp; Best Endpoint Node Recall (0.5969).</text>
+    <text x="1192.5" y="789.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="normal" fill="#475569" text-anchor="middle">• Why overall Val F1 was 0.8786: Exp 3 still kept Exp 2's wide corridor active (MULTISCALE_CORRIDOR=true);</text>
+    <text x="1192.5" y="805.2" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="12.0" font-weight="bold" fill="#115E59" text-anchor="middle">  Exp 5 &amp; 6 cleanly drop wide corridor while keeping EndpointLocalContext.</text>
+  </g>
+  <g id="layer-header">
+    <rect x="30.0" y="14.0" width="1010.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <text x="48.0" y="38.7" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="22.0" font-weight="bold" fill="#0F172A" text-anchor="start">Exp 2 (MultiWidthCorridor) &amp; Exp 3 (EndpointLocalContext)</text>
+    <text x="48.0" y="58.5" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Perpendicular 5-offset bilinear swath (Exp 2) vs. mirror-symmetric 2-ring polar stencils (Exp 3)</text>
+    <rect x="1058.0" y="14.0" width="512.0" height="66.0" rx="12.0" fill="#FFFFFF" fill-opacity="0.97" stroke="#CBD5E1" stroke-width="2.0"/>
+    <rect x="1078.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.0"/>
+    <text x="1103.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Baseline (SAM-Road++)</text>
+    <rect x="1265.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#0F766E" stroke="#0F766E" stroke-width="1.0"/>
+    <text x="1290.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Our Additions</text>
+    <rect x="1418.0" y="36.0" width="18.0" height="18.0" rx="4.0" fill="#C2410C" stroke="#C2410C" stroke-width="1.0"/>
+    <text x="1443.0" y="45.0" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="13.0" font-weight="bold" fill="#1E293B" text-anchor="start">Feature Fusion</text>
+    <text x="44.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Exp 2: MultiWidthBilinearCorridor (MULTISCALE_CORRIDOR=true)</text>
+    <text x="829.0" y="120.8" font-family="'Inter', 'DejaVu Sans', sans-serif" font-size="15.0" font-weight="bold" fill="#FFFFFF" text-anchor="start">Exp 3: EndpointLocalContext (ENDPOINT_CONTEXT=true)</text>
+  </g>
+</svg>
