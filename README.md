@@ -1,4 +1,4 @@
-# Pixel to Path
+# Pixel2Path
 
 **Topology-Aware & Multi-Scale Satellite Road Graph Extraction (`SpaceNet 3` & `DeepGlobe` Zero-Shot)**  
 Built cleanly on top of [`SAM-Road / SAMRoadplus`](sam_road/) with modular PyTorch architectural extensions, topology losses, and diagnostic suites isolated in [`extensions/`](extensions/).
