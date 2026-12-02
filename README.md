@@ -206,15 +206,3 @@ python3 scripts/evaluate_deepglobe.py \
 
 ---
 
-## 6. Complete Documentation Library
-
-| Guide | Purpose |
-| :--- | :--- |
-| **[`Docs/07_COMPLETE_PIXEL_TO_PATH_STUDY_AND_VIVA_GUIDE.md`](Docs/07_COMPLETE_PIXEL_TO_PATH_STUDY_AND_VIVA_GUIDE.md)** | **Full deep-study handbook** explaining every experiment cleanly with math, charts & 16 viva Q&As |
-| [`Docs/01_VIDEO_DEMO_SCRIPT_AND_GUIDE.md`](Docs/01_VIDEO_DEMO_SCRIPT_AND_GUIDE.md) | Video storyboard, slide cues & master scoreboards |
-| [`Docs/02_EXPERIMENTS_MATH_AND_DEEP_DIVE.md`](Docs/02_EXPERIMENTS_MATH_AND_DEEP_DIVE.md) | Mathematical formulations & failure mechanisms |
-| [`Docs/03_SAMROAD_PLUS_FOR_BEGINNERS.md`](Docs/03_SAMROAD_PLUS_FOR_BEGINNERS.md) | First-principles plain-English analogies |
-| [`Docs/04_VIVA_AND_DEFENSE_GUIDE.md`](Docs/04_VIVA_AND_DEFENSE_GUIDE.md) | Quick-reference defense narrative |
-| [`Docs/05_FULL_PROJECT_CONTEXT_AND_LOG.md`](Docs/05_FULL_PROJECT_CONTEXT_AND_LOG.md) | Chronological engineering & HPC experiment log |
-| [`Docs/06_VOICEOVER_SCRIPT_3M50S.md`](Docs/06_VOICEOVER_SCRIPT_3M50S.md) | Exact `3:50` video narration script |
-| [`Docs/WEEKLY_EXPERIMENTS_REPORT.md`](Docs/WEEKLY_EXPERIMENTS_REPORT.md) | Logged run IDs, per-AOI splits & stratification tables |
